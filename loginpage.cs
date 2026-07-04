@@ -20,6 +20,7 @@ namespace Capstone_Montalan
         {
             InitializeComponent();
             
+
         }
 
 
@@ -67,6 +68,13 @@ namespace Capstone_Montalan
         //---------- LOGIN BUTTON CLICK EVENT ----------
         private void loginbtn_Click(object sender, EventArgs e)
         {
+            Login();
+        }
+        
+        
+
+        private void Login()
+        {
             // Validation Check 
             if (string.IsNullOrWhiteSpace(username_txtbox.Text) || string.IsNullOrWhiteSpace(password_txtbox.Text))
             {
@@ -103,7 +111,7 @@ namespace Capstone_Montalan
                         // Send the scrambled version to the database check
                         cmd.Parameters.AddWithValue("@pass", hashedPassword);
 
-                        
+
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
 
@@ -144,6 +152,7 @@ namespace Capstone_Montalan
                 MessageBox.Show("Error: " + ex.Message);
             }
         }
+
         private string HashPassword(string rawPassword)
         {
             using (SHA256 sha256Hash = SHA256.Create())
@@ -160,7 +169,7 @@ namespace Capstone_Montalan
                 return builder.ToString();
             }
 
-                
+
         }
 
 
@@ -220,7 +229,14 @@ namespace Capstone_Montalan
         {
 
         }
-    }
+
+        private void password_txtbox_KeyDown(object sender, KeyEventArgs e)
+        {
+            
+               
+            
+        }
+    } 
 
 
 }

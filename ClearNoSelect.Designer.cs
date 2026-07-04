@@ -75,7 +75,9 @@
             this.Controls.Add(this.messagelbl);
             this.Controls.Add(this.okbtn);
             this.MaximizeBox = false;
+            this.MaximumSize = new System.Drawing.Size(343, 128);
             this.MinimizeBox = false;
+            this.MinimumSize = new System.Drawing.Size(343, 128);
             this.Name = "ClearNoSelect";
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

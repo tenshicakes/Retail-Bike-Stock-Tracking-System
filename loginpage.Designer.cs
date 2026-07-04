@@ -184,6 +184,7 @@
             this.password_txtbox.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
             this.password_txtbox.UseSystemPasswordChar = true;
             this.password_txtbox.TextChanged += new System.EventHandler(this.password_txtbox_TextChanged);
+            this.password_txtbox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.password_txtbox_KeyDown);
             // 
             // password_lbl
             // 

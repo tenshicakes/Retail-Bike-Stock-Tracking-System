@@ -224,14 +224,17 @@ namespace Capstone_Montalan
                 // Check if quantity is empty or zero
                 if (qtyToProcess <= 0)
                 {
-                    MessageBox.Show("Please enter a valid quantity for all items!");
+
+                    LogInfoFormNoQuantity noquantity = new LogInfoFormNoQuantity("Please enter a valid quantity for all items!");
+                    noquantity.ShowDialog();
                     return;
+                    
                 }
 
                 // NEW: If it's a Stock-out, ensure we don't go negative
                 if (_action == "Stock-out" && qtyToProcess > currentStock)
                 {
-                    MessageBox.Show($"Cannot deduct {qtyToProcess} from '{row.Cells["ProductName"].Value}'. Only {currentStock} in stock.");
+                    MessageBox.Show($"Cannot deduct {qtyToProcess} from {row.Cells["ProductName"].Value}. Only {currentStock} in stock.");
                     return; // Stops the transaction
                 }
             }
@@ -286,7 +289,9 @@ namespace Capstone_Montalan
                     }
 
                     transaction.Commit();
-                    MessageBox.Show("Transaction successful!");
+                    TransacSuccess sucess = new TransacSuccess("Transaction Successful!");
+                    sucess.ShowDialog();
+                    
                     this.Close();
                 }
                 catch (Exception ex)

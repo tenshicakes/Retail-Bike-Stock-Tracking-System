@@ -192,11 +192,11 @@
             this.filterbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
             this.filterbtn.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.filterbtn.EnabledCalc = true;
-            this.filterbtn.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
+            this.filterbtn.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
             this.filterbtn.ForeColor = System.Drawing.Color.White;
             this.filterbtn.Location = new System.Drawing.Point(839, 193);
             this.filterbtn.Name = "filterbtn";
-            this.filterbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.filterbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.filterbtn.Size = new System.Drawing.Size(159, 46);
             this.filterbtn.TabIndex = 8;
             this.filterbtn.Text = "Filter";
@@ -209,7 +209,7 @@
             this.foxBigLabel5.ForeColor = System.Drawing.Color.White;
             this.foxBigLabel5.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel5.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel5.Location = new System.Drawing.Point(568, 138);
+            this.foxBigLabel5.Location = new System.Drawing.Point(576, 138);
             this.foxBigLabel5.Name = "foxBigLabel5";
             this.foxBigLabel5.Size = new System.Drawing.Size(225, 49);
             this.foxBigLabel5.TabIndex = 7;
@@ -251,7 +251,7 @@
             this.logssubcategdrop.HoverSelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.logssubcategdrop.IntegralHeight = false;
             this.logssubcategdrop.ItemHeight = 40;
-            this.logssubcategdrop.Location = new System.Drawing.Point(568, 193);
+            this.logssubcategdrop.Location = new System.Drawing.Point(576, 193);
             this.logssubcategdrop.MaxDropDownItems = 4;
             this.logssubcategdrop.Name = "logssubcategdrop";
             this.logssubcategdrop.Size = new System.Drawing.Size(243, 46);
