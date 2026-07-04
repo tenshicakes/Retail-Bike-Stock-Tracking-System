@@ -1,0 +1,39 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Capstone_Montalan
+{
+    public partial class ExportPrompt : Form
+    {
+        public string UserChoice = "";
+        public ExportPrompt(string message)
+        {
+            InitializeComponent();
+            messagelbl.Text = message;
+        }
+
+        private void selectedbtn_Click(object sender, EventArgs e)
+        {
+            UserChoice = "Selected";
+            this.Close();
+        }
+        private void batchbtn_Click(object sender, EventArgs e)
+        { UserChoice = "Batch"; this.Close(); }
+
+
+
+
+
+        private void ExportPrompt_Load(object sender, EventArgs e)
+        {
+
+        }
+    }
+}

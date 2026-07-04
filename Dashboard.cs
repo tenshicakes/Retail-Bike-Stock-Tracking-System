@@ -1,0 +1,1356 @@
+﻿using ReaLTaiizor.Controls;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using WinPanel = System.Windows.Forms.Panel;
+
+namespace Capstone_Montalan
+{
+    
+    public partial class Dashboard : Form
+    {
+        public string currentUserRole = "";
+        bool isFiltering = false;
+        public Dashboard(string role)
+        {
+            InitializeComponent();
+            currentUserRole = role;
+            SetupGridStyle();
+            SetupLogsGridStyle();
+            SetupLowStockGridStyle();
+            SetupNoStockGridStyle();
+            SetupSearchGridStyle();
+        }
+
+       
+
+        private void Dashboard_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Application.Exit(); // This completely kills the app when the Dashboard is closed
+        }
+
+        private void Dashboard_Load(object sender, EventArgs e)
+        {
+            SetActiveButton(homebtn);
+            ShowPanel(homecont);
+            timer1.Interval = 1000;
+            timer1.Start();
+            timetext.Refresh();
+            datetext.Refresh();
+            UpdateDashboardStats();
+            LoadProductsToGrid();
+            LoadProductsToSearchGrid();
+            LoadProductsToLogsGrid();
+            LoadProductsToLowStockGrid();
+            LoadProductsToNoStockGrid();
+
+            
+
+            admintext.Text =  GlobalVariables.storedusername;
+
+            if (admintext.Text == "mechanic")
+            {
+                admintext.Location = new Point(105, 110);
+            }
+            else
+            {
+                admintext.Location = new Point(118, 110);
+            }
+        }   
+
+        private void RefreshAllGridsAfterFormClose()
+        {
+            UpdateDashboardStats();
+            LoadProductsToGrid();
+            LoadProductsToLogsGrid();
+            LoadProductsToLowStockGrid();
+            LoadProductsToNoStockGrid();
+            LoadProductsToSearchGrid();
+            homecont.Refresh();
+            searchcont.Refresh();
+            lowstockscont.Refresh();
+            nostockscont.Refresh();
+            logscont.Refresh();
+        }
+
+
+
+        //---------------------------------------------------- ACTIVE BUTTONS FOR SIDEBAR ------------------------------------------------------ 
+
+        private FoxButton activeButton = null;
+
+        
+
+        private void SetActiveButton(FoxButton clickedBtn)
+        {
+            // Reset all buttons to inactive
+            FoxButton[] sidebarButtons = { homebtn, searchbtn, lowbtn, nobtn, logsbtn, accountsbtn };
+
+            foreach (FoxButton btn in sidebarButtons)
+            {
+                btn.BaseColor = Color.FromArgb(12, 17, 44);
+                btn.ForeColor = Color.White;
+            }
+
+            // Set clicked button to active (vice versa colors)
+            clickedBtn.BaseColor = Color.White;
+            clickedBtn.ForeColor = Color.FromArgb(12, 17, 44);
+
+            activeButton = clickedBtn;
+        }
+
+        private void ShowPanel(WinPanel panelToShow)
+        {
+            WinPanel[] panels = { homecont, searchcont, lowcont, nocont, logscont };
+
+            foreach (WinPanel pnl in panels)
+            {
+                pnl.Visible = false;
+            }
+
+            panelToShow.Visible = true;
+        }
+
+
+
+
+
+
+
+
+
+        //---------------------------------------------------- HOME SECTION -----------------------------------------------------------
+
+        //========================
+        //HOME BUTTON
+        //========================
+        private void homebtn_Click(object sender, EventArgs e)
+        {
+            SetActiveButton(homebtn);
+            ShowPanel(homecont);
+            UpdateDashboardStats();
+            LoadProductsToGrid();
+        }
+
+
+
+
+        //========================
+        //PRODUCTS GRID DESIGN
+        //========================
+        private void SetupGridStyle()
+        {
+            // Background and base settings
+            ProductsGrid.BackgroundColor = Color.White;
+            ProductsGrid.BorderStyle = BorderStyle.None;
+            ProductsGrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            ProductsGrid.RowHeadersVisible = false;
+            ProductsGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            ProductsGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            ProductsGrid.MultiSelect = true;
+            ProductsGrid.ReadOnly = true;
+            ProductsGrid.AllowUserToAddRows = false;
+
+            // Font and Style for the content cells
+            ProductsGrid.DefaultCellStyle.Font = new Font("Segoe UI", 12, FontStyle.Regular);
+            ProductsGrid.DefaultCellStyle.BackColor = Color.White;
+            ProductsGrid.DefaultCellStyle.ForeColor = Color.Black;
+            ProductsGrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(12, 17, 44);
+            ProductsGrid.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            // Font and Style for the Column Headers
+            ProductsGrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 13, FontStyle.Bold);
+            ProductsGrid.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
+            ProductsGrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+            ProductsGrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
+            ProductsGrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
+
+            // Required for custom header background colors to show
+            ProductsGrid.EnableHeadersVisualStyles = false;
+
+            // Height for the rows so they don't look cramped
+            ProductsGrid.RowTemplate.Height = 40;
+        }
+
+
+
+
+        //========================
+        //HOME STOCK-IN AND STOCK-OUT BUTTONS
+        //========================
+        private void homestockin_Click(object sender, EventArgs e) => OpenLogInfoForm("Stock-in");
+        private void homestockout_Click_1(object sender, EventArgs e) => OpenLogInfoForm("Stock-out");
+
+
+
+        //========================
+        //HOME OPEN LOG INFO FORM FUNCTION
+        //========================
+        private void OpenLogInfoForm(string action)
+        {
+            // 1. Check if rows are selected
+            if (ProductsGrid.SelectedRows.Count == 0)
+            {
+                ProductNoSelect productnoselect = new ProductNoSelect("Please select at least one product.");
+                productnoselect.ShowDialog();
+                return;
+            }
+
+            if (action == "Stock-out")
+            {
+                foreach (DataGridViewRow row in ProductsGrid.SelectedRows)
+                {
+                    int currentStock = Convert.ToInt32(row.Cells["Stocks"].Value);
+                    if (currentStock <= 0)
+                    {
+                        StockoutZeroStock stockoutzerostock = new StockoutZeroStock("Cannot stockout selected product(s) because it has 0 stocks.");
+                        stockoutzerostock.ShowDialog();
+                        return;
+                    }
+                }
+            }
+
+            // 2. Create a DataTable to hold the selected items 
+            DataTable selectedItems = new DataTable();
+            selectedItems.Columns.Add("ProductID");
+            selectedItems.Columns.Add("ProductName");
+            selectedItems.Columns.Add("Stocks");
+            selectedItems.Columns.Add("Price");
+
+            // 3. Fill the table with selected rows
+            foreach (DataGridViewRow row in ProductsGrid.SelectedRows)
+            {
+                selectedItems.Rows.Add(
+                    row.Cells["ProductID"].Value,
+                    row.Cells["ProductName"].Value,
+                    row.Cells["Stocks"].Value,
+                    row.Cells["Price"].Value
+                );
+            }
+
+            // 4. Open the form and pass the data
+            LogInfoForm logForm = new LogInfoForm(selectedItems, action);
+            logForm.ShowDialog();
+            // After the form closes, this code runs automatic
+            RefreshAllGridsAfterFormClose();
+        }
+
+
+        //========================
+        //DISPLAY PRODUCTS TO PRODUCTS GRID
+        //========================
+        private void LoadProductsToGrid()
+        {
+            string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
+            string query = "SELECT ProductID, ProductName, Category, SubCategory, Price, Stocks FROM Products";
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+
+                    ProductsGrid.DataSource = dt;
+
+                    // Header Names and Formatting
+                    ProductsGrid.Columns["ProductID"].HeaderText = "ID";
+                    ProductsGrid.Columns["ProductID"].Width = 40;
+                    ProductsGrid.Columns["ProductName"].HeaderText = "Product Name";
+                    ProductsGrid.Columns["Category"].HeaderText = "Category";
+                    ProductsGrid.Columns["SubCategory"].HeaderText = "Sub-Category";
+                    ProductsGrid.Columns["Price"].HeaderText = "Price (PHP)";
+                    ProductsGrid.Columns["Price"].DefaultCellStyle.Format = "N2";
+                    ProductsGrid.Columns["Stocks"].HeaderText = "Stock Level";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading inventory: " + ex.Message);
+            }
+        }
+
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            timetext.Text = DateTime.Now.ToString("hh:mm:ss tt");
+            datetext.Text = DateTime.Now.ToString("MM/dd/yyyy");
+            timetext.Refresh();
+            datetext.Refresh();
+        }
+
+        //========================
+        //UPDATE DASHBOARD STATS FUNCTION
+        //========================
+        private void UpdateDashboardStats()
+        {
+          
+            string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
+
+            string query = @"
+        SELECT 
+            COUNT(*) AS TotalItems,
+            SUM(CASE WHEN Stocks > 0 AND Stocks < 3 THEN 1 ELSE 0 END) AS LowStock,
+            SUM(CASE WHEN Stocks = 0 THEN 1 ELSE 0 END) AS NoStock
+        FROM Products";
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    SqlCommand cmd = new SqlCommand(query, conn);
+                    conn.Open();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            productlistnum.Text = reader["TotalItems"].ToString();
+                            lowstocksnum.Text = reader["LowStock"].ToString();
+                            nostocksnum.Text = reader["NoStock"].ToString();
+                           
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // A MessageBox to see if the connection fails
+                MessageBox.Show("Stats Update Error: " + ex.Message +
+                                "\n\nConnection String: " + connectionString,
+                                "Debug Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+        //------------------------------------------------------ SEARCH SECTION -----------------------------------------------------------
+
+
+        //========================
+        //SEARCH BUTTON
+        //========================
+        private void searchbtn_Click(object sender, EventArgs e)
+        {
+            SetActiveButton(searchbtn);
+            ShowPanel(searchcont);
+            SetupSearchGridStyle();
+            LoadProductsToSearchGrid();
+        }
+
+        //========================
+        //SEARCH CATEGORY DROPDOWN FUNCTION
+        //========================
+        private void categorydrop_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            subcategorydrop.Items.Clear();
+            subcategorydrop.Items.Add("All");
+
+            switch (categorydrop.SelectedItem.ToString())
+            {
+                case "Whole Bikes":
+                    subcategorydrop.Items.Add("Mountain Bikes");
+                    subcategorydrop.Items.Add("Road Bikes");
+                    subcategorydrop.Items.Add("Fixie Bikes");
+                    subcategorydrop.Items.Add("Gravel Bikse");
+                    subcategorydrop.Items.Add("Kids Bikes");
+                    subcategorydrop.Items.Add("Folding Bikes");
+                    subcategorydrop.Items.Add("BMX Bikes");
+                    subcategorydrop.Items.Add("Electric Bikes");
+                    subcategorydrop.Items.Add("Fat Bikes");
+
+                    break;
+
+                case "Bike Parts":
+                    subcategorydrop.Items.Add("Framesets");
+                    subcategorydrop.Items.Add("Cockpit");
+                    subcategorydrop.Items.Add("Wheelsets");
+                    subcategorydrop.Items.Add("Drivetrain");
+                    subcategorydrop.Items.Add("Braking System");
+                    subcategorydrop.Items.Add("Miscellaneous");
+
+                    break;
+
+                case "Accessories":
+                    subcategorydrop.Items.Add("Safety Gear");
+                    subcategorydrop.Items.Add("Bike Attachments");
+                    subcategorydrop.Items.Add("Security");
+                    subcategorydrop.Items.Add("Storage");
+                    subcategorydrop.Items.Add("Maintenance");
+                    subcategorydrop.Items.Add("Miscellaneous");
+                    break;
+
+                case "All":
+                    
+                    break;
+            }
+
+            subcategorydrop.SelectedIndex = 0; // Auto selects All
+        }
+
+        //=======================
+        //FILTER SEARCH RESULT BUTTON
+        //=======================
+        
+        private void foxButton1_Click(object sender, EventArgs e)
+        {
+            LoadProductsToSearchGrid();
+        }
+
+
+
+        private void LoadProductsToSearchGrid()
+        {
+            string query = @"SELECT *
+                     FROM Products
+                     WHERE 1 = 1";
+
+            // Category filter
+            if (categorydrop.Text != "All")
+            {
+                query += $" AND Category = '{categorydrop.Text}'";
+            }
+
+            // Subcategory filter
+            if (subcategorydrop.Text != "All")
+            {
+                query += $" AND SubCategory = '{subcategorydrop.Text}'";
+            }
+
+            searchresultgrid.DataSource = DB.GetTable(query);
+
+            searchresultgrid.Columns["ProductID"].HeaderText = "ID";
+            searchresultgrid.Columns["ProductID"].Width = 40;
+            searchresultgrid.Columns["ProductName"].HeaderText = "Product Name";
+            searchresultgrid.Columns["Category"].HeaderText = "Category";
+            searchresultgrid.Columns["SubCategory"].HeaderText = "Sub-Category";
+            searchresultgrid.Columns["Price"].HeaderText = "Price (PHP)";
+            searchresultgrid.Columns["Price"].DefaultCellStyle.Format = "N2";
+            searchresultgrid.Columns["Stocks"].HeaderText = "Stock Level";
+            searchresultgrid.Columns["ImagePath"].Visible = false;
+
+            searchresultgrid.Refresh();
+            SetupSearchGridStyle();
+        }
+
+        private void SetupSearchGridStyle()
+        {
+            // Background and base settings
+            searchresultgrid.BackgroundColor = Color.White;
+            searchresultgrid.BorderStyle = BorderStyle.None;
+            searchresultgrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            searchresultgrid.RowHeadersVisible = false;
+            searchresultgrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            searchresultgrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            searchresultgrid.MultiSelect = true;
+            searchresultgrid.ReadOnly = true;
+            searchresultgrid.AllowUserToAddRows = false;
+
+            // Font and Style for the content cells
+            searchresultgrid.DefaultCellStyle.Font = new Font("Segoe UI", 12, FontStyle.Regular);
+            searchresultgrid.DefaultCellStyle.BackColor = Color.White;
+            searchresultgrid.DefaultCellStyle.ForeColor = Color.Black;
+            searchresultgrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(12, 17, 44);
+            searchresultgrid.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            // Font and Style for the Column Headers
+            searchresultgrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 13, FontStyle.Bold);
+            searchresultgrid.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
+            searchresultgrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+            searchresultgrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
+            searchresultgrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
+
+            // Required for custom header background colors to show
+            searchresultgrid.EnableHeadersVisualStyles = false;
+
+            // Height for the rows so they don't look cramped
+            searchresultgrid.RowTemplate.Height = 40;
+
+        }
+
+        //========================
+        //STOCK-IN AND STOCK-OUT FUNCTION
+        //========================
+        private void searchstockin_Click(object sender, EventArgs e) => OpenSearchLogInfoForm("Stock-in");
+        private void searchstockout_Click(object sender, EventArgs e) => OpenSearchLogInfoForm("Stock-out");
+
+        private void OpenSearchLogInfoForm(string action)
+        {
+            // 1. Check if rows are selected
+            if (searchresultgrid.SelectedRows.Count == 0)
+            {
+                ProductNoSelect productnoselect = new ProductNoSelect("Please select at least one product.");
+                productnoselect.ShowDialog();
+                return;
+            }
+
+            if (action == "Stock-out")
+            {
+                foreach (DataGridViewRow row in searchresultgrid.SelectedRows)
+                {
+                    int currentStock = Convert.ToInt32(row.Cells["Stocks"].Value);
+                    if (currentStock <= 0)
+                    {
+                        StockoutZeroStock stockoutzerostock = new StockoutZeroStock("Cannot stockout selected product(s) because it has 0 stocks.");
+                        stockoutzerostock.ShowDialog();
+                        return;
+                    }
+                }
+            }
+
+            // 2. Create a DataTable to hold the selected items 
+            DataTable selectedItems = new DataTable();
+            selectedItems.Columns.Add("ProductID");
+            selectedItems.Columns.Add("ProductName");
+            selectedItems.Columns.Add("Stocks");
+            selectedItems.Columns.Add("Price");
+
+            // 3. Fill the table with selected rows
+            foreach (DataGridViewRow row in searchresultgrid.SelectedRows)
+            {
+                selectedItems.Rows.Add(
+                    row.Cells["ProductID"].Value,
+                    row.Cells["ProductName"].Value,
+                    row.Cells["Stocks"].Value,
+                    row.Cells["Price"].Value
+                );
+            }
+
+
+            // 4. Open the form and pass the data
+            LogInfoForm logForm = new LogInfoForm(selectedItems, action);
+            logForm.ShowDialog();
+            // After the form closes, this code runs automatic
+            RefreshAllGridsAfterFormClose();
+
+            
+        }
+
+
+
+
+
+
+
+        //---------------------------------------------- LOW STOCK SECTION -------------------------------------------------------
+        private void lowbtn_Click(object sender, EventArgs e)
+        {
+            SetActiveButton(lowbtn);
+            ShowPanel(lowcont);
+            LoadProductsToLowStockGrid();
+            SetupLowStockGridStyle();
+        }
+
+
+        //===============================
+        // DISPLAY PRODUCTS TO LOW STOCK GRID
+        //===============================
+        private void LoadProductsToLowStockGrid()
+        {
+            string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
+            string query = "SELECT ProductID, ProductName, Category, SubCategory, Price, Stocks FROM Products WHERE Stocks > 0 AND Stocks < 3";
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+                    lowstockgrid.DataSource = dt;
+                    // Header Names and Formatting
+                    lowstockgrid.Columns["ProductID"].HeaderText = "ID";
+                    lowstockgrid.Columns["ProductID"].Width = 40;
+                    lowstockgrid.Columns["ProductName"].HeaderText = "Product Name";
+                    lowstockgrid.Columns["Category"].HeaderText = "Category";
+                    lowstockgrid.Columns["SubCategory"].HeaderText = "Sub-Category";
+                    lowstockgrid.Columns["Price"].HeaderText = "Price (PHP)";
+                    lowstockgrid.Columns["Price"].DefaultCellStyle.Format = "N2";
+                    lowstockgrid.Columns["Stocks"].HeaderText = "Stock Level";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading low stock items: " + ex.Message);
+            }
+        }
+
+        //========================
+        //LOW STOCK GRID DESIGN
+        //========================
+        private void SetupLowStockGridStyle()
+        {
+            // Background and base settings
+            lowstockgrid.BackgroundColor = Color.White;
+            lowstockgrid.BorderStyle = BorderStyle.None;
+            lowstockgrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            lowstockgrid.RowHeadersVisible = false;
+            lowstockgrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            lowstockgrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            lowstockgrid.MultiSelect = true;
+            lowstockgrid.ReadOnly = true;
+            lowstockgrid.AllowUserToAddRows = false;
+            // Font and Style for the content cells
+            lowstockgrid.DefaultCellStyle.Font = new Font("Segoe UI", 12, FontStyle.Regular);
+            lowstockgrid.DefaultCellStyle.BackColor = Color.White;
+            lowstockgrid.DefaultCellStyle.ForeColor = Color.Black;
+            lowstockgrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(12, 17, 44);
+            lowstockgrid.DefaultCellStyle.SelectionForeColor = Color.White;
+            // Font and Style for the Column Headers
+            lowstockgrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 13, FontStyle.Bold);
+            lowstockgrid.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
+            lowstockgrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+            lowstockgrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
+            lowstockgrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
+            // Required for custom header background colors to show
+            lowstockgrid.EnableHeadersVisualStyles = false;
+            // Height for the rows so they don't look cramped
+            lowstockgrid.RowTemplate.Height = 40;
+        }
+
+
+        //========================
+        //STOCK-IN AND STOCK-OUT FUNCTION
+        //========================
+        private void lowstockin_Click(object sender, EventArgs e) => OpenLowStockLogInfoForm("Stock-in");
+        private void lowstockout_Click(object sender, EventArgs e) => OpenLowStockLogInfoForm("Stock-out");
+
+
+        private void OpenLowStockLogInfoForm(string action)
+        {
+            // 1. Check if rows are selected
+            if (lowstockgrid.SelectedRows.Count == 0)
+            {
+                ProductNoSelect productnoselect = new ProductNoSelect("Please select at least one product.");
+                productnoselect.ShowDialog();
+                return;
+            }
+
+            if (action == "Stock-out")
+            {
+                foreach (DataGridViewRow row in lowstockgrid.SelectedRows)
+                {
+                    int currentStock = Convert.ToInt32(row.Cells["Stocks"].Value);
+                    if (currentStock <= 0)
+                    {
+                        StockoutZeroStock stockoutzerostock = new StockoutZeroStock("Cannot stockout selected product(s) because it has 0 stocks.");
+                        stockoutzerostock.ShowDialog();
+                        return;
+                    }
+                }
+            }
+
+            // 2. Create a DataTable to hold the selected items 
+            DataTable selectedItems = new DataTable();
+            selectedItems.Columns.Add("ProductID");
+            selectedItems.Columns.Add("ProductName");
+            selectedItems.Columns.Add("Stocks");
+            selectedItems.Columns.Add("Price");
+
+            // 3. Fill the table with selected rows
+            foreach (DataGridViewRow row in lowstockgrid.SelectedRows)
+            {
+                selectedItems.Rows.Add(
+                    row.Cells["ProductID"].Value,
+                    row.Cells["ProductName"].Value,
+                    row.Cells["Stocks"].Value,
+                    row.Cells["Price"].Value
+                );
+            }
+
+            // 4. Open the form and pass the data
+            LogInfoForm logForm = new LogInfoForm(selectedItems, action);
+            logForm.ShowDialog();
+            // After the form closes, this code runs automatic
+            RefreshAllGridsAfterFormClose();
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //------------------------------------------------- NO STOCK SECTION ------------------------------------------------------
+        private void nobtn_Click(object sender, EventArgs e)
+        {
+            SetActiveButton(nobtn);
+            ShowPanel(nocont);
+            LoadProductsToNoStockGrid();
+            SetupNoStockGridStyle();
+        }
+
+
+        //========================
+        //DISPLAY PRODUCTS TO NO STOCK GRID
+        //========================
+        private void LoadProductsToNoStockGrid()
+        {
+            string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
+            string query = "SELECT ProductID, ProductName, Category, SubCategory, Price, Stocks FROM Products WHERE Stocks = 0";
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+                    nostockgrid.DataSource = dt;
+                    // Header Names and Formatting
+                    nostockgrid.Columns["ProductID"].HeaderText = "ID";
+                    nostockgrid.Columns["ProductID"].Width = 40;
+                    nostockgrid.Columns["ProductName"].HeaderText = "Product Name";
+                    nostockgrid.Columns["Category"].HeaderText = "Category";
+                    nostockgrid.Columns["SubCategory"].HeaderText = "Sub-Category";
+                    nostockgrid.Columns["Price"].HeaderText = "Price (PHP)";
+                    nostockgrid.Columns["Price"].DefaultCellStyle.Format = "N2";
+                    nostockgrid.Columns["Stocks"].HeaderText = "Stock Level";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading no stock items: " + ex.Message);
+            }
+        }
+
+
+        //========================
+        //NO STOCK GRID DESIGN
+        //========================
+        private void SetupNoStockGridStyle()
+        {
+            // Background and base settings
+            nostockgrid.BackgroundColor = Color.White;
+            nostockgrid.BorderStyle = BorderStyle.None;
+            nostockgrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            nostockgrid.RowHeadersVisible = false;
+            nostockgrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            nostockgrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            nostockgrid.MultiSelect = true;
+            nostockgrid.ReadOnly = true;
+            nostockgrid.AllowUserToAddRows = false;
+            // Font and Style for the content cells
+            nostockgrid.DefaultCellStyle.Font = new Font("Segoe UI", 12, FontStyle.Regular);
+            nostockgrid.DefaultCellStyle.BackColor = Color.White;
+            nostockgrid.DefaultCellStyle.ForeColor = Color.Black;
+            nostockgrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(12, 17, 44);
+            nostockgrid.DefaultCellStyle.SelectionForeColor = Color.White;
+            // Font and Style for the Column Headers
+            nostockgrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 13, FontStyle.Bold);
+            nostockgrid.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
+            nostockgrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+            nostockgrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
+            nostockgrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
+            // Required for custom header background colors to show
+            nostockgrid.EnableHeadersVisualStyles = false;
+            // Height for the rows so they don't look cramped
+            nostockgrid.RowTemplate.Height = 40;
+        }
+
+
+        //========================
+        //STOCK-IN AND FUNCTION
+        //========================
+        private void nostockin_Click(object sender, EventArgs e) => OpenNoStockLogInfoForm("Stock-in");
+        
+
+        private void OpenNoStockLogInfoForm(string action)
+        {
+            // 1. Check if rows are selected
+            if (nostockgrid.SelectedRows.Count == 0)
+            {
+                ProductNoSelect productnoselect = new ProductNoSelect("Please select at least one product.");
+                productnoselect.ShowDialog();
+                return;
+            }
+
+
+            // 2. Create a DataTable to hold the selected items 
+            DataTable selectedItems = new DataTable();
+            selectedItems.Columns.Add("ProductID");
+            selectedItems.Columns.Add("ProductName");
+            selectedItems.Columns.Add("Stocks");
+            selectedItems.Columns.Add("Price");
+
+            // 3. Fill the table with selected rows
+            foreach (DataGridViewRow row in nostockgrid.SelectedRows)
+            {
+                selectedItems.Rows.Add(
+                    row.Cells["ProductID"].Value,
+                    row.Cells["ProductName"].Value,
+                    row.Cells["Stocks"].Value,
+                    row.Cells["Price"].Value
+                );
+            }
+
+            // 4. Open the form and pass the data
+            LogInfoForm logForm = new LogInfoForm(selectedItems, action);
+            logForm.ShowDialog();
+            // After the form closes, this code runs automatic
+            RefreshAllGridsAfterFormClose();
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //--------------------------------------------- LOGS SECTION -----------------------------------------------------------
+
+      
+        private void logsbtn_Click(object sender, EventArgs e)
+        {
+            SetActiveButton(logsbtn);
+            ShowPanel(logscont);
+            SetupLogsGridStyle();
+            LoadProductsToLogsGrid();
+
+        }
+
+
+
+
+        //========================
+        //LOGS EXPORT AND CLEAR BUTTON DESIGN
+        //========================
+        private Color originalBaseColor = Color.FromArgb(12, 17, 44);
+        private Color originalTextColor = Color.White;
+        private void exportbtn_MouseDown(object sender, MouseEventArgs e)
+        {
+            exportbtn.BaseColor = Color.White;
+            exportbtn.ForeColor = Color.FromArgb(12, 17, 44);
+        }
+
+        private void exportbtn_MouseUp(object sender, MouseEventArgs e)
+        {
+            exportbtn.BaseColor = originalBaseColor;
+            exportbtn.ForeColor = originalTextColor;
+        }
+
+        private void clearbtn_MouseDown(object sender, MouseEventArgs e)
+        {
+            clearbtn.BaseColor = Color.Gray;
+            clearbtn.ForeColor = Color.White;
+        }
+
+        private void clearbtn_MouseUp(object sender, MouseEventArgs e)
+        {
+            clearbtn.BaseColor = Color.White;
+            clearbtn.ForeColor = Color.FromArgb(12, 17, 44);
+        }
+
+
+
+
+
+        //========================
+        //LOGS CATEGORY DROPDOWN FUNCTION
+        //========================
+        private void logscategdrop_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            logssubcategdrop.Items.Clear();
+            logssubcategdrop.Items.Add("All");
+
+            switch (logscategdrop.SelectedItem.ToString())
+            {
+                case "Whole Bikes":
+                    logssubcategdrop.Items.Add("Mountain Bikes");
+                    logssubcategdrop.Items.Add("Road Bikes");
+                    logssubcategdrop.Items.Add("Fixie Bikes");
+                    logssubcategdrop.Items.Add("Gravel Bikse");
+                    logssubcategdrop.Items.Add("Kids Bikes");
+                    logssubcategdrop.Items.Add("Folding Bikes");
+                    logssubcategdrop.Items.Add("BMX Bikes");
+                    logssubcategdrop.Items.Add("Electric Bikes");
+                    logssubcategdrop.Items.Add("Fat Bikes");
+
+                    break;
+
+                case "Bike Parts":
+                    logssubcategdrop.Items.Add("Framesets");
+                    logssubcategdrop.Items.Add("Cockpit");
+                    logssubcategdrop.Items.Add("Wheelsets");
+                    logssubcategdrop.Items.Add("Drivetrain");
+                    logssubcategdrop.Items.Add("Braking System");
+                    logssubcategdrop.Items.Add("Miscellaneous");
+
+                    break;
+
+                case "Accessories":
+                    logssubcategdrop.Items.Add("Safety Gear");
+                    logssubcategdrop.Items.Add("Bike Attachments");
+                    logssubcategdrop.Items.Add("Security");
+                    logssubcategdrop.Items.Add("Storage");
+                    logssubcategdrop.Items.Add("Maintenance");
+                    logssubcategdrop.Items.Add("Miscellaneous");
+                    break;
+
+                case "All":
+
+                    break;
+            }
+            
+
+            logssubcategdrop.SelectedIndex = 0; // Auto selects All
+        }
+
+        //=========================
+        //FILTER BUTTON FUNCTION
+        //=========================
+        private void filterbtn_Click(object sender, EventArgs e)
+        {
+            // Make sure we have a datasource to work with
+            if (logsgrid.DataSource == null) return;
+
+            // Get the underlying DataTable
+            DataTable dt = (DataTable)logsgrid.DataSource;
+
+            if (!isFiltering)
+            {
+                // --- TURN ON FILTER ---
+                isFiltering = true;
+                filterbtn.BackColor = Color.LightGreen;
+
+                string category = logscategdrop.SelectedItem?.ToString();
+                string subCategory = logssubcategdrop.SelectedItem?.ToString();
+
+                // Build the filter string
+                List<string> filters = new List<string>();
+
+                if (category != "All")
+                    filters.Add($"Category = '{category}'");
+
+                if (subCategory != "All")
+                    filters.Add($"SubCategory = '{subCategory}'");
+
+                // Apply to the DataView
+                dt.DefaultView.RowFilter = string.Join(" AND ", filters);
+            }
+            else
+            {
+                // --- RESET TO DEFAULT ---
+                isFiltering = false;
+                filterbtn.BackColor = SystemColors.Control;
+
+                
+
+                // Clear the filter
+                dt.DefaultView.RowFilter = "";
+            }
+        }
+
+
+
+        //========================
+        //DISPLAY LOGS TO LOGS GRID
+        //========================
+        private void LoadProductsToLogsGrid()
+        {
+            string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
+            string query = "SELECT l.LogID, p.Category, p.SubCategory, u.Username, p.ProductID, p.ProductName, l.ActionType, l.Quantity, l.UnitPrice, l.TotalPrice, l.LogDate, l.LogDescription, l.BatchID, CONVERT(VARCHAR(10), l.LogDate, 112) + '-' + LEFT(CAST(l.BatchID AS VARCHAR(50)), 4) AS BatchReference FROM Logs l INNER JOIN Products p on l.ProductID = p.ProductID INNER JOIN Users u on l.UserID = u.UserID ORDER BY l.LogDate DESC";
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+                    logsgrid.DataSource = dt;
+
+
+                    // Hiding unnecessary columns in the Logs Grid to make it cleaner, but will be used for the details form when a row is double clicked
+                    if (logsgrid.Columns["LogDescription"] !=null && logsgrid.Columns["ProductID"] !=null && logsgrid.Columns["Username"] !=null && logsgrid.Columns["Category"] != null && logsgrid.Columns["SubCategory"] != null)
+                    {
+                        logsgrid.Columns["LogDescription"].Visible = false;
+                        logsgrid.Columns["ProductID"].Visible = false;
+                        logsgrid.Columns["Username"].Visible = false;
+                        logsgrid.Columns["Category"].Visible = false;
+                        logsgrid.Columns["SubCategory"].Visible = false;
+                    }
+
+
+                    // Header Names and Formatting
+                    if (logsgrid.Columns["LogID"] != null) logsgrid.Columns["LogID"].Visible = false;
+                    if (logsgrid.Columns["BatchID"] != null) logsgrid.Columns["BatchID"].Visible = false;
+                    
+                    if (logsgrid.Columns["BatchReference"] != null)
+                    {
+                        logsgrid.Columns["BatchReference"].HeaderText = "Batch Ref";
+                        logsgrid.Columns["BatchReference"].DisplayIndex = 0; // Moves it to the front
+                        
+                    }
+                    logsgrid.Columns["ProductName"].HeaderText = "Product Name";
+                    logsgrid.Columns["ActionType"].HeaderText = "Action";
+                    logsgrid.Columns["Quantity"].HeaderText = "Quantity";
+                    logsgrid.Columns["UnitPrice"].HeaderText = "Unit Price";
+                    logsgrid.Columns["TotalPrice"].HeaderText = "Total Price";
+                    logsgrid.Columns["LogDate"].HeaderText = "Date & Time";
+
+                    
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading logs: " + ex.Message);
+            }
+        }
+
+
+        //========================
+        //LOGS GRID DOUBLE CLICK FUNCTION TO SEE FULL DETAILS
+        //========================
+        private void logsgrid_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // Check if the user clicked a valid row
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow row = logsgrid.Rows[e.RowIndex];
+
+                // Extracting data from cells
+                string batchRef = row.Cells["BatchReference"].Value.ToString();
+                string productname = row.Cells["ProductName"].Value.ToString(); 
+                string logId = row.Cells["LogID"].Value.ToString();
+                string username = row.Cells["Username"].Value.ToString();
+                string prod = row.Cells["ProductID"].Value.ToString();
+                string action = row.Cells["ActionType"].Value.ToString();
+                string qty = row.Cells["Quantity"].Value.ToString();
+                string price = row.Cells["UnitPrice"].Value.ToString();
+                string total = row.Cells["TotalPrice"].Value.ToString();
+                string date = row.Cells["LogDate"].Value.ToString();
+                string desc = row.Cells["LogDescription"].Value.ToString();
+
+                // Detail form
+                LogsFullDetails details = new LogsFullDetails( batchRef, productname, logId, username, prod, action, qty, price, total, date, desc);
+                details.ShowDialog();
+            }
+        }
+
+
+
+
+        //========================
+        //LOGS GRID DESIGN
+        //========================
+        private void SetupLogsGridStyle()
+        {
+            // Background and base settings
+            logsgrid.BackgroundColor = Color.White;
+            logsgrid.BorderStyle = BorderStyle.None;
+            logsgrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            logsgrid.RowHeadersVisible = false;
+            logsgrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            logsgrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            logsgrid.MultiSelect = true;
+            logsgrid.ReadOnly = true;
+            logsgrid.AllowUserToAddRows = false;
+
+            // Font and Style for the content cells
+            logsgrid.DefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Regular);
+            logsgrid.DefaultCellStyle.BackColor = Color.White;
+            logsgrid.DefaultCellStyle.ForeColor = Color.Black;
+            logsgrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(12, 17, 44);
+            logsgrid.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            // Font and Style for the Column Headers
+            logsgrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+            logsgrid.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
+            logsgrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+            logsgrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
+            logsgrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
+
+            // Required for custom header background colors to show
+            logsgrid.EnableHeadersVisualStyles = false;
+
+            // Height for the rows so they don't look cramped
+            logsgrid.RowTemplate.Height = 40;
+
+        }
+
+
+
+        //========================
+        //LOGS CLEAR BUTTON FUNCTION
+        //========================
+        private void clearbtn_Click(object sender, EventArgs e)
+        {
+
+            if (logsgrid.SelectedRows.Count == 0)
+            {
+                ClearNoSelect clearnoselect = new ClearNoSelect("Please select at least one product to clear.");
+                clearnoselect.ShowDialog();
+                return;
+            }
+            // Use the custom PromptForm
+            ClearPrompt prompt = new ClearPrompt("How would you like to clear the logs?");
+            prompt.ShowDialog();
+
+            string query = "";
+            List<int> ids = new List<int>();
+
+            if (prompt.UserChoice == "Selected")
+            {
+                foreach (DataGridViewRow row in logsgrid.SelectedRows)
+                    ids.Add(Convert.ToInt32(row.Cells["LogID"].Value));
+                query = $"DELETE FROM Logs WHERE LogID IN ({string.Join(",", ids)})";
+            }
+            else if (prompt.UserChoice == "Batch")
+            {
+                foreach (DataGridViewRow row in logsgrid.SelectedRows)
+                    ids.Add(Convert.ToInt32(row.Cells["LogID"].Value));
+                query = $@"DELETE FROM Logs WHERE BatchID IN (SELECT BatchID FROM Logs WHERE LogID IN ({string.Join(",", ids)}))";
+            }
+            else if (prompt.UserChoice == "All")
+            {
+                if (MessageBox.Show("Are you ABSOLUTELY sure? This deletes everything.", "Warning", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                    query = "DELETE FROM Logs";
+            }
+
+            if (!string.IsNullOrEmpty(query))
+            {
+                DB.ExecuteNonQuery(query);
+                LoadProductsToGrid();
+                RefreshAllGridsAfterFormClose();
+                
+            }
+
+            
+        }
+
+
+
+        //========================
+        //LOGS EXPORT BUTTON FUNCTION
+        //========================
+        private void exportbtn_Click(object sender, EventArgs e)
+        {
+
+            
+            if (logsgrid.SelectedRows.Count == 0)
+            {
+                ExportNoSelect exportnoselect = new ExportNoSelect("Please select at least one log to export.");
+                exportnoselect.ShowDialog();
+                return;
+            }
+
+            // 1. Capture selected IDs
+            List<int> selectedLogIds = new List<int>();
+            foreach (DataGridViewRow row in logsgrid.SelectedRows)
+            {
+                selectedLogIds.Add(Convert.ToInt32(row.Cells["LogID"].Value));
+            }
+
+            // 2. Show your custom ExportPrompt
+            ExportPrompt prompt = new ExportPrompt("How would you like to export the selected logs?");
+            prompt.ShowDialog();
+
+            // 3. Check the UserChoice from your PromptForm
+            List<int> finalIdsToExport = new List<int>();
+
+            if (prompt.UserChoice == "Selected")
+            {
+                finalIdsToExport = selectedLogIds;
+            }
+            else if (prompt.UserChoice == "Batch")
+            {
+                finalIdsToExport = GetFullBatchLogIds(selectedLogIds);
+            }
+            else
+            {
+                // User closed the form or clicked cancel
+                return;
+            }
+
+            // 4. Launch Export Form with the determined list
+            ExportForm exportForm = new ExportForm(finalIdsToExport);
+            exportForm.ShowDialog();
+        }
+
+
+
+
+
+
+        //========================
+        // Helper function to get all LogIDs in the same batches as the selected LogIDs
+        //========================
+        private List<int> GetFullBatchLogIds(List<int> selectedLogIds)
+        {
+            List<int> allLogIdsInBatches = new List<int>();
+
+            // Convert list to comma-separated string for SQL
+            string idList = string.Join(",", selectedLogIds);
+
+            // This query finds every LogID that shares a BatchID with any of the selected rows
+            string query = $@"
+                SELECT LogID FROM Logs 
+                WHERE BatchID IN (
+                    SELECT BatchID FROM Logs WHERE LogID IN ({idList})
+                )";
+
+            DataTable dt = DB.GetTable(query); // Using the existing DB helper
+            foreach (DataRow row in dt.Rows)
+            {
+                allLogIdsInBatches.Add(Convert.ToInt32(row["LogID"]));
+            }
+
+            return allLogIdsInBatches;
+        }
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //------------------------------------------- ACCOUNTS SECTION -----------------------------------------------------
+        private void accountsbtn_Click(object sender, EventArgs e)
+        {
+            SetActiveButton(accountsbtn);
+            ShowPanel(accountscont);
+        }
+
+
+
+
+        //---------------------------------------------- LOGOUT FUNCTION -----------------------------------------------------
+        
+        
+        private void foxButton6_Click(object sender, EventArgs e)
+        {
+            DialogResult confirm = MessageBox.Show(
+        "Are you sure you want to logout?",
+        "Logout",
+        MessageBoxButtons.YesNo,
+        MessageBoxIcon.Question
+    );
+
+            if (confirm == DialogResult.Yes)
+            {
+                login Login = new login();
+                Login.Show();
+                this.Close();
+            }
+        }
+
+
+
+
+
+
+        
+
+        private void panel4_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void foxBigLabel1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void home_btn_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void crownButton1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void logscont_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void admintext_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void foxBigLabel2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void foxBigLabel2_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void foxBigLabel7_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        
+        
+
+        
+
+       
+
+        private void productlistnum_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void logsgrid_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void searchbarpic_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        
+    }
+}
