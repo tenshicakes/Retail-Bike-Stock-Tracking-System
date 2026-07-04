@@ -28,11 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LogsFullDetails));
             this.materialCard3 = new ReaLTaiizor.Controls.MaterialCard();
             this.lblProductname = new ReaLTaiizor.Controls.FoxBigLabel();
             this.materialCard2 = new ReaLTaiizor.Controls.MaterialCard();
-            this.lblDesc = new ReaLTaiizor.Controls.DungeonTextBox();
             this.lblBatchid = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.lblDesc = new ReaLTaiizor.Controls.DungeonTextBox();
             this.fulldetailscont = new ReaLTaiizor.Controls.MaterialCard();
             this.foxBigLabel7 = new ReaLTaiizor.Controls.FoxBigLabel();
             this.foxBigLabel6 = new ReaLTaiizor.Controls.FoxBigLabel();
@@ -49,10 +50,13 @@
             this.lblLogID = new ReaLTaiizor.Controls.FoxBigLabel();
             this.lblusername = new ReaLTaiizor.Controls.FoxBigLabel();
             this.DetailsForm = new ReaLTaiizor.Forms.AirForm();
+            this.desclbl = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.materialCard3.SuspendLayout();
             this.materialCard2.SuspendLayout();
             this.fulldetailscont.SuspendLayout();
             this.DetailsForm.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // materialCard3
@@ -66,7 +70,7 @@
             this.materialCard3.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.materialCard3.Name = "materialCard3";
             this.materialCard3.Padding = new System.Windows.Forms.Padding(14);
-            this.materialCard3.Size = new System.Drawing.Size(753, 41);
+            this.materialCard3.Size = new System.Drawing.Size(707, 41);
             this.materialCard3.TabIndex = 20;
             // 
             // lblProductname
@@ -86,17 +90,33 @@
             // materialCard2
             // 
             this.materialCard2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.materialCard2.Controls.Add(this.pictureBox1);
+            this.materialCard2.Controls.Add(this.desclbl);
             this.materialCard2.Controls.Add(this.lblBatchid);
             this.materialCard2.Controls.Add(this.lblDesc);
             this.materialCard2.Depth = 0;
             this.materialCard2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.materialCard2.Location = new System.Drawing.Point(517, 79);
+            this.materialCard2.Location = new System.Drawing.Point(471, 96);
             this.materialCard2.Margin = new System.Windows.Forms.Padding(14);
             this.materialCard2.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.materialCard2.Name = "materialCard2";
             this.materialCard2.Padding = new System.Windows.Forms.Padding(14);
             this.materialCard2.Size = new System.Drawing.Size(259, 331);
             this.materialCard2.TabIndex = 20;
+            // 
+            // lblBatchid
+            // 
+            this.lblBatchid.BackColor = System.Drawing.Color.Transparent;
+            this.lblBatchid.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBatchid.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.lblBatchid.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.lblBatchid.LineColor = System.Drawing.Color.Transparent;
+            this.lblBatchid.Location = new System.Drawing.Point(42, 135);
+            this.lblBatchid.Name = "lblBatchid";
+            this.lblBatchid.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.lblBatchid.Size = new System.Drawing.Size(200, 32);
+            this.lblBatchid.TabIndex = 18;
+            this.lblBatchid.Text = "Batch ID";
             // 
             // lblDesc
             // 
@@ -108,32 +128,18 @@
             this.lblDesc.EdgeColor = System.Drawing.Color.Transparent;
             this.lblDesc.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDesc.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.lblDesc.Location = new System.Drawing.Point(17, 17);
+            this.lblDesc.Location = new System.Drawing.Point(17, 57);
             this.lblDesc.MaxLength = 32767;
             this.lblDesc.Multiline = true;
             this.lblDesc.Name = "lblDesc";
             this.lblDesc.Padding = new System.Windows.Forms.Padding(7);
             this.lblDesc.ReadOnly = true;
-            this.lblDesc.Size = new System.Drawing.Size(225, 112);
+            this.lblDesc.Size = new System.Drawing.Size(225, 72);
             this.lblDesc.TabIndex = 10;
             this.lblDesc.TabStop = false;
             this.lblDesc.Text = "Description";
             this.lblDesc.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
             this.lblDesc.UseSystemPasswordChar = false;
-            // 
-            // lblBatchid
-            // 
-            this.lblBatchid.BackColor = System.Drawing.Color.Transparent;
-            this.lblBatchid.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBatchid.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.lblBatchid.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
-            this.lblBatchid.LineColor = System.Drawing.Color.Transparent;
-            this.lblBatchid.Location = new System.Drawing.Point(33, 137);
-            this.lblBatchid.Name = "lblBatchid";
-            this.lblBatchid.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.lblBatchid.Size = new System.Drawing.Size(200, 32);
-            this.lblBatchid.TabIndex = 18;
-            this.lblBatchid.Text = "Batch ID";
             // 
             // fulldetailscont
             // 
@@ -154,12 +160,12 @@
             this.fulldetailscont.Controls.Add(this.lblusername);
             this.fulldetailscont.Depth = 0;
             this.fulldetailscont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.fulldetailscont.Location = new System.Drawing.Point(23, 79);
+            this.fulldetailscont.Location = new System.Drawing.Point(23, 96);
             this.fulldetailscont.Margin = new System.Windows.Forms.Padding(14);
             this.fulldetailscont.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.fulldetailscont.Name = "fulldetailscont";
             this.fulldetailscont.Padding = new System.Windows.Forms.Padding(14);
-            this.fulldetailscont.Size = new System.Drawing.Size(487, 331);
+            this.fulldetailscont.Size = new System.Drawing.Size(439, 331);
             this.fulldetailscont.TabIndex = 10;
             // 
             // foxBigLabel7
@@ -169,7 +175,7 @@
             this.foxBigLabel7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.foxBigLabel7.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel7.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel7.Location = new System.Drawing.Point(19, 257);
+            this.foxBigLabel7.Location = new System.Drawing.Point(17, 217);
             this.foxBigLabel7.Margin = new System.Windows.Forms.Padding(4);
             this.foxBigLabel7.Name = "foxBigLabel7";
             this.foxBigLabel7.Size = new System.Drawing.Size(87, 32);
@@ -183,7 +189,7 @@
             this.foxBigLabel6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.foxBigLabel6.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel6.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel6.Location = new System.Drawing.Point(19, 217);
+            this.foxBigLabel6.Location = new System.Drawing.Point(19, 257);
             this.foxBigLabel6.Margin = new System.Windows.Forms.Padding(4);
             this.foxBigLabel6.Name = "foxBigLabel6";
             this.foxBigLabel6.Size = new System.Drawing.Size(87, 32);
@@ -225,7 +231,7 @@
             this.foxBigLabel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.foxBigLabel3.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel3.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel3.Location = new System.Drawing.Point(19, 97);
+            this.foxBigLabel3.Location = new System.Drawing.Point(18, 57);
             this.foxBigLabel3.Margin = new System.Windows.Forms.Padding(4);
             this.foxBigLabel3.Name = "foxBigLabel3";
             this.foxBigLabel3.Size = new System.Drawing.Size(69, 32);
@@ -239,7 +245,7 @@
             this.foxBigLabel2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.foxBigLabel2.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel2.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel2.Location = new System.Drawing.Point(19, 57);
+            this.foxBigLabel2.Location = new System.Drawing.Point(19, 97);
             this.foxBigLabel2.Margin = new System.Windows.Forms.Padding(4);
             this.foxBigLabel2.Name = "foxBigLabel2";
             this.foxBigLabel2.Size = new System.Drawing.Size(69, 32);
@@ -267,7 +273,7 @@
             this.lblAction.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.lblAction.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.lblAction.LineColor = System.Drawing.Color.Transparent;
-            this.lblAction.Location = new System.Drawing.Point(124, 97);
+            this.lblAction.Location = new System.Drawing.Point(124, 57);
             this.lblAction.Margin = new System.Windows.Forms.Padding(4);
             this.lblAction.Name = "lblAction";
             this.lblAction.Size = new System.Drawing.Size(115, 32);
@@ -281,7 +287,7 @@
             this.lblDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.lblDate.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.lblDate.LineColor = System.Drawing.Color.Transparent;
-            this.lblDate.Location = new System.Drawing.Point(124, 217);
+            this.lblDate.Location = new System.Drawing.Point(124, 257);
             this.lblDate.Margin = new System.Windows.Forms.Padding(4);
             this.lblDate.Name = "lblDate";
             this.lblDate.Size = new System.Drawing.Size(274, 32);
@@ -309,7 +315,7 @@
             this.lblTotal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.lblTotal.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.lblTotal.LineColor = System.Drawing.Color.Transparent;
-            this.lblTotal.Location = new System.Drawing.Point(124, 257);
+            this.lblTotal.Location = new System.Drawing.Point(124, 217);
             this.lblTotal.Margin = new System.Windows.Forms.Padding(4);
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Size = new System.Drawing.Size(274, 32);
@@ -337,7 +343,7 @@
             this.lblLogID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.lblLogID.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.lblLogID.LineColor = System.Drawing.Color.Transparent;
-            this.lblLogID.Location = new System.Drawing.Point(124, 57);
+            this.lblLogID.Location = new System.Drawing.Point(124, 97);
             this.lblLogID.Margin = new System.Windows.Forms.Padding(4);
             this.lblLogID.Name = "lblLogID";
             this.lblLogID.Size = new System.Drawing.Size(130, 32);
@@ -370,12 +376,13 @@
             this.DetailsForm.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.DetailsForm.Image = null;
             this.DetailsForm.Location = new System.Drawing.Point(0, 0);
-            this.DetailsForm.MinimumSize = new System.Drawing.Size(800, 450);
+            this.DetailsForm.MaximumSize = new System.Drawing.Size(755, 450);
+            this.DetailsForm.MinimumSize = new System.Drawing.Size(755, 450);
             this.DetailsForm.Movable = true;
             this.DetailsForm.Name = "DetailsForm";
             this.DetailsForm.NoRounding = false;
-            this.DetailsForm.Sizable = true;
-            this.DetailsForm.Size = new System.Drawing.Size(800, 450);
+            this.DetailsForm.Sizable = false;
+            this.DetailsForm.Size = new System.Drawing.Size(755, 450);
             this.DetailsForm.SmartBounds = true;
             this.DetailsForm.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.DetailsForm.TabIndex = 0;
@@ -383,14 +390,39 @@
             this.DetailsForm.Transparent = false;
             this.DetailsForm.Click += new System.EventHandler(this.DetailsForm_Click);
             // 
+            // desclbl
+            // 
+            this.desclbl.BackColor = System.Drawing.Color.Transparent;
+            this.desclbl.Font = new System.Drawing.Font("Segoe UI", 14.25F);
+            this.desclbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.desclbl.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.desclbl.LineColor = System.Drawing.Color.Transparent;
+            this.desclbl.Location = new System.Drawing.Point(70, 17);
+            this.desclbl.Name = "desclbl";
+            this.desclbl.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.desclbl.Size = new System.Drawing.Size(119, 32);
+            this.desclbl.TabIndex = 19;
+            this.desclbl.Text = "Description";
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(17, 198);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(225, 116);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 20;
+            this.pictureBox1.TabStop = false;
+            // 
             // LogsFullDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(755, 450);
             this.Controls.Add(this.DetailsForm);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.MinimumSize = new System.Drawing.Size(800, 450);
+            this.MaximumSize = new System.Drawing.Size(755, 450);
+            this.MinimumSize = new System.Drawing.Size(755, 450);
             this.Name = "LogsFullDetails";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = " ";
@@ -399,6 +431,7 @@
             this.materialCard2.ResumeLayout(false);
             this.fulldetailscont.ResumeLayout(false);
             this.DetailsForm.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -426,5 +459,7 @@
         private ReaLTaiizor.Controls.FoxBigLabel lblLogID;
         private ReaLTaiizor.Controls.FoxBigLabel lblusername;
         private ReaLTaiizor.Forms.AirForm DetailsForm;
+        private ReaLTaiizor.Controls.FoxBigLabel desclbl;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }

@@ -100,7 +100,7 @@ namespace Capstone_Montalan
             }
 
             // Set clicked button to active (vice versa colors)
-            clickedBtn.BaseColor = Color.White;
+            clickedBtn.BaseColor = Color.Gray;
             clickedBtn.ForeColor = Color.FromArgb(12, 17, 44);
 
             activeButton = clickedBtn;
@@ -943,10 +943,12 @@ namespace Capstone_Montalan
 
             if (!isFiltering)
             {
-                // --- TURN ON FILTER ---
-                isFiltering = true;
-                filterbtn.BackColor = Color.LightGreen;
 
+                isFiltering = !isFiltering;
+                
+                    filterbtn.BaseColor = Color.Gray;
+                    filterbtn.ForeColor = Color.White;
+                                            
                 string category = logscategdrop.SelectedItem?.ToString();
                 string subCategory = logssubcategdrop.SelectedItem?.ToString();
 
@@ -964,12 +966,8 @@ namespace Capstone_Montalan
             }
             else
             {
-                // --- RESET TO DEFAULT ---
-                isFiltering = false;
-                filterbtn.BackColor = SystemColors.Control;
-
-                
-
+                filterbtn.BaseColor = Color.FromArgb(12, 17, 44);
+                filterbtn.ForeColor = Color.White;
                 // Clear the filter
                 dt.DefaultView.RowFilter = "";
             }
@@ -1013,11 +1011,13 @@ namespace Capstone_Montalan
                     {
                         logsgrid.Columns["BatchReference"].HeaderText = "Batch Ref";
                         logsgrid.Columns["BatchReference"].DisplayIndex = 0; // Moves it to the front
-                        
+                        logsgrid.Columns["BatchReference"].Width = 115;
+
                     }
                     logsgrid.Columns["ProductName"].HeaderText = "Product Name";
                     logsgrid.Columns["ActionType"].HeaderText = "Action";
                     logsgrid.Columns["Quantity"].HeaderText = "Quantity";
+                    logsgrid.Columns["Quantity"].Width = 110;
                     logsgrid.Columns["UnitPrice"].HeaderText = "Unit Price";
                     logsgrid.Columns["TotalPrice"].HeaderText = "Total Price";
                     logsgrid.Columns["LogDate"].HeaderText = "Date & Time";
