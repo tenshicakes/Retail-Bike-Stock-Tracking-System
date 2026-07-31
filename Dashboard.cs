@@ -368,7 +368,7 @@ namespace Capstone_Montalan
                     subcategorydrop.Items.Add("Mountain Bikes");
                     subcategorydrop.Items.Add("Road Bikes");
                     subcategorydrop.Items.Add("Fixie Bikes");
-                    subcategorydrop.Items.Add("Gravel Bikse");
+                    subcategorydrop.Items.Add("Gravel Bikes");
                     subcategorydrop.Items.Add("Kids Bikes");
                     subcategorydrop.Items.Add("Folding Bikes");
                     subcategorydrop.Items.Add("BMX Bikes");
@@ -893,7 +893,7 @@ namespace Capstone_Montalan
                     logssubcategdrop.Items.Add("Mountain Bikes");
                     logssubcategdrop.Items.Add("Road Bikes");
                     logssubcategdrop.Items.Add("Fixie Bikes");
-                    logssubcategdrop.Items.Add("Gravel Bikse");
+                    logssubcategdrop.Items.Add("Gravel Bikes");
                     logssubcategdrop.Items.Add("Kids Bikes");
                     logssubcategdrop.Items.Add("Folding Bikes");
                     logssubcategdrop.Items.Add("BMX Bikes");
@@ -963,11 +963,14 @@ namespace Capstone_Montalan
 
                 // Apply to the DataView
                 dt.DefaultView.RowFilter = string.Join(" AND ", filters);
+                filterbtn.Refresh();
             }
             else
             {
+                isFiltering = !isFiltering;
                 filterbtn.BaseColor = Color.FromArgb(12, 17, 44);
                 filterbtn.ForeColor = Color.White;
+                filterbtn.Refresh();
                 // Clear the filter
                 dt.DefaultView.RowFilter = "";
             }

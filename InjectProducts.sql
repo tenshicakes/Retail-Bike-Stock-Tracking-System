@@ -1,0 +1,50 @@
+﻿INSERT INTO Products (ProductName, Category, SubCategory, Price, Stocks)
+VALUES
+
+-- WHOLE BIKES
+('Trek Marlin 5', 'Whole Bikes', 'Mountain Bikes', 28999.00, 8),
+('Giant Talon 2', 'Whole Bikes', 'Mountain Bikes', 32499.00, 6),
+('Specialized Allez', 'Whole Bikes', 'Road Bikes', 41999.00, 4),
+('Cannondale CAAD Optimo', 'Whole Bikes', 'Road Bikes', 38999.00, 5),
+('State Bicycle 4130', 'Whole Bikes', 'Fixie Bikes', 22999.00, 7),
+('Fuji Feather', 'Whole Bikes', 'Fixie Bikes', 24999.00, 5),
+('Giant Revolt 2', 'Whole Bikes', 'Gravel Bikes', 47999.00, 4),
+('Trinx Gravel GX', 'Whole Bikes', 'Gravel Bikes', 25999.00, 6),
+('RoyalBaby Freestyle 16', 'Whole Bikes', 'Kids Bikes', 8999.00, 10),
+('BTwin Kids 20', 'Whole Bikes', 'Kids Bikes', 11999.00, 8),
+('Dahon Mariner D8', 'Whole Bikes', 'Folding Bikes', 35999.00, 3),
+('Tern Link A7', 'Whole Bikes', 'Folding Bikes', 32999.00, 5),
+('Mongoose Legion L20', 'Whole Bikes', 'BMX Bikes', 15999.00, 9),
+('Haro Downtown BMX', 'Whole Bikes', 'BMX Bikes', 18499.00, 6),
+('Giant Talon E+', 'Whole Bikes', 'Electric Bikes', 99999.00, 2),
+('Trek Powerfly 4', 'Whole Bikes', 'Electric Bikes', 139999.00, 2),
+('Mongoose Dolomite', 'Whole Bikes', 'Fat Bikes', 27999.00, 3),
+('Framed Minnesota', 'Whole Bikes', 'Fat Bikes', 45999.00, 2),
+
+-- BIKE PARTS
+('Mountain Bike Frameset', 'Bike Parts', 'Framesets', 8999.00, 12),
+('Road Bike Frameset', 'Bike Parts', 'Framesets', 12999.00, 7),
+('Alloy Handlebar Set', 'Bike Parts', 'Cockpit', 1499.00, 25),
+('Bike Stem 90mm', 'Bike Parts', 'Cockpit', 899.00, 20),
+('29-inch Wheelset', 'Bike Parts', 'Wheelsets', 6999.00, 8),
+('700C Road Wheelset', 'Bike Parts', 'Wheelsets', 8499.00, 6),
+('Shimano Deore Groupset', 'Bike Parts', 'Drivetrain', 15999.00, 5),
+('SRAM NX Eagle Groupset', 'Bike Parts', 'Drivetrain', 18999.00, 4),
+('Hydraulic Disc Brake Set', 'Bike Parts', 'Braking System', 4999.00, 10),
+('Mechanical Disc Brake Set', 'Bike Parts', 'Braking System', 2599.00, 14),
+('Bike Kickstand', 'Bike Parts', 'Miscellaneous', 499.00, 30),
+('Bottle Cage', 'Bike Parts', 'Miscellaneous', 399.00, 40),
+
+-- ACCESSORIES
+('Giro Helmet', 'Accessories', 'Safety Gear', 2499.00, 15),
+('Cycling Gloves', 'Accessories', 'Safety Gear', 799.00, 25),
+('LED Bike Light Set', 'Accessories', 'Bike Attachments', 999.00, 18),
+('Bike Phone Mount', 'Accessories', 'Bike Attachments', 699.00, 22),
+('Heavy Duty U-Lock', 'Accessories', 'Security', 1499.00, 12),
+('Combination Cable Lock', 'Accessories', 'Security', 899.00, 18),
+('Rear Bike Rack', 'Accessories', 'Storage', 1799.00, 9),
+('Handlebar Storage Bag', 'Accessories', 'Storage', 999.00, 15),
+('Bike Cleaning Kit', 'Accessories', 'Maintenance', 1199.00, 14),
+('Chain Lubricant', 'Accessories', 'Maintenance', 399.00, 35),
+('Mini Bike Pump', 'Accessories', 'Miscellaneous', 699.00, 20),
+('Water Bottle', 'Accessories', 'Miscellaneous', 299.00, 40);
