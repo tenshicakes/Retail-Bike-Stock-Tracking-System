@@ -1,0 +1,28 @@
+﻿DATABASES
+
+1. Set the database property to "Copy if newer." This way, whenever the application starts and changes were made to the database,
+It will save the changes to the bin/debug/InventoryDB.mdf and in the next run, it will still have the same changed data. 
+
+2. Always copy the bin/debug/InventoryDB.mdf and paste/replace the root project folder whenever important changes were made during
+the system runtime. So that when performing clean and rebuild, the important data will not be overwritten. 
+
+3. For some reason, setting the InventoryDB.mdf file to "Do not Copy" causes UNC or network path issues when the application is run 
+on another machine. So, it is better to set the database property to "Copy if newer" instead of "Do not Copy."
+
+
+
+GIT CHANGES
+
+1. Since post-build event scripts were removed, the InventoryDB.mdf root file will be included in pushes but not the log.ldf file. 
+So when other PC's who already have the project cloned perform a pull, it is required to either delete their existing log.ldf file or 
+just let it be if its the first time they are pulling the project. 
+
+2. When pushing to the main branch, double-check if the InventoryDB.mdf is included and log.ldf is excluded. 
+
+
+
+NUGET PACKAGES
+
+1. If this project is cloned to another PC, remember to restore the NuGet packages or manually update the NuGet packages to the latest version. 
+
+2. If the NuGet packages are not restored or updated, the project will not compile and will throw errors.
