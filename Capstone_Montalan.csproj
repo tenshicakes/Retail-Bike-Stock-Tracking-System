@@ -333,8 +333,7 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>if exist "$(TargetDir)InventoryDB.mdf" copy /y "$(TargetDir)InventoryDB.mdf" "$(ProjectDir)InventoryDB.mdf"
-
-if exist "$(TargetDir)InventoryDB_log.ldf" copy /y "$(TargetDir)InventoryDB_log.ldf" "$(ProjectDir)InventoryDB_log.ldf"</PostBuildEvent>
+    <PostBuildEvent>
+    </PostBuildEvent>
   </PropertyGroup>
 </Project>
