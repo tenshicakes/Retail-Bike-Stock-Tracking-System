@@ -1,0 +1,100 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Capstone_Montalan
+{
+    public partial class EditAcc : Form
+    {
+
+        private int targetUserId;
+        public EditAcc(int userId, string username, string role)
+        {
+            InitializeComponent();
+            targetUserId = userId;
+
+            editusername_txtbox.Text = username;
+            editrole_cmbox.SelectedItem = role; 
+            editpass_txtbox.Text = ""; 
+            editpass_txtbox.UseSystemPasswordChar = true; 
+        }
+
+
+        private void savechangesbtn_Click(object sender, EventArgs e)
+        {
+            string newUsername = editusername_txtbox.Text.Trim();
+            string newRole = editrole_cmbox.SelectedItem?.ToString();
+            string newPassword = editpass_txtbox.Text.Trim();
+
+            if (string.IsNullOrEmpty(newUsername) || string.IsNullOrEmpty(newRole))
+            {
+                MessageBox.Show("Username and Role cannot be empty.");
+                return;
+            }
+
+            try
+            {
+                string query;
+                List<SqlParameter> parameters = new List<SqlParameter>();
+
+                if (!string.IsNullOrEmpty(newPassword))
+                {
+                    
+
+                    query = "UPDATE Users SET Username = @Username, Role = @Role, Password = @Password WHERE UserID = @UserID";
+                    parameters.Add(new SqlParameter("@Password", newPassword));
+                }
+                else
+                {
+                    query = "UPDATE Users SET Username = @Username, Role = @Role WHERE UserID = @UserID";
+                }
+
+                parameters.Add(new SqlParameter("@Username", newUsername));
+                parameters.Add(new SqlParameter("@Role", newRole));
+                parameters.Add(new SqlParameter("@UserID", targetUserId));
+
+       
+                DB.ExecuteNonQuery(query, parameters.ToArray());
+
+                EditAccSuccess sucess = new EditAccSuccess();
+                sucess.ShowDialog();
+
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating account: " + ex.Message);
+            }
+        }
+
+        private void cancelbtn_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void foxBigLabel3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void foxBigLabel2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void EditAcc_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        
+    }
+}

@@ -194,6 +194,18 @@
       <DependentUpon>Dashboard.cs</DependentUpon>
     </Compile>
     <Compile Include="DB.cs" />
+    <Compile Include="EditAcc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditAcc.Designer.cs">
+      <DependentUpon>EditAcc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EditAccSuccess.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditAccSuccess.Designer.cs">
+      <DependentUpon>EditAccSuccess.cs</DependentUpon>
+    </Compile>
     <Compile Include="ExportForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -265,6 +277,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditAcc.resx">
+      <DependentUpon>EditAcc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditAccSuccess.resx">
+      <DependentUpon>EditAccSuccess.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ExportForm.resx">
       <DependentUpon>ExportForm.cs</DependentUpon>

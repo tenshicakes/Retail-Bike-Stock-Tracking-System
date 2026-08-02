@@ -37,7 +37,7 @@
             this.messagelbl.BackColor = System.Drawing.Color.Transparent;
             this.messagelbl.Font = new System.Drawing.Font("Segoe UI", 11.25F);
             this.messagelbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.messagelbl.Location = new System.Drawing.Point(76, 12);
+            this.messagelbl.Location = new System.Drawing.Point(79, 12);
             this.messagelbl.Name = "messagelbl";
             this.messagelbl.Size = new System.Drawing.Size(168, 19);
             this.messagelbl.TabIndex = 0;
@@ -56,7 +56,7 @@
             this.okbtn.EnabledCalc = true;
             this.okbtn.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.okbtn.ForeColor = System.Drawing.Color.White;
-            this.okbtn.Location = new System.Drawing.Point(94, 47);
+            this.okbtn.Location = new System.Drawing.Point(96, 47);
             this.okbtn.Name = "okbtn";
             this.okbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.okbtn.Size = new System.Drawing.Size(120, 30);

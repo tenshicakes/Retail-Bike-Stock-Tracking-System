@@ -1326,7 +1326,28 @@ namespace Capstone_Montalan
             allaccsgrid.RowTemplate.Height = 40;
         }
 
+        private void editaccbtn_Click(object sender, EventArgs e)
+        {
+            // 1. Ensure a row is actually selected
+            if (allaccsgrid.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a user account to edit.");
+                return;
+            }
 
+            // 2. Extract data from the selected row
+            DataGridViewRow row = allaccsgrid.SelectedRows[0];
+
+            int userId = Convert.ToInt32(row.Cells["UserID"].Value);
+            string username = row.Cells["Username"].Value.ToString();
+            string role = row.Cells["Role"].Value.ToString();
+
+            // 3. Open the EditAcc form and pass the data
+            EditAcc editForm = new EditAcc(userId, username, role);
+            editForm.ShowDialog();
+            RefreshAllGridsAfterFormClose();
+            
+        }
 
         //---------------------------------------------- LOGOUT FUNCTION -----------------------------------------------------
 

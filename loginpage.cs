@@ -25,39 +25,39 @@ namespace Capstone_Montalan
 
 
 
-        
 
-        //---------- LOCKOUT LOGIC VARIABLES AND METHODS ----------
+        //======================= LOCKOUT LOGIC VARIABLES AND METHODS =========================
+
         int loginAttempts = 0;
         int lockoutSeconds = 30;
         bool isLockedOut = false;
         private void StartLockout()
         {
             isLockedOut = true;
-            lockoutSeconds = 30; // Set the countdown
-            loginbtn.Enabled = false; // Physically disable the button
-            lockout.Start(); // Start the Timer tool you added
-            loginbtn.Refresh(); // Update the button text immediately
+            lockoutSeconds = 30; 
+            loginbtn.Enabled = false; 
+            lockout.Start(); 
+            loginbtn.Refresh(); 
 
             MessageBox.Show("Too many failed attempts. Access disabled for 30 seconds.", "Security Alert");
         }
 
         private void timer1_Tick(object sender, EventArgs e)
         {
-            lockoutSeconds--; // Subtract 1 second every tick
+            lockoutSeconds--; 
 
             if (lockoutSeconds <= 0)
             {
-                // RESET EVERYTHING
+                
                 lockout.Stop();
                 isLockedOut = false;
                 loginAttempts = 0;
-                loginbtn.Enabled = true; // Turn the button back on
-                loginbtn.Text = "Login"; // Put the original text back
+                loginbtn.Enabled = true; 
+                loginbtn.Text = "Login"; 
             }
             else
             {
-                //Show the remaining seconds on the button itself
+               
                 loginbtn.Text = $"Wait ({lockoutSeconds}s)";
             }
         }
@@ -65,17 +65,13 @@ namespace Capstone_Montalan
 
 
 
-        //---------- LOGIN BUTTON CLICK EVENT ----------
-        private void loginbtn_Click(object sender, EventArgs e)
-        {
-            Login();
-        }
+        //======================= LOGIN BUTTON CLICK EVENT =========================
         
+        private void loginbtn_Click(object sender, EventArgs e) => Login();
         
-
         private void Login()
         {
-            // Validation Check 
+            
             if (string.IsNullOrWhiteSpace(username_txtbox.Text) || string.IsNullOrWhiteSpace(password_txtbox.Text))
             {
                 MessageBox.Show("Please fill out all fields.", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -89,7 +85,7 @@ namespace Capstone_Montalan
                 return;
             }
 
-            // Connection String
+            
             string connString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
 
             try
@@ -98,18 +94,17 @@ namespace Capstone_Montalan
                 {
                     conn.Open();
 
-                    // 4. Select the 'Role' column 
+                   
                     string query = "SELECT UserID, Role FROM Users WHERE Username = @user AND Password = @pass";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@user", username_txtbox.Text);
 
-                        // Scramble what the user typed into the textbox
-                        string hashedPassword = HashPassword(password_txtbox.Text);
+                        
 
                         // Send the scrambled version to the database check
-                        cmd.Parameters.AddWithValue("@pass", hashedPassword);
+                        cmd.Parameters.AddWithValue("@pass", password_txtbox.Text);
 
 
                         using (SqlDataReader reader = cmd.ExecuteReader())
@@ -117,9 +112,9 @@ namespace Capstone_Montalan
 
                             if (reader.Read()) // LOGIN SUCCESS
                             {
-                                int userID = Convert.ToInt32(reader["UserID"]); //Extract the user ID
-                                string userRole = reader["Role"].ToString(); // Extract the Role
-                                loginAttempts = 0; // Reset the lockout counter on a successful login
+                                int userID = Convert.ToInt32(reader["UserID"]); 
+                                string userRole = reader["Role"].ToString(); 
+                                loginAttempts = 0; 
 
                                 GlobalVariables.storeduserid = userID;
                                 GlobalVariables.storedusername = username_txtbox.Text;
@@ -129,9 +124,9 @@ namespace Capstone_Montalan
                                 dash.Show();
                                 this.Hide();
                             }
-                            else // LOGIN FAILED
+                            else 
                             {
-                                //This is where the lockout logic belongs!
+                               
                                 loginAttempts++;
 
                                 if (loginAttempts >= 3)
@@ -153,24 +148,7 @@ namespace Capstone_Montalan
             }
         }
 
-        private string HashPassword(string rawPassword)
-        {
-            using (SHA256 sha256Hash = SHA256.Create())
-            {
-                // Convert the password to a byte array and hash it
-                byte[] bytes = sha256Hash.ComputeHash(Encoding.UTF8.GetBytes(rawPassword));
-
-                // Convert the byte array back to a string
-                StringBuilder builder = new StringBuilder();
-                for (int i = 0; i < bytes.Length; i++)
-                {
-                    builder.Append(bytes[i].ToString("x2"));
-                }
-                return builder.ToString();
-            }
-
-
-        }
+       
 
 
 
