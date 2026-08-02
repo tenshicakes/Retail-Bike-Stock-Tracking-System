@@ -32,7 +32,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Dashboard));
             this.main_cont = new System.Windows.Forms.Panel();
             this.accountscont = new System.Windows.Forms.Panel();
-            this.foxButton2 = new ReaLTaiizor.Controls.FoxButton();
+            this.addaccbtn = new ReaLTaiizor.Controls.FoxButton();
             this.editaccbtn = new ReaLTaiizor.Controls.FoxButton();
             this.foxBigLabel1 = new ReaLTaiizor.Controls.FoxBigLabel();
             this.materialCard2 = new ReaLTaiizor.Controls.MaterialCard();
@@ -128,6 +128,7 @@
             this.object_c381ce6b_b619_44aa_bb6f_43d5bd12089d = new System.Windows.Forms.Button();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.foxBigLabel7 = new ReaLTaiizor.Controls.FoxBigLabel();
             this.main_cont.SuspendLayout();
             this.accountscont.SuspendLayout();
             this.materialCard2.SuspendLayout();
@@ -194,7 +195,8 @@
             // 
             // accountscont
             // 
-            this.accountscont.Controls.Add(this.foxButton2);
+            this.accountscont.Controls.Add(this.foxBigLabel7);
+            this.accountscont.Controls.Add(this.addaccbtn);
             this.accountscont.Controls.Add(this.editaccbtn);
             this.accountscont.Controls.Add(this.foxBigLabel1);
             this.accountscont.Controls.Add(this.materialCard2);
@@ -204,26 +206,27 @@
             this.accountscont.Size = new System.Drawing.Size(697, 655);
             this.accountscont.TabIndex = 11;
             // 
-            // foxButton2
+            // addaccbtn
             // 
-            this.foxButton2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.foxButton2.BackColor = System.Drawing.Color.Transparent;
-            this.foxButton2.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.foxButton2.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.foxButton2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.foxButton2.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
-            this.foxButton2.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
-            this.foxButton2.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
-            this.foxButton2.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
-            this.foxButton2.EnabledCalc = true;
-            this.foxButton2.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
-            this.foxButton2.ForeColor = System.Drawing.Color.White;
-            this.foxButton2.Location = new System.Drawing.Point(352, 496);
-            this.foxButton2.Name = "foxButton2";
-            this.foxButton2.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.foxButton2.Size = new System.Drawing.Size(159, 46);
-            this.foxButton2.TabIndex = 14;
-            this.foxButton2.Text = "Add +";
+            this.addaccbtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.addaccbtn.BackColor = System.Drawing.Color.Transparent;
+            this.addaccbtn.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.addaccbtn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.addaccbtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.addaccbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.addaccbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.addaccbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.addaccbtn.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
+            this.addaccbtn.EnabledCalc = true;
+            this.addaccbtn.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
+            this.addaccbtn.ForeColor = System.Drawing.Color.White;
+            this.addaccbtn.Location = new System.Drawing.Point(357, 496);
+            this.addaccbtn.Name = "addaccbtn";
+            this.addaccbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.addaccbtn.Size = new System.Drawing.Size(159, 46);
+            this.addaccbtn.TabIndex = 14;
+            this.addaccbtn.Text = "Add +";
+            this.addaccbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.addaccbtn_Click);
             // 
             // editaccbtn
             // 
@@ -269,12 +272,12 @@
             this.materialCard2.Controls.Add(this.allaccsgrid);
             this.materialCard2.Depth = 0;
             this.materialCard2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.materialCard2.Location = new System.Drawing.Point(15, 138);
+            this.materialCard2.Location = new System.Drawing.Point(15, 114);
             this.materialCard2.Margin = new System.Windows.Forms.Padding(14);
             this.materialCard2.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.materialCard2.Name = "materialCard2";
             this.materialCard2.Padding = new System.Windows.Forms.Padding(14);
-            this.materialCard2.Size = new System.Drawing.Size(666, 350);
+            this.materialCard2.Size = new System.Drawing.Size(666, 374);
             this.materialCard2.TabIndex = 10;
             // 
             // allaccsgrid
@@ -295,7 +298,7 @@
             this.allaccsgrid.ReadOnly = true;
             this.allaccsgrid.RowHeadersVisible = false;
             this.allaccsgrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.allaccsgrid.Size = new System.Drawing.Size(638, 322);
+            this.allaccsgrid.Size = new System.Drawing.Size(638, 346);
             this.allaccsgrid.TabIndex = 0;
             // 
             // searchcont
@@ -1477,7 +1480,7 @@
             this.admintext.AutoSize = true;
             this.admintext.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.admintext.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.admintext.Location = new System.Drawing.Point(5, 2);
+            this.admintext.Location = new System.Drawing.Point(5, 1);
             this.admintext.Name = "admintext";
             this.admintext.Size = new System.Drawing.Size(74, 30);
             this.admintext.TabIndex = 2;
@@ -1754,6 +1757,20 @@
             this.dataGridView1.Size = new System.Drawing.Size(697, 655);
             this.dataGridView1.TabIndex = 1;
             // 
+            // foxBigLabel7
+            // 
+            this.foxBigLabel7.BackColor = System.Drawing.Color.Transparent;
+            this.foxBigLabel7.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.foxBigLabel7.ForeColor = System.Drawing.Color.White;
+            this.foxBigLabel7.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.foxBigLabel7.LineColor = System.Drawing.Color.Transparent;
+            this.foxBigLabel7.Location = new System.Drawing.Point(17, 76);
+            this.foxBigLabel7.Margin = new System.Windows.Forms.Padding(10);
+            this.foxBigLabel7.Name = "foxBigLabel7";
+            this.foxBigLabel7.Size = new System.Drawing.Size(511, 22);
+            this.foxBigLabel7.TabIndex = 15;
+            this.foxBigLabel7.Text = "Select a row, and click \"Edit\" or \"Delete\" button to perform the action.";
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1917,6 +1934,7 @@
         private System.Windows.Forms.DataGridView allaccsgrid;
         private System.Windows.Forms.DataGridView dataGridView1;
         private ReaLTaiizor.Controls.FoxButton editaccbtn;
-        private ReaLTaiizor.Controls.FoxButton foxButton2;
+        private ReaLTaiizor.Controls.FoxButton addaccbtn;
+        private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel7;
     }
 }

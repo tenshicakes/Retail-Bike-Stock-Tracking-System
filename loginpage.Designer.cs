@@ -43,6 +43,7 @@
             this.username_txtbox = new ReaLTaiizor.Controls.DungeonTextBox();
             this.usernamelbl = new ReaLTaiizor.Controls.FoxLabel();
             this.lockout = new System.Windows.Forms.Timer(this.components);
+            this.label1 = new System.Windows.Forms.Label();
             this.loginform.SuspendLayout();
             this.leftpanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -105,6 +106,7 @@
             this.leftpanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.leftpanel.BackColor = System.Drawing.Color.White;
+            this.leftpanel.Controls.Add(this.label1);
             this.leftpanel.Controls.Add(this.pictureBox1);
             this.leftpanel.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.leftpanel.ForeColor = System.Drawing.Color.White;
@@ -118,7 +120,7 @@
             // pictureBox1
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(0, 108);
+            this.pictureBox1.Location = new System.Drawing.Point(0, 53);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(325, 200);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -233,6 +235,17 @@
             this.lockout.Interval = 1000;
             this.lockout.Tick += new System.EventHandler(this.timer1_Tick);
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI Black", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.label1.Location = new System.Drawing.Point(46, 212);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(238, 74);
+            this.label1.TabIndex = 2;
+            this.label1.Text = "Retail Bike Stock\r\nTracking System\r\n";
+            // 
             // login
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -248,6 +261,7 @@
             this.Load += new System.EventHandler(this.Form1_Load);
             this.loginform.ResumeLayout(false);
             this.leftpanel.ResumeLayout(false);
+            this.leftpanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.rightpanel.ResumeLayout(false);
             this.ResumeLayout(false);
@@ -269,6 +283,7 @@
         private System.Windows.Forms.Panel gradpanel2;
         private System.Windows.Forms.Panel gradpanel1;
         private System.Windows.Forms.Panel gradpanel3;
+        private System.Windows.Forms.Label label1;
     }
 }
 

@@ -175,6 +175,30 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AddAcc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddAcc.Designer.cs">
+      <DependentUpon>AddAcc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddAccEmptyField.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddAccEmptyField.Designer.cs">
+      <DependentUpon>AddAccEmptyField.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddAccPassNoMatch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddAccPassNoMatch.Designer.cs">
+      <DependentUpon>AddAccPassNoMatch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddAccSuccess.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddAccSuccess.Designer.cs">
+      <DependentUpon>AddAccSuccess.cs</DependentUpon>
+    </Compile>
     <Compile Include="ClearNoSelect.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -199,6 +223,12 @@
     </Compile>
     <Compile Include="EditAcc.Designer.cs">
       <DependentUpon>EditAcc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EditAccNoSelect.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditAccNoSelect.Designer.cs">
+      <DependentUpon>EditAccNoSelect.cs</DependentUpon>
     </Compile>
     <Compile Include="EditAccSuccess.cs">
       <SubType>Form</SubType>
@@ -269,6 +299,18 @@
     <Compile Include="TransacSuccess.Designer.cs">
       <DependentUpon>TransacSuccess.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="AddAcc.resx">
+      <DependentUpon>AddAcc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddAccEmptyField.resx">
+      <DependentUpon>AddAccEmptyField.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddAccPassNoMatch.resx">
+      <DependentUpon>AddAccPassNoMatch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddAccSuccess.resx">
+      <DependentUpon>AddAccSuccess.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ClearNoSelect.resx">
       <DependentUpon>ClearNoSelect.cs</DependentUpon>
     </EmbeddedResource>
@@ -280,6 +322,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="EditAcc.resx">
       <DependentUpon>EditAcc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditAccNoSelect.resx">
+      <DependentUpon>EditAccNoSelect.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="EditAccSuccess.resx">
       <DependentUpon>EditAccSuccess.cs</DependentUpon>

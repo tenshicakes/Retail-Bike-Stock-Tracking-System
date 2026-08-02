@@ -58,11 +58,11 @@
             this.messagelbl.BackColor = System.Drawing.Color.Transparent;
             this.messagelbl.Font = new System.Drawing.Font("Segoe UI", 11.25F);
             this.messagelbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.messagelbl.Location = new System.Drawing.Point(100, 12);
+            this.messagelbl.Location = new System.Drawing.Point(103, 12);
             this.messagelbl.Name = "messagelbl";
             this.messagelbl.Size = new System.Drawing.Size(116, 19);
             this.messagelbl.TabIndex = 2;
-            this.messagelbl.Text = "Saved Changes!";
+            this.messagelbl.Text = "Saved changes!";
             // 
             // EditAccSuccess
             // 
