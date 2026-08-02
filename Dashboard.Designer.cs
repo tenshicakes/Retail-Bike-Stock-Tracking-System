@@ -1436,9 +1436,9 @@
             this.sidebar.Controls.Add(this.topbarcont);
             this.sidebar.Controls.Add(this.panel1);
             this.sidebar.Controls.Add(this.panel2);
+            this.sidebar.Controls.Add(this.panel5);
             this.sidebar.Controls.Add(this.panel3);
             this.sidebar.Controls.Add(this.panel4);
-            this.sidebar.Controls.Add(this.panel5);
             this.sidebar.Controls.Add(this.panel6);
             this.sidebar.Controls.Add(this.panel7);
             this.sidebar.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1576,7 +1576,7 @@
             this.panel3.BackColor = System.Drawing.Color.White;
             this.panel3.Controls.Add(this.lowbtn);
             this.panel3.ForeColor = System.Drawing.Color.Black;
-            this.panel3.Location = new System.Drawing.Point(3, 302);
+            this.panel3.Location = new System.Drawing.Point(3, 375);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(305, 67);
             this.panel3.TabIndex = 4;
@@ -1600,7 +1600,7 @@
             // panel4
             // 
             this.panel4.Controls.Add(this.nobtn);
-            this.panel4.Location = new System.Drawing.Point(3, 375);
+            this.panel4.Location = new System.Drawing.Point(3, 448);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(305, 67);
             this.panel4.TabIndex = 3;
@@ -1625,7 +1625,7 @@
             // panel5
             // 
             this.panel5.Controls.Add(this.logsbtn);
-            this.panel5.Location = new System.Drawing.Point(3, 448);
+            this.panel5.Location = new System.Drawing.Point(3, 302);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(305, 67);
             this.panel5.TabIndex = 3;
@@ -1674,7 +1674,9 @@
             // 
             // panel7
             // 
+            this.panel7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.panel7.Controls.Add(this.logoutbtn);
+            this.sidebar.SetFlowBreak(this.panel7, true);
             this.panel7.Location = new System.Drawing.Point(3, 611);
             this.panel7.Margin = new System.Windows.Forms.Padding(3, 20, 3, 3);
             this.panel7.Name = "panel7";
@@ -1683,6 +1685,7 @@
             // 
             // logoutbtn
             // 
+            this.logoutbtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.logoutbtn.BackColor = System.Drawing.Color.White;
             this.logoutbtn.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.logoutbtn.ForeColor = System.Drawing.Color.Maroon;

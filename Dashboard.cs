@@ -23,19 +23,16 @@ namespace Capstone_Montalan
         {
             InitializeComponent();
             currentUserRole = role;
-            SetupGridStyle();
-            SetupLogsGridStyle();
-            SetupLowStockGridStyle();
-            SetupNoStockGridStyle();
-            SetupSearchGridStyle();
             this.DoubleBuffered = true;
+           
+
         }
 
        
 
         private void Dashboard_FormClosing(object sender, FormClosingEventArgs e)
         {
-            Application.Exit(); // This completely kills the app when the Dashboard is closed
+            Application.Exit(); 
         }
 
         private void Dashboard_Load(object sender, EventArgs e)
@@ -46,22 +43,16 @@ namespace Capstone_Montalan
             timer1.Start();
             timetext.Refresh();
             datetext.Refresh();
-            UpdateDashboardStats();
-            LoadProductsToGrid();
-            LoadProductsToSearchGrid();
-            LoadProductsToLogsGrid();
-            LoadProductsToLowStockGrid();
-            LoadProductsToNoStockGrid();
-
-            
-
+            RefreshAllGridsAfterFormClose();
+            RBACFunctionality();
             admintext.Text = GlobalVariables.storedusername;
 
             
-        }   
+        }
 
         private void RefreshAllGridsAfterFormClose()
         {
+            
             UpdateDashboardStats();
             LoadProductsToGrid();
             LoadProductsToLogsGrid();
@@ -69,6 +60,11 @@ namespace Capstone_Montalan
             LoadProductsToNoStockGrid();
             LoadProductsToSearchGrid();
             LoadAccsToAllAccsGrid();
+            SetupGridStyle();
+            SetupLogsGridStyle();
+            SetupLowStockGridStyle();
+            SetupNoStockGridStyle();
+            SetupSearchGridStyle();
             SetupAllAccsGridStyle();
             homecont.Refresh();
             searchcont.Refresh();
@@ -76,6 +72,7 @@ namespace Capstone_Montalan
             nostockscont.Refresh();
             logscont.Refresh();
             accountscont.Refresh();
+ 
         }
 
 
@@ -88,7 +85,7 @@ namespace Capstone_Montalan
 
         private void SetActiveButton(WinButton clickedBtn)
         {
-            // Reset all buttons to inactive
+
             WinButton[] sidebarButtons = { homebtn, searchbtn, lowbtn, nobtn, logsbtn, accountsbtn };
 
             foreach (WinButton btn in sidebarButtons)
@@ -97,7 +94,6 @@ namespace Capstone_Montalan
                 btn.ForeColor = Color.Black;
             }
 
-            // Set clicked button to active (vice versa colors)
             clickedBtn.BackColor = Color.Gray;
             clickedBtn.ForeColor = Color.White;
 
@@ -121,8 +117,7 @@ namespace Capstone_Montalan
         bool sidebarExpand = true;
         private void sidebarTransition_Tick(object sender, EventArgs e)
         {
-            // Assuming your TableLayoutPanel is named tableLayoutPanel1
-            // And Column 0 holds the sidebar
+
             float minWidth = 77f;
             float maxWidth = 305f;
 
@@ -130,7 +125,7 @@ namespace Capstone_Montalan
 
             if (sidebarExpand)
             {
-                tableLayoutPanel1.ColumnStyles[0].Width -= 15f;
+                tableLayoutPanel1.ColumnStyles[0].Width -= 228f;
                 if (tableLayoutPanel1.ColumnStyles[0].Width <= minWidth)
                 {
                     tableLayoutPanel1.ColumnStyles[0].Width = minWidth;
@@ -140,7 +135,7 @@ namespace Capstone_Montalan
             }
             else
             {
-                tableLayoutPanel1.ColumnStyles[0].Width += 15f;
+                tableLayoutPanel1.ColumnStyles[0].Width += 228f;
                 if (tableLayoutPanel1.ColumnStyles[0].Width >= maxWidth)
                 {
                     tableLayoutPanel1.ColumnStyles[0].Width = maxWidth;
@@ -157,6 +152,52 @@ namespace Capstone_Montalan
         {
             sidebarTransition.Start();
         }
+
+        //==========================
+        //RBAC FUNCTIONALITY
+        //==========================
+
+        private void RBACFunctionality()
+        {
+            string role = currentUserRole?.Trim().ToLower() ?? "";
+            if (role == "admin")
+            {
+                return;
+            }
+            if (role == "owner")
+            {
+                accountsbtn.Visible = false;
+                accountscont.Visible = false;
+            }
+            else if (role == "staff")
+            {
+                accountsbtn.Visible = false;
+                accountscont.Visible = false;
+
+                lowcont.Visible = false;
+                nocont.Visible = false;
+
+                lowbtn.Visible = false;
+                nobtn.Visible = false;
+            }
+
+            else if (role == "mechanic")
+            {
+                accountsbtn.Visible = false;
+                accountscont.Visible = false;
+
+                lowcont.Visible = false;
+                nocont.Visible = false;
+
+                lowbtn.Visible = false;
+                nobtn.Visible = false;
+
+                logsbtn.Visible = false;
+                logscont.Visible = false;
+            }
+        }
+
+
 
 
 
@@ -181,7 +222,7 @@ namespace Capstone_Montalan
         //========================
         private void SetupGridStyle()
         {
-            // Background and base settings
+ 
             ProductsGrid.BackgroundColor = Color.White;
             ProductsGrid.BorderStyle = BorderStyle.None;
             ProductsGrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -192,24 +233,19 @@ namespace Capstone_Montalan
             ProductsGrid.ReadOnly = true;
             ProductsGrid.AllowUserToAddRows = false;
 
-            // Font and Style for the content cells
             ProductsGrid.DefaultCellStyle.Font = new Font("Segoe UI", 12, FontStyle.Regular);
             ProductsGrid.DefaultCellStyle.BackColor = Color.White;
             ProductsGrid.DefaultCellStyle.ForeColor = Color.Black;
             ProductsGrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(12, 17, 44);
             ProductsGrid.DefaultCellStyle.SelectionForeColor = Color.White;
 
-            // Font and Style for the Column Headers
             ProductsGrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 13, FontStyle.Bold);
             ProductsGrid.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
             ProductsGrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
             ProductsGrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
             ProductsGrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
 
-            // Required for custom header background colors to show
             ProductsGrid.EnableHeadersVisualStyles = false;
-
-            // Height for the rows so they don't look cramped
             ProductsGrid.RowTemplate.Height = 40;
         }
 
@@ -229,7 +265,7 @@ namespace Capstone_Montalan
         //========================
         private void OpenLogInfoForm(string action)
         {
-            // 1. Check if rows are selected
+
             if (ProductsGrid.SelectedRows.Count == 0)
             {
                 ProductNoSelect productnoselect = new ProductNoSelect("Please select at least one product.");
@@ -251,14 +287,12 @@ namespace Capstone_Montalan
                 }
             }
 
-            // 2. Create a DataTable to hold the selected items 
             DataTable selectedItems = new DataTable();
             selectedItems.Columns.Add("ProductID");
             selectedItems.Columns.Add("ProductName");
             selectedItems.Columns.Add("Stocks");
             selectedItems.Columns.Add("Price");
 
-            // 3. Fill the table with selected rows
             foreach (DataGridViewRow row in ProductsGrid.SelectedRows)
             {
                 selectedItems.Rows.Add(
@@ -269,10 +303,8 @@ namespace Capstone_Montalan
                 );
             }
 
-            // 4. Open the form and pass the data
             LogInfoForm logForm = new LogInfoForm(selectedItems, action);
             logForm.ShowDialog();
-            // After the form closes, this code runs automatic
             RefreshAllGridsAfterFormClose();
         }
 
@@ -292,10 +324,8 @@ namespace Capstone_Montalan
                     SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
                     DataTable dt = new DataTable();
                     adapter.Fill(dt);
-
                     ProductsGrid.DataSource = dt;
 
-                    // Header Names and Formatting
                     ProductsGrid.Columns["ProductID"].HeaderText = "ID";
                     ProductsGrid.Columns["ProductID"].Width = 40;
                     ProductsGrid.Columns["ProductName"].HeaderText = "Product Name";
@@ -356,7 +386,7 @@ namespace Capstone_Montalan
             }
             catch (Exception ex)
             {
-                // A MessageBox to see if the connection fails
+
                 MessageBox.Show("Stats Update Error: " + ex.Message +
                                 "\n\nConnection String: " + connectionString,
                                 "Debug Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -435,7 +465,7 @@ namespace Capstone_Montalan
                     break;
             }
 
-            subcategorydrop.SelectedIndex = 0; // Auto selects All
+            subcategorydrop.SelectedIndex = 0; 
         }
 
         //=======================
@@ -455,13 +485,12 @@ namespace Capstone_Montalan
                      FROM Products
                      WHERE 1 = 1";
 
-            // Category filter
+
             if (categorydrop.Text != "All")
             {
                 query += $" AND Category = '{categorydrop.Text}'";
             }
 
-            // Subcategory filter
             if (subcategorydrop.Text != "All")
             {
                 query += $" AND SubCategory = '{subcategorydrop.Text}'";
@@ -485,7 +514,7 @@ namespace Capstone_Montalan
 
         private void SetupSearchGridStyle()
         {
-            // Background and base settings
+
             searchresultgrid.BackgroundColor = Color.White;
             searchresultgrid.BorderStyle = BorderStyle.None;
             searchresultgrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -496,24 +525,19 @@ namespace Capstone_Montalan
             searchresultgrid.ReadOnly = true;
             searchresultgrid.AllowUserToAddRows = false;
 
-            // Font and Style for the content cells
             searchresultgrid.DefaultCellStyle.Font = new Font("Segoe UI", 12, FontStyle.Regular);
             searchresultgrid.DefaultCellStyle.BackColor = Color.White;
             searchresultgrid.DefaultCellStyle.ForeColor = Color.Black;
             searchresultgrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(12, 17, 44);
             searchresultgrid.DefaultCellStyle.SelectionForeColor = Color.White;
 
-            // Font and Style for the Column Headers
             searchresultgrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 13, FontStyle.Bold);
             searchresultgrid.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
             searchresultgrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
             searchresultgrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
             searchresultgrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
 
-            // Required for custom header background colors to show
             searchresultgrid.EnableHeadersVisualStyles = false;
-
-            // Height for the rows so they don't look cramped
             searchresultgrid.RowTemplate.Height = 40;
 
         }
@@ -526,7 +550,7 @@ namespace Capstone_Montalan
 
         private void OpenSearchLogInfoForm(string action)
         {
-            // 1. Check if rows are selected
+
             if (searchresultgrid.SelectedRows.Count == 0)
             {
                 ProductNoSelect productnoselect = new ProductNoSelect("Please select at least one product.");
@@ -547,15 +571,13 @@ namespace Capstone_Montalan
                     }
                 }
             }
-
-            // 2. Create a DataTable to hold the selected items 
+ 
             DataTable selectedItems = new DataTable();
             selectedItems.Columns.Add("ProductID");
             selectedItems.Columns.Add("ProductName");
             selectedItems.Columns.Add("Stocks");
             selectedItems.Columns.Add("Price");
 
-            // 3. Fill the table with selected rows
             foreach (DataGridViewRow row in searchresultgrid.SelectedRows)
             {
                 selectedItems.Rows.Add(
@@ -566,11 +588,8 @@ namespace Capstone_Montalan
                 );
             }
 
-
-            // 4. Open the form and pass the data
             LogInfoForm logForm = new LogInfoForm(selectedItems, action);
             logForm.ShowDialog();
-            // After the form closes, this code runs automatic
             RefreshAllGridsAfterFormClose();
 
             
@@ -607,7 +626,6 @@ namespace Capstone_Montalan
                     DataTable dt = new DataTable();
                     adapter.Fill(dt);
                     lowstockgrid.DataSource = dt;
-                    // Header Names and Formatting
                     lowstockgrid.Columns["ProductID"].HeaderText = "ID";
                     lowstockgrid.Columns["ProductID"].Width = 40;
                     lowstockgrid.Columns["ProductName"].HeaderText = "Product Name";
@@ -629,7 +647,7 @@ namespace Capstone_Montalan
         //========================
         private void SetupLowStockGridStyle()
         {
-            // Background and base settings
+
             lowstockgrid.BackgroundColor = Color.White;
             lowstockgrid.BorderStyle = BorderStyle.None;
             lowstockgrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -639,21 +657,20 @@ namespace Capstone_Montalan
             lowstockgrid.MultiSelect = true;
             lowstockgrid.ReadOnly = true;
             lowstockgrid.AllowUserToAddRows = false;
-            // Font and Style for the content cells
+ 
             lowstockgrid.DefaultCellStyle.Font = new Font("Segoe UI", 12, FontStyle.Regular);
             lowstockgrid.DefaultCellStyle.BackColor = Color.White;
             lowstockgrid.DefaultCellStyle.ForeColor = Color.Black;
             lowstockgrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(12, 17, 44);
             lowstockgrid.DefaultCellStyle.SelectionForeColor = Color.White;
-            // Font and Style for the Column Headers
+
             lowstockgrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 13, FontStyle.Bold);
             lowstockgrid.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
             lowstockgrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
             lowstockgrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
             lowstockgrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
-            // Required for custom header background colors to show
+
             lowstockgrid.EnableHeadersVisualStyles = false;
-            // Height for the rows so they don't look cramped
             lowstockgrid.RowTemplate.Height = 40;
         }
 
@@ -667,7 +684,7 @@ namespace Capstone_Montalan
 
         private void OpenLowStockLogInfoForm(string action)
         {
-            // 1. Check if rows are selected
+
             if (lowstockgrid.SelectedRows.Count == 0)
             {
                 ProductNoSelect productnoselect = new ProductNoSelect("Please select at least one product.");
@@ -689,14 +706,14 @@ namespace Capstone_Montalan
                 }
             }
 
-            // 2. Create a DataTable to hold the selected items 
+
             DataTable selectedItems = new DataTable();
             selectedItems.Columns.Add("ProductID");
             selectedItems.Columns.Add("ProductName");
             selectedItems.Columns.Add("Stocks");
             selectedItems.Columns.Add("Price");
 
-            // 3. Fill the table with selected rows
+
             foreach (DataGridViewRow row in lowstockgrid.SelectedRows)
             {
                 selectedItems.Rows.Add(
@@ -707,10 +724,10 @@ namespace Capstone_Montalan
                 );
             }
 
-            // 4. Open the form and pass the data
+
             LogInfoForm logForm = new LogInfoForm(selectedItems, action);
             logForm.ShowDialog();
-            // After the form closes, this code runs automatic
+
             RefreshAllGridsAfterFormClose();
         }
 
@@ -752,7 +769,6 @@ namespace Capstone_Montalan
                     DataTable dt = new DataTable();
                     adapter.Fill(dt);
                     nostockgrid.DataSource = dt;
-                    // Header Names and Formatting
                     nostockgrid.Columns["ProductID"].HeaderText = "ID";
                     nostockgrid.Columns["ProductID"].Width = 40;
                     nostockgrid.Columns["ProductName"].HeaderText = "Product Name";
@@ -775,7 +791,7 @@ namespace Capstone_Montalan
         //========================
         private void SetupNoStockGridStyle()
         {
-            // Background and base settings
+
             nostockgrid.BackgroundColor = Color.White;
             nostockgrid.BorderStyle = BorderStyle.None;
             nostockgrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -785,21 +801,20 @@ namespace Capstone_Montalan
             nostockgrid.MultiSelect = true;
             nostockgrid.ReadOnly = true;
             nostockgrid.AllowUserToAddRows = false;
-            // Font and Style for the content cells
+
             nostockgrid.DefaultCellStyle.Font = new Font("Segoe UI", 12, FontStyle.Regular);
             nostockgrid.DefaultCellStyle.BackColor = Color.White;
             nostockgrid.DefaultCellStyle.ForeColor = Color.Black;
             nostockgrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(12, 17, 44);
             nostockgrid.DefaultCellStyle.SelectionForeColor = Color.White;
-            // Font and Style for the Column Headers
+
             nostockgrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 13, FontStyle.Bold);
             nostockgrid.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
             nostockgrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
             nostockgrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
             nostockgrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
-            // Required for custom header background colors to show
+
             nostockgrid.EnableHeadersVisualStyles = false;
-            // Height for the rows so they don't look cramped
             nostockgrid.RowTemplate.Height = 40;
         }
 
@@ -812,7 +827,6 @@ namespace Capstone_Montalan
 
         private void OpenNoStockLogInfoForm(string action)
         {
-            // 1. Check if rows are selected
             if (nostockgrid.SelectedRows.Count == 0)
             {
                 ProductNoSelect productnoselect = new ProductNoSelect("Please select at least one product.");
@@ -820,15 +834,12 @@ namespace Capstone_Montalan
                 return;
             }
 
-
-            // 2. Create a DataTable to hold the selected items 
             DataTable selectedItems = new DataTable();
             selectedItems.Columns.Add("ProductID");
             selectedItems.Columns.Add("ProductName");
             selectedItems.Columns.Add("Stocks");
             selectedItems.Columns.Add("Price");
 
-            // 3. Fill the table with selected rows
             foreach (DataGridViewRow row in nostockgrid.SelectedRows)
             {
                 selectedItems.Rows.Add(
@@ -839,10 +850,8 @@ namespace Capstone_Montalan
                 );
             }
 
-            // 4. Open the form and pass the data
             LogInfoForm logForm = new LogInfoForm(selectedItems, action);
             logForm.ShowDialog();
-            // After the form closes, this code runs automatic
             RefreshAllGridsAfterFormClose();
         }
 
@@ -961,7 +970,7 @@ namespace Capstone_Montalan
             }
             
 
-            logssubcategdrop.SelectedIndex = 0; // Auto selects All
+            logssubcategdrop.SelectedIndex = 0; 
         }
 
         //=========================
@@ -969,10 +978,10 @@ namespace Capstone_Montalan
         //=========================
         private void filterbtn_Click(object sender, EventArgs e)
         {
-            // Make sure we have a datasource to work with
+            
             if (logsgrid.DataSource == null) return;
 
-            // Get the underlying DataTable
+            
             DataTable dt = (DataTable)logsgrid.DataSource;
 
             if (!isFiltering)
@@ -986,7 +995,7 @@ namespace Capstone_Montalan
                 string category = logscategdrop.SelectedItem?.ToString();
                 string subCategory = logssubcategdrop.SelectedItem?.ToString();
 
-                // Build the filter string
+                
                 List<string> filters = new List<string>();
 
                 if (category != "All")
@@ -995,7 +1004,7 @@ namespace Capstone_Montalan
                 if (subCategory != "All")
                     filters.Add($"SubCategory = '{subCategory}'");
 
-                // Apply to the DataView
+                
                 dt.DefaultView.RowFilter = string.Join(" AND ", filters);
                 filterbtn.Refresh();
             }
@@ -1005,7 +1014,6 @@ namespace Capstone_Montalan
                 filterbtn.BaseColor = Color.FromArgb(12, 17, 44);
                 filterbtn.ForeColor = Color.White;
                 filterbtn.Refresh();
-                // Clear the filter
                 dt.DefaultView.RowFilter = "";
             }
         }
@@ -1029,7 +1037,7 @@ namespace Capstone_Montalan
                     logsgrid.DataSource = dt;
 
 
-                    // Hiding unnecessary columns in the Logs Grid to make it cleaner, but will be used for the details form when a row is double clicked
+                    
                     if (logsgrid.Columns["LogDescription"] !=null && logsgrid.Columns["ProductID"] !=null && logsgrid.Columns["Username"] !=null && logsgrid.Columns["Category"] != null && logsgrid.Columns["SubCategory"] != null)
                     {
                         logsgrid.Columns["LogDescription"].Visible = false;
@@ -1040,14 +1048,14 @@ namespace Capstone_Montalan
                     }
 
 
-                    // Header Names and Formatting
+                   
                     if (logsgrid.Columns["LogID"] != null) logsgrid.Columns["LogID"].Visible = false;
                     if (logsgrid.Columns["BatchID"] != null) logsgrid.Columns["BatchID"].Visible = false;
                     
                     if (logsgrid.Columns["BatchReference"] != null)
                     {
                         logsgrid.Columns["BatchReference"].HeaderText = "Batch Ref";
-                        logsgrid.Columns["BatchReference"].DisplayIndex = 0; // Moves it to the front
+                        logsgrid.Columns["BatchReference"].DisplayIndex = 0; 
                         logsgrid.Columns["BatchReference"].Width = 115;
 
                     }
