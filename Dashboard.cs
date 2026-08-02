@@ -55,16 +55,9 @@ namespace Capstone_Montalan
 
             
 
-            admintext.Text =  GlobalVariables.storedusername;
+            admintext.Text = GlobalVariables.storedusername;
 
-            if (admintext.Text == "mechanic")
-            {
-                admintext.Location = new Point(105, 110);
-            }
-            else
-            {
-                admintext.Location = new Point(118, 110);
-            }
+            
         }   
 
         private void RefreshAllGridsAfterFormClose()
@@ -75,11 +68,14 @@ namespace Capstone_Montalan
             LoadProductsToLowStockGrid();
             LoadProductsToNoStockGrid();
             LoadProductsToSearchGrid();
+            LoadAccsToAllAccsGrid();
+            SetupAllAccsGridStyle();
             homecont.Refresh();
             searchcont.Refresh();
             lowstockscont.Refresh();
             nostockscont.Refresh();
             logscont.Refresh();
+            accountscont.Refresh();
         }
 
 
@@ -127,7 +123,7 @@ namespace Capstone_Montalan
         {
             // Assuming your TableLayoutPanel is named tableLayoutPanel1
             // And Column 0 holds the sidebar
-            float minWidth = 78f;
+            float minWidth = 77f;
             float maxWidth = 305f;
 
             tableLayoutPanel1.SuspendLayout();
@@ -1209,18 +1205,17 @@ namespace Capstone_Montalan
                 return;
             }
 
-            // 1. Capture selected IDs
             List<int> selectedLogIds = new List<int>();
             foreach (DataGridViewRow row in logsgrid.SelectedRows)
             {
                 selectedLogIds.Add(Convert.ToInt32(row.Cells["LogID"].Value));
             }
 
-            // 2. Show your custom ExportPrompt
+            
             ExportPrompt prompt = new ExportPrompt("How would you like to export the selected logs?");
             prompt.ShowDialog();
 
-            // 3. Check the UserChoice from your PromptForm
+            
             List<int> finalIdsToExport = new List<int>();
 
             if (prompt.UserChoice == "Selected")
@@ -1233,11 +1228,10 @@ namespace Capstone_Montalan
             }
             else
             {
-                // User closed the form or clicked cancel
                 return;
             }
 
-            // 4. Launch Export Form with the determined list
+           
             ExportForm exportForm = new ExportForm(finalIdsToExport);
             exportForm.ShowDialog();
         }
@@ -1254,17 +1248,16 @@ namespace Capstone_Montalan
         {
             List<int> allLogIdsInBatches = new List<int>();
 
-            // Convert list to comma-separated string for SQL
+          
             string idList = string.Join(",", selectedLogIds);
 
-            // This query finds every LogID that shares a BatchID with any of the selected rows
+            
             string query = $@"
                 SELECT LogID FROM Logs 
-                WHERE BatchID IN (
-                    SELECT BatchID FROM Logs WHERE LogID IN ({idList})
-                )";
+                WHERE BatchID IN 
+                ( SELECT BatchID FROM Logs WHERE LogID IN ({idList}) )";
 
-            DataTable dt = DB.GetTable(query); // Using the existing DB helper
+            DataTable dt = DB.GetTable(query); 
             foreach (DataRow row in dt.Rows)
             {
                 allLogIdsInBatches.Add(Convert.ToInt32(row["LogID"]));
@@ -1293,22 +1286,61 @@ namespace Capstone_Montalan
         {
             SetActiveButton(accountsbtn);
             ShowPanel(accountscont);
+            LoadAccsToAllAccsGrid();
+            SetupAllAccsGridStyle();
+        }
+
+
+        private void LoadAccsToAllAccsGrid()
+        {
+            string query = "SELECT UserID, Username, Role FROM Users";
+            DataTable dt = DB.GetTable(query);
+            allaccsgrid.DataSource = dt;
+           
+            allaccsgrid.Columns["UserID"].HeaderText = "ID";
+            allaccsgrid.Columns["UserID"].Width = 40;
+            allaccsgrid.Columns["Username"].HeaderText = "Username";
+            allaccsgrid.Columns["Role"].HeaderText = "Role";
+
+           
+            
+        }
+         
+        private void SetupAllAccsGridStyle()
+        {
+            
+            allaccsgrid.DefaultCellStyle.Font = new Font("Segoe UI", 10);
+            allaccsgrid.DefaultCellStyle.BackColor = Color.White;
+            allaccsgrid.DefaultCellStyle.ForeColor = Color.Black;
+            allaccsgrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(12, 17, 44);
+            allaccsgrid.DefaultCellStyle.SelectionForeColor = Color.White;
+            
+
+            allaccsgrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+            allaccsgrid.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
+            allaccsgrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+            allaccsgrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
+            allaccsgrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
+         
+            allaccsgrid.EnableHeadersVisualStyles = false;
+            allaccsgrid.RowTemplate.Height = 40;
         }
 
 
 
-
         //---------------------------------------------- LOGOUT FUNCTION -----------------------------------------------------
-        
-        
-        private void foxButton6_Click(object sender, EventArgs e)
+
+
+
+
+        private void logoutbtn_Click(object sender, EventArgs e)
         {
             DialogResult confirm = MessageBox.Show(
-        "Are you sure you want to logout?",
-        "Logout",
-        MessageBoxButtons.YesNo,
-        MessageBoxIcon.Question
-    );
+       "Are you sure you want to logout?",
+       "Logout",
+       MessageBoxButtons.YesNo,
+       MessageBoxIcon.Question
+   );
 
             if (confirm == DialogResult.Yes)
             {
@@ -1321,9 +1353,6 @@ namespace Capstone_Montalan
 
 
 
-
-
-        
 
         private void panel4_Paint(object sender, PaintEventArgs e)
         {
