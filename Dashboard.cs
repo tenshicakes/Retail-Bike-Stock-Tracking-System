@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using WinPanel = System.Windows.Forms.Panel;
+using WinButton = System.Windows.Forms.Button;
 
 namespace Capstone_Montalan
 {
@@ -27,6 +28,7 @@ namespace Capstone_Montalan
             SetupLowStockGridStyle();
             SetupNoStockGridStyle();
             SetupSearchGridStyle();
+            this.DoubleBuffered = true;
         }
 
        
@@ -84,24 +86,24 @@ namespace Capstone_Montalan
 
         //---------------------------------------------------- ACTIVE BUTTONS FOR SIDEBAR ------------------------------------------------------ 
 
-        private FoxButton activeButton = null;
+        private WinButton activeButton = null;
 
         
 
-        private void SetActiveButton(FoxButton clickedBtn)
+        private void SetActiveButton(WinButton clickedBtn)
         {
             // Reset all buttons to inactive
-            FoxButton[] sidebarButtons = { homebtn, searchbtn, lowbtn, nobtn, logsbtn, accountsbtn };
+            WinButton[] sidebarButtons = { homebtn, searchbtn, lowbtn, nobtn, logsbtn, accountsbtn };
 
-            foreach (FoxButton btn in sidebarButtons)
+            foreach (WinButton btn in sidebarButtons)
             {
-                btn.BaseColor = Color.FromArgb(12, 17, 44);
-                btn.ForeColor = Color.White;
+                btn.BackColor = Color.White;
+                btn.ForeColor = Color.Black;
             }
 
             // Set clicked button to active (vice versa colors)
-            clickedBtn.BaseColor = Color.Gray;
-            clickedBtn.ForeColor = Color.FromArgb(12, 17, 44);
+            clickedBtn.BackColor = Color.Gray;
+            clickedBtn.ForeColor = Color.White;
 
             activeButton = clickedBtn;
         }
@@ -123,24 +125,36 @@ namespace Capstone_Montalan
         bool sidebarExpand = true;
         private void sidebarTransition_Tick(object sender, EventArgs e)
         {
+            // Assuming your TableLayoutPanel is named tableLayoutPanel1
+            // And Column 0 holds the sidebar
+            float minWidth = 78f;
+            float maxWidth = 305f;
+
+            tableLayoutPanel1.SuspendLayout();
+
             if (sidebarExpand)
             {
-                sidebar.Width -= 15;
-                if (sidebar.Width <= 78)
+                tableLayoutPanel1.ColumnStyles[0].Width -= 15f;
+                if (tableLayoutPanel1.ColumnStyles[0].Width <= minWidth)
                 {
+                    tableLayoutPanel1.ColumnStyles[0].Width = minWidth;
                     sidebarExpand = false;
                     sidebarTransition.Stop();
                 }
             }
             else
             {
-                sidebar.Width += 15;
-                if (sidebar.Width >= 305)
+                tableLayoutPanel1.ColumnStyles[0].Width += 15f;
+                if (tableLayoutPanel1.ColumnStyles[0].Width >= maxWidth)
                 {
+                    tableLayoutPanel1.ColumnStyles[0].Width = maxWidth;
                     sidebarExpand = true;
                     sidebarTransition.Stop();
                 }
             }
+            tableLayoutPanel1.ResumeLayout();
+
+
         }
 
         private void pictureBox2_Click(object sender, EventArgs e)
