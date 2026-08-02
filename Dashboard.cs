@@ -108,7 +108,7 @@ namespace Capstone_Montalan
 
         private void ShowPanel(WinPanel panelToShow)
         {
-            WinPanel[] panels = { homecont, searchcont, lowcont, nocont, logscont };
+            WinPanel[] panels = { homecont, searchcont, lowcont, nocont, logscont, accountscont };
 
             foreach (WinPanel pnl in panels)
             {
@@ -120,9 +120,33 @@ namespace Capstone_Montalan
 
 
 
+        bool sidebarExpand = true;
+        private void sidebarTransition_Tick(object sender, EventArgs e)
+        {
+            if (sidebarExpand)
+            {
+                sidebar.Width -= 15;
+                if (sidebar.Width <= 78)
+                {
+                    sidebarExpand = false;
+                    sidebarTransition.Stop();
+                }
+            }
+            else
+            {
+                sidebar.Width += 15;
+                if (sidebar.Width >= 305)
+                {
+                    sidebarExpand = true;
+                    sidebarTransition.Stop();
+                }
+            }
+        }
 
-
-
+        private void pictureBox2_Click(object sender, EventArgs e)
+        {
+            sidebarTransition.Start();
+        }
 
 
 

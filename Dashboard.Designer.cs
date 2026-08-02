@@ -111,6 +111,23 @@
             this.accountsbtn = new ReaLTaiizor.Controls.FoxButton();
             this.logoutbtn = new ReaLTaiizor.Controls.FoxButton();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.sidebar = new System.Windows.Forms.FlowLayoutPanel();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.btnHome = new System.Windows.Forms.Button();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.btnSearch = new System.Windows.Forms.Button();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.btnLowstock = new System.Windows.Forms.Button();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.btnNostock = new System.Windows.Forms.Button();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.btnLogs = new System.Windows.Forms.Button();
+            this.panel6 = new System.Windows.Forms.Panel();
+            this.btnAccounts = new System.Windows.Forms.Button();
+            this.btnHam = new System.Windows.Forms.PictureBox();
+            this.sidebarTransition = new System.Windows.Forms.Timer(this.components);
+            this.topbarcont = new System.Windows.Forms.Panel();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.main_cont.SuspendLayout();
             this.logscont.SuspendLayout();
             this.logslist.SuspendLayout();
@@ -140,21 +157,32 @@
             this.lowcont.SuspendLayout();
             this.lowstocklist.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.lowstockgrid)).BeginInit();
+            this.accountscont.SuspendLayout();
             this.navbar_cont.SuspendLayout();
             this.logoname_cont.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.buttons_cont.SuspendLayout();
+            this.sidebar.SuspendLayout();
+            this.panel1.SuspendLayout();
+            this.panel2.SuspendLayout();
+            this.panel3.SuspendLayout();
+            this.panel4.SuspendLayout();
+            this.panel5.SuspendLayout();
+            this.panel6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.btnHam)).BeginInit();
+            this.topbarcont.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
             // 
             // main_cont
             // 
             this.main_cont.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.main_cont.Controls.Add(this.accountscont);
             this.main_cont.Controls.Add(this.logscont);
             this.main_cont.Controls.Add(this.homecont);
             this.main_cont.Controls.Add(this.searchcont);
             this.main_cont.Controls.Add(this.nocont);
             this.main_cont.Controls.Add(this.lowcont);
-            this.main_cont.Controls.Add(this.accountscont);
             this.main_cont.Dock = System.Windows.Forms.DockStyle.Fill;
             this.main_cont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.main_cont.Location = new System.Drawing.Point(0, 0);
@@ -1294,9 +1322,11 @@
             // 
             // accountscont
             // 
-            this.accountscont.Location = new System.Drawing.Point(404, 280);
+            this.accountscont.Controls.Add(this.sidebar);
+            this.accountscont.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.accountscont.Location = new System.Drawing.Point(0, 0);
             this.accountscont.Name = "accountscont";
-            this.accountscont.Size = new System.Drawing.Size(200, 100);
+            this.accountscont.Size = new System.Drawing.Size(1008, 661);
             this.accountscont.TabIndex = 11;
             // 
             // navbar_cont
@@ -1313,8 +1343,6 @@
             // 
             // logoname_cont
             // 
-            this.logoname_cont.Controls.Add(this.admintext);
-            this.logoname_cont.Controls.Add(this.pictureBox1);
             this.logoname_cont.Controls.Add(this.foxBigLabel1);
             this.logoname_cont.Location = new System.Drawing.Point(3, 0);
             this.logoname_cont.Name = "logoname_cont";
@@ -1327,7 +1355,7 @@
             this.admintext.AutoSize = true;
             this.admintext.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.admintext.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.admintext.Location = new System.Drawing.Point(120, 112);
+            this.admintext.Location = new System.Drawing.Point(61, 104);
             this.admintext.Name = "admintext";
             this.admintext.Size = new System.Drawing.Size(79, 30);
             this.admintext.TabIndex = 2;
@@ -1338,9 +1366,9 @@
             // pictureBox1
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(91, 5);
+            this.pictureBox1.Location = new System.Drawing.Point(66, 3);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(112, 60);
+            this.pictureBox1.Size = new System.Drawing.Size(158, 94);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 1;
             this.pictureBox1.TabStop = false;
@@ -1534,6 +1562,210 @@
             // 
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
+            // sidebar
+            // 
+            this.sidebar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.sidebar.BackColor = System.Drawing.SystemColors.Control;
+            this.sidebar.Controls.Add(this.topbarcont);
+            this.sidebar.Controls.Add(this.panel1);
+            this.sidebar.Controls.Add(this.panel2);
+            this.sidebar.Controls.Add(this.panel3);
+            this.sidebar.Controls.Add(this.panel4);
+            this.sidebar.Controls.Add(this.panel5);
+            this.sidebar.Controls.Add(this.panel6);
+            this.sidebar.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.sidebar.ForeColor = System.Drawing.Color.White;
+            this.sidebar.Location = new System.Drawing.Point(318, 0);
+            this.sidebar.Name = "sidebar";
+            this.sidebar.Size = new System.Drawing.Size(305, 661);
+            this.sidebar.TabIndex = 0;
+            // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.btnHome);
+            this.panel1.Location = new System.Drawing.Point(3, 156);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(305, 67);
+            this.panel1.TabIndex = 1;
+            // 
+            // btnHome
+            // 
+            this.btnHome.BackColor = System.Drawing.Color.White;
+            this.btnHome.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnHome.ForeColor = System.Drawing.Color.Black;
+            this.btnHome.Image = ((System.Drawing.Image)(resources.GetObject("btnHome.Image")));
+            this.btnHome.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnHome.Location = new System.Drawing.Point(-12, -23);
+            this.btnHome.Name = "btnHome";
+            this.btnHome.Padding = new System.Windows.Forms.Padding(23, 0, 0, 0);
+            this.btnHome.Size = new System.Drawing.Size(338, 113);
+            this.btnHome.TabIndex = 2;
+            this.btnHome.Text = "             Home";
+            this.btnHome.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnHome.UseVisualStyleBackColor = false;
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.btnSearch);
+            this.panel2.Location = new System.Drawing.Point(3, 229);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(305, 67);
+            this.panel2.TabIndex = 3;
+            // 
+            // btnSearch
+            // 
+            this.btnSearch.BackColor = System.Drawing.Color.White;
+            this.btnSearch.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSearch.ForeColor = System.Drawing.Color.Black;
+            this.btnSearch.Image = ((System.Drawing.Image)(resources.GetObject("btnSearch.Image")));
+            this.btnSearch.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnSearch.Location = new System.Drawing.Point(-12, -23);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.Padding = new System.Windows.Forms.Padding(23, 0, 0, 0);
+            this.btnSearch.Size = new System.Drawing.Size(338, 113);
+            this.btnSearch.TabIndex = 2;
+            this.btnSearch.Text = "             Search";
+            this.btnSearch.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnSearch.UseVisualStyleBackColor = false;
+            // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.White;
+            this.panel3.Controls.Add(this.btnLowstock);
+            this.panel3.ForeColor = System.Drawing.Color.Black;
+            this.panel3.Location = new System.Drawing.Point(3, 302);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(305, 67);
+            this.panel3.TabIndex = 4;
+            // 
+            // btnLowstock
+            // 
+            this.btnLowstock.BackColor = System.Drawing.Color.White;
+            this.btnLowstock.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLowstock.Image = ((System.Drawing.Image)(resources.GetObject("btnLowstock.Image")));
+            this.btnLowstock.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLowstock.Location = new System.Drawing.Point(-12, -23);
+            this.btnLowstock.Name = "btnLowstock";
+            this.btnLowstock.Padding = new System.Windows.Forms.Padding(23, 0, 0, 0);
+            this.btnLowstock.Size = new System.Drawing.Size(338, 113);
+            this.btnLowstock.TabIndex = 2;
+            this.btnLowstock.Text = "             Low Stock";
+            this.btnLowstock.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLowstock.UseVisualStyleBackColor = false;
+            // 
+            // panel4
+            // 
+            this.panel4.Controls.Add(this.btnNostock);
+            this.panel4.Location = new System.Drawing.Point(3, 375);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(305, 67);
+            this.panel4.TabIndex = 3;
+            // 
+            // btnNostock
+            // 
+            this.btnNostock.BackColor = System.Drawing.Color.White;
+            this.btnNostock.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnNostock.ForeColor = System.Drawing.Color.Black;
+            this.btnNostock.Image = ((System.Drawing.Image)(resources.GetObject("btnNostock.Image")));
+            this.btnNostock.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnNostock.Location = new System.Drawing.Point(-12, -23);
+            this.btnNostock.Name = "btnNostock";
+            this.btnNostock.Padding = new System.Windows.Forms.Padding(23, 0, 0, 0);
+            this.btnNostock.Size = new System.Drawing.Size(338, 113);
+            this.btnNostock.TabIndex = 2;
+            this.btnNostock.Text = "             No Stock";
+            this.btnNostock.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnNostock.UseVisualStyleBackColor = false;
+            // 
+            // panel5
+            // 
+            this.panel5.Controls.Add(this.btnLogs);
+            this.panel5.Location = new System.Drawing.Point(3, 448);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(305, 67);
+            this.panel5.TabIndex = 3;
+            // 
+            // btnLogs
+            // 
+            this.btnLogs.BackColor = System.Drawing.Color.White;
+            this.btnLogs.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLogs.ForeColor = System.Drawing.Color.Black;
+            this.btnLogs.Image = ((System.Drawing.Image)(resources.GetObject("btnLogs.Image")));
+            this.btnLogs.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLogs.Location = new System.Drawing.Point(-12, -23);
+            this.btnLogs.Name = "btnLogs";
+            this.btnLogs.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
+            this.btnLogs.Size = new System.Drawing.Size(338, 113);
+            this.btnLogs.TabIndex = 2;
+            this.btnLogs.Text = "             Logs";
+            this.btnLogs.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLogs.UseVisualStyleBackColor = false;
+            // 
+            // panel6
+            // 
+            this.panel6.Controls.Add(this.btnAccounts);
+            this.panel6.Location = new System.Drawing.Point(3, 521);
+            this.panel6.Name = "panel6";
+            this.panel6.Size = new System.Drawing.Size(305, 67);
+            this.panel6.TabIndex = 5;
+            // 
+            // btnAccounts
+            // 
+            this.btnAccounts.BackColor = System.Drawing.Color.White;
+            this.btnAccounts.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAccounts.ForeColor = System.Drawing.Color.Black;
+            this.btnAccounts.Image = ((System.Drawing.Image)(resources.GetObject("btnAccounts.Image")));
+            this.btnAccounts.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAccounts.Location = new System.Drawing.Point(-12, -23);
+            this.btnAccounts.Name = "btnAccounts";
+            this.btnAccounts.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
+            this.btnAccounts.Size = new System.Drawing.Size(338, 113);
+            this.btnAccounts.TabIndex = 2;
+            this.btnAccounts.Text = "             Accounts";
+            this.btnAccounts.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAccounts.UseVisualStyleBackColor = false;
+            // 
+            // btnHam
+            // 
+            this.btnHam.BackColor = System.Drawing.Color.Transparent;
+            this.btnHam.Image = ((System.Drawing.Image)(resources.GetObject("btnHam.Image")));
+            this.btnHam.Location = new System.Drawing.Point(8, 3);
+            this.btnHam.Margin = new System.Windows.Forms.Padding(10, 3, 3, 3);
+            this.btnHam.Name = "btnHam";
+            this.btnHam.Size = new System.Drawing.Size(45, 45);
+            this.btnHam.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.btnHam.TabIndex = 1;
+            this.btnHam.TabStop = false;
+            this.btnHam.Click += new System.EventHandler(this.pictureBox2_Click);
+            // 
+            // sidebarTransition
+            // 
+            this.sidebarTransition.Interval = 10;
+            this.sidebarTransition.Tick += new System.EventHandler(this.sidebarTransition_Tick);
+            // 
+            // topbarcont
+            // 
+            this.topbarcont.Controls.Add(this.pictureBox2);
+            this.topbarcont.Controls.Add(this.btnHam);
+            this.topbarcont.Controls.Add(this.admintext);
+            this.topbarcont.Controls.Add(this.pictureBox1);
+            this.topbarcont.Location = new System.Drawing.Point(3, 3);
+            this.topbarcont.Margin = new System.Windows.Forms.Padding(3, 3, 3, 10);
+            this.topbarcont.Name = "topbarcont";
+            this.topbarcont.Size = new System.Drawing.Size(302, 140);
+            this.topbarcont.TabIndex = 6;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
+            this.pictureBox2.Location = new System.Drawing.Point(8, 94);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(44, 40);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.TabIndex = 3;
+            this.pictureBox2.TabStop = false;
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1577,11 +1809,22 @@
             this.lowcont.ResumeLayout(false);
             this.lowstocklist.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.lowstockgrid)).EndInit();
+            this.accountscont.ResumeLayout(false);
             this.navbar_cont.ResumeLayout(false);
             this.logoname_cont.ResumeLayout(false);
-            this.logoname_cont.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.buttons_cont.ResumeLayout(false);
+            this.sidebar.ResumeLayout(false);
+            this.panel1.ResumeLayout(false);
+            this.panel2.ResumeLayout(false);
+            this.panel3.ResumeLayout(false);
+            this.panel4.ResumeLayout(false);
+            this.panel5.ResumeLayout(false);
+            this.panel6.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.btnHam)).EndInit();
+            this.topbarcont.ResumeLayout(false);
+            this.topbarcont.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1592,7 +1835,6 @@
         private System.Windows.Forms.Panel buttons_cont;
         private System.Windows.Forms.Panel logoname_cont;
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel1;
-        private ReaLTaiizor.Controls.FoxButton homebtn;
         private ReaLTaiizor.Controls.FoxButton nobtn;
         private ReaLTaiizor.Controls.FoxButton lowbtn;
         private ReaLTaiizor.Controls.FoxButton searchbtn;
@@ -1668,5 +1910,23 @@
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel5;
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel3;
         private ReaLTaiizor.Controls.FoxButton filterbtn;
+        private ReaLTaiizor.Controls.FoxButton homebtn;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Button btnHome;
+        private System.Windows.Forms.FlowLayoutPanel sidebar;
+        private System.Windows.Forms.Panel panel6;
+        private System.Windows.Forms.Button btnAccounts;
+        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Button btnLogs;
+        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Button btnNostock;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Button btnLowstock;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Button btnSearch;
+        private System.Windows.Forms.PictureBox btnHam;
+        private System.Windows.Forms.Timer sidebarTransition;
+        private System.Windows.Forms.Panel topbarcont;
+        private System.Windows.Forms.PictureBox pictureBox2;
     }
 }
