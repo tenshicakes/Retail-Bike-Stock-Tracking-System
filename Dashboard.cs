@@ -39,12 +39,18 @@ namespace Capstone_Montalan
         {
             SetActiveButton(homebtn);
             ShowPanel(homecont);
+
             timer1.Interval = 1000;
             timer1.Start();
+
             timetext.Refresh();
             datetext.Refresh();
+
             RefreshAllGridsAfterFormClose();
             RBACFunctionality();
+            LoadProductsToGrid();
+            SetupGridStyle();
+
             admintext.Text = GlobalVariables.storedusername;
 
             

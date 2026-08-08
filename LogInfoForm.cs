@@ -17,7 +17,6 @@ namespace Capstone_Montalan
         private string _action;
         private Guid _currentBatchID;
 
-        // YOUR CONSTRUCTOR
         public LogInfoForm(DataTable data, string action)
         {
             InitializeComponent();
@@ -30,15 +29,9 @@ namespace Capstone_Montalan
         }
 
 
-
-
-
-
-
-        // Initialize form content based on the action type and data
         private void InitializeFormContent()
         {
-            // 1. Set indicator color based on action type
+
             if (_action == "Stock-out")
             {
                 indicator.BackColor = Color.FromArgb(255, 192, 192); // Light Red
@@ -47,20 +40,16 @@ namespace Capstone_Montalan
             {
                 indicator.BackColor = Color.FromArgb(192, 255, 192); // Light Green
             }
-            // 2. Labels
 
             actiontype.Text = _action;
             userorname.Text = GlobalVariables.storedusername;
             dateandtime.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
 
 
-            
-            // 3. Grid Setup
             if (_dataToProcess != null && _dataToProcess.Rows.Count > 0)
             {
                 logformgrid.DataSource = _dataToProcess;
 
-                // Add Quantity column if it doesn't exist
                 if (!logformgrid.Columns.Contains("Quantity"))
                 {
                     DataGridViewTextBoxColumn qtyCol = new DataGridViewTextBoxColumn();
@@ -70,16 +59,14 @@ namespace Capstone_Montalan
                 }
             }
 
-            // Lock everything
+
             logformgrid.ReadOnly = false;
 
-            // Loop through all columns and make them read-only by default
             foreach (DataGridViewColumn col in logformgrid.Columns)
             {
                 col.ReadOnly = true;
             }
 
-            // EXCEPT for the Quantity column
             logformgrid.Columns["Quantity"].ReadOnly = false;
             logformgrid.Columns["Quantity"].DefaultCellStyle.BackColor = Color.White;  
             logformgrid.Columns["ProductID"].HeaderText = "ID";
@@ -89,16 +76,11 @@ namespace Capstone_Montalan
 
 
 
-
-
-        // Setup the grid's visual style
         private void SetupGridStyle()
         {
            
             logformgrid.RowTemplate.Height = 30;
             logformgrid.RowHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(60, 60, 60);
-
-
 
             logformgrid.DefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Regular);
             logformgrid.DefaultCellStyle.BackColor = Color.White;
@@ -112,19 +94,15 @@ namespace Capstone_Montalan
             logformgrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
             logformgrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
             
-            logformgrid.RowHeadersDefaultCellStyle.SelectionBackColor = Color.White; // Match your row background
+            logformgrid.RowHeadersDefaultCellStyle.SelectionBackColor = Color.White; 
 
         }
 
 
 
-
-
-
-        // Event handler for when a cell value changes in the DataGridView
         private void logformgrid_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
-            // Only trigger if the Quantity column was changed
+
             if (e.ColumnIndex == logformgrid.Columns["Quantity"].Index && e.RowIndex >= 0)
             {
                 CalculateTotal();
@@ -136,15 +114,16 @@ namespace Capstone_Montalan
 
 
 
-
-        // Calculate the total based on Quantity and Price columns
+        //=============================================================
+        // Calculation of the total based on Quantity and Price columns
+        //=============================================================
         private void CalculateTotal()
         {
             decimal grandTotal = 0;
 
             foreach (DataGridViewRow row in logformgrid.Rows)
             {
-                // Get values safely
+
                 string qtyString = row.Cells["Quantity"].Value?.ToString();
                 string priceString = row.Cells["Price"].Value?.ToString();
 
@@ -154,12 +133,8 @@ namespace Capstone_Montalan
                 }
             }
 
-            // Update your label
             total.Text = "Total: PHP " + grandTotal.ToString("N2");
         }
-
-
-
 
 
 
@@ -172,7 +147,6 @@ namespace Capstone_Montalan
 
 
 
-        //for the CellValueChanged event AND CurrentCellDirtyStateChanged
         private void logformgrid_CurrentCellDirtyStateChanged(object sender, EventArgs e)
         {
             if (logformgrid.IsCurrentCellDirty)
@@ -184,44 +158,18 @@ namespace Capstone_Montalan
 
 
 
-
-
-
-
-        private void logformgrid_CellValueChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void LogInforForm_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void logformgrid_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-
-
-
-
-
-
-
-        //============================
+        //==========================================
         // Event handler for the Submit button click
-        //============================
+        //==========================================
         private void submitbtn_Click(object sender, EventArgs e)
         {
-            // VALIDATION - Check if any Quantity cell is null, empty, or zero
+        
             foreach (DataGridViewRow row in logformgrid.Rows)
             {
                 int currentStock = Convert.ToInt32(row.Cells["Stocks"].Value);
                 int qtyToProcess = Convert.ToInt32(row.Cells["Quantity"].Value);
 
-                // Check if quantity is empty or zero
+               
                 if (qtyToProcess <= 0)
                 {
 
@@ -231,11 +179,11 @@ namespace Capstone_Montalan
                     
                 }
 
-                // NEW: If it's a Stock-out, ensure we don't go negative
+                
                 if (_action == "Stock-out" && qtyToProcess > currentStock)
                 {
                     MessageBox.Show($"Cannot deduct {qtyToProcess} from {row.Cells["ProductName"].Value}. Only {currentStock} in stock.");
-                    return; // Stops the transaction
+                    return; 
                 }
             }
 
@@ -256,9 +204,9 @@ namespace Capstone_Montalan
                         int productId = Convert.ToInt32(row.Cells["ProductID"].Value);
                         int qty = Convert.ToInt32(row.Cells["Quantity"].Value);
                         decimal price = Convert.ToDecimal(row.Cells["Price"].Value);
-                        decimal total = qty * price; // Per-item total
+                        decimal total = qty * price; 
 
-                        // 1. UPDATE PRODUCTS TABLE
+                        
                         string updateQuery = (_action == "Stock-in")
                             ? "UPDATE Products SET Stocks = Stocks + @qty WHERE ProductID = @id"
                             : "UPDATE Products SET Stocks = Stocks - @qty WHERE ProductID = @id";
@@ -270,7 +218,7 @@ namespace Capstone_Montalan
                             cmd.ExecuteNonQuery();
                         }
 
-                        // 2. INSERT INTO LOGS TABLE
+                        
                         string logQuery = @"INSERT INTO Logs (UserID, ProductID, ActionType, Quantity, UnitPrice, LogDate, LogDescription, BatchID) 
                                    VALUES (@uid, @pid, @action, @qty, @uprice, @date, @desc, @batchid)";
 
@@ -302,6 +250,39 @@ namespace Capstone_Montalan
             }
         }
 
+
+        //===============================================
+        // Block non-number inputs in the Quantity column
+        //===============================================
+        private void logformgrid_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
+        {
+
+            if (logformgrid.CurrentCell.OwningColumn.Name == "Quantity")
+            {
+
+                TextBox tb = e.Control as TextBox;
+                if (tb != null)
+                {
+                    tb.KeyPress -= QuantityCell_KeyPress;
+                    tb.KeyPress += QuantityCell_KeyPress;
+                }
+            }
+        }
+
+        private void QuantityCell_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar))
+            {
+                return;
+            }
+
+            if (!char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+
         private void descriptionlabel_Click(object sender, EventArgs e)
         {
 
@@ -321,5 +302,22 @@ namespace Capstone_Montalan
         {
 
         }
+
+        private void logformgrid_CellValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void LogInforForm_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void logformgrid_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+       
     }
 }

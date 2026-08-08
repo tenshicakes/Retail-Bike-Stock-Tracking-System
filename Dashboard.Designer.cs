@@ -32,6 +32,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Dashboard));
             this.main_cont = new System.Windows.Forms.Panel();
             this.accountscont = new System.Windows.Forms.Panel();
+            this.foxBigLabel7 = new ReaLTaiizor.Controls.FoxBigLabel();
             this.addaccbtn = new ReaLTaiizor.Controls.FoxButton();
             this.editaccbtn = new ReaLTaiizor.Controls.FoxButton();
             this.foxBigLabel1 = new ReaLTaiizor.Controls.FoxBigLabel();
@@ -113,12 +114,12 @@
             this.homebtn = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.searchbtn = new System.Windows.Forms.Button();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.logsbtn = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
             this.lowbtn = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
             this.nobtn = new System.Windows.Forms.Button();
-            this.panel5 = new System.Windows.Forms.Panel();
-            this.logsbtn = new System.Windows.Forms.Button();
             this.panel6 = new System.Windows.Forms.Panel();
             this.accountsbtn = new System.Windows.Forms.Button();
             this.panel7 = new System.Windows.Forms.Panel();
@@ -128,7 +129,6 @@
             this.object_c381ce6b_b619_44aa_bb6f_43d5bd12089d = new System.Windows.Forms.Button();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.foxBigLabel7 = new ReaLTaiizor.Controls.FoxBigLabel();
             this.main_cont.SuspendLayout();
             this.accountscont.SuspendLayout();
             this.materialCard2.SuspendLayout();
@@ -168,9 +168,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.logo)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.panel5.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
-            this.panel5.SuspendLayout();
             this.panel6.SuspendLayout();
             this.panel7.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -205,6 +205,20 @@
             this.accountscont.Name = "accountscont";
             this.accountscont.Size = new System.Drawing.Size(697, 655);
             this.accountscont.TabIndex = 11;
+            // 
+            // foxBigLabel7
+            // 
+            this.foxBigLabel7.BackColor = System.Drawing.Color.Transparent;
+            this.foxBigLabel7.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.foxBigLabel7.ForeColor = System.Drawing.Color.White;
+            this.foxBigLabel7.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.foxBigLabel7.LineColor = System.Drawing.Color.Transparent;
+            this.foxBigLabel7.Location = new System.Drawing.Point(17, 76);
+            this.foxBigLabel7.Margin = new System.Windows.Forms.Padding(10);
+            this.foxBigLabel7.Name = "foxBigLabel7";
+            this.foxBigLabel7.Size = new System.Drawing.Size(511, 22);
+            this.foxBigLabel7.TabIndex = 15;
+            this.foxBigLabel7.Text = "Select a row, and click \"Edit\" or \"Delete\" button to perform the action.";
             // 
             // addaccbtn
             // 
@@ -1571,6 +1585,31 @@
             this.searchbtn.UseVisualStyleBackColor = false;
             this.searchbtn.Click += new System.EventHandler(this.searchbtn_Click);
             // 
+            // panel5
+            // 
+            this.panel5.Controls.Add(this.logsbtn);
+            this.panel5.Location = new System.Drawing.Point(3, 302);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(305, 67);
+            this.panel5.TabIndex = 3;
+            // 
+            // logsbtn
+            // 
+            this.logsbtn.BackColor = System.Drawing.Color.White;
+            this.logsbtn.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.logsbtn.ForeColor = System.Drawing.Color.Black;
+            this.logsbtn.Image = ((System.Drawing.Image)(resources.GetObject("logsbtn.Image")));
+            this.logsbtn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.logsbtn.Location = new System.Drawing.Point(-12, -23);
+            this.logsbtn.Name = "logsbtn";
+            this.logsbtn.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
+            this.logsbtn.Size = new System.Drawing.Size(338, 113);
+            this.logsbtn.TabIndex = 2;
+            this.logsbtn.Text = "             Logs";
+            this.logsbtn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.logsbtn.UseVisualStyleBackColor = false;
+            this.logsbtn.Click += new System.EventHandler(this.logsbtn_Click);
+            // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.White;
@@ -1621,31 +1660,6 @@
             this.nobtn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.nobtn.UseVisualStyleBackColor = false;
             this.nobtn.Click += new System.EventHandler(this.nobtn_Click);
-            // 
-            // panel5
-            // 
-            this.panel5.Controls.Add(this.logsbtn);
-            this.panel5.Location = new System.Drawing.Point(3, 302);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(305, 67);
-            this.panel5.TabIndex = 3;
-            // 
-            // logsbtn
-            // 
-            this.logsbtn.BackColor = System.Drawing.Color.White;
-            this.logsbtn.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.logsbtn.ForeColor = System.Drawing.Color.Black;
-            this.logsbtn.Image = ((System.Drawing.Image)(resources.GetObject("logsbtn.Image")));
-            this.logsbtn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.logsbtn.Location = new System.Drawing.Point(-12, -23);
-            this.logsbtn.Name = "logsbtn";
-            this.logsbtn.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
-            this.logsbtn.Size = new System.Drawing.Size(338, 113);
-            this.logsbtn.TabIndex = 2;
-            this.logsbtn.Text = "             Logs";
-            this.logsbtn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.logsbtn.UseVisualStyleBackColor = false;
-            this.logsbtn.Click += new System.EventHandler(this.logsbtn_Click);
             // 
             // panel6
             // 
@@ -1760,20 +1774,6 @@
             this.dataGridView1.Size = new System.Drawing.Size(697, 655);
             this.dataGridView1.TabIndex = 1;
             // 
-            // foxBigLabel7
-            // 
-            this.foxBigLabel7.BackColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel7.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.foxBigLabel7.ForeColor = System.Drawing.Color.White;
-            this.foxBigLabel7.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
-            this.foxBigLabel7.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel7.Location = new System.Drawing.Point(17, 76);
-            this.foxBigLabel7.Margin = new System.Windows.Forms.Padding(10);
-            this.foxBigLabel7.Name = "foxBigLabel7";
-            this.foxBigLabel7.Size = new System.Drawing.Size(511, 22);
-            this.foxBigLabel7.TabIndex = 15;
-            this.foxBigLabel7.Text = "Select a row, and click \"Edit\" or \"Delete\" button to perform the action.";
-            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1827,9 +1827,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.logo)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
+            this.panel5.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
-            this.panel5.ResumeLayout(false);
             this.panel6.ResumeLayout(false);
             this.panel7.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);

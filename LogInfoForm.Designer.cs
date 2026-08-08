@@ -185,6 +185,7 @@
             this.logformgrid.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.logformgrid_CellContentClick);
             this.logformgrid.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.logformgrid_CellValueChanged);
             this.logformgrid.CurrentCellDirtyStateChanged += new System.EventHandler(this.logformgrid_CurrentCellDirtyStateChanged);
+            this.logformgrid.EditingControlShowing += new System.Windows.Forms.DataGridViewEditingControlShowingEventHandler(this.logformgrid_EditingControlShowing);
             // 
             // indicator
             // 
