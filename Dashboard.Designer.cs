@@ -31,14 +31,8 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Dashboard));
             this.main_cont = new System.Windows.Forms.Panel();
-            this.accountscont = new System.Windows.Forms.Panel();
-            this.foxBigLabel7 = new ReaLTaiizor.Controls.FoxBigLabel();
-            this.addaccbtn = new ReaLTaiizor.Controls.FoxButton();
-            this.editaccbtn = new ReaLTaiizor.Controls.FoxButton();
-            this.foxBigLabel1 = new ReaLTaiizor.Controls.FoxBigLabel();
-            this.materialCard2 = new ReaLTaiizor.Controls.MaterialCard();
-            this.allaccsgrid = new System.Windows.Forms.DataGridView();
             this.searchcont = new System.Windows.Forms.Panel();
+            this.editproductbtn = new ReaLTaiizor.Controls.FoxButton();
             this.searchstockin = new ReaLTaiizor.Controls.FoxButton();
             this.searchstockout = new ReaLTaiizor.Controls.FoxButton();
             this.foxButton1 = new ReaLTaiizor.Controls.FoxButton();
@@ -52,6 +46,13 @@
             this.searchresultgrid = new System.Windows.Forms.DataGridView();
             this.categorylabel = new ReaLTaiizor.Controls.FoxBigLabel();
             this.categorydrop = new ReaLTaiizor.Controls.DungeonComboBox();
+            this.lowcont = new System.Windows.Forms.Panel();
+            this.lowstockin = new ReaLTaiizor.Controls.FoxButton();
+            this.lowstockout = new ReaLTaiizor.Controls.FoxButton();
+            this.lowstockdesc = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.lowstocklabel = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.lowstocklist = new ReaLTaiizor.Controls.MaterialCard();
+            this.lowstockgrid = new System.Windows.Forms.DataGridView();
             this.homecont = new System.Windows.Forms.Panel();
             this.tablelayout1 = new System.Windows.Forms.TableLayoutPanel();
             this.timecont = new ReaLTaiizor.Controls.MaterialCard();
@@ -78,13 +79,13 @@
             this.lowstockspic = new System.Windows.Forms.PictureBox();
             this.lowstocksnum = new ReaLTaiizor.Controls.FoxBigLabel();
             this.foxBigLabel2 = new ReaLTaiizor.Controls.FoxBigLabel();
-            this.lowcont = new System.Windows.Forms.Panel();
-            this.lowstockin = new ReaLTaiizor.Controls.FoxButton();
-            this.lowstockout = new ReaLTaiizor.Controls.FoxButton();
-            this.lowstockdesc = new ReaLTaiizor.Controls.FoxBigLabel();
-            this.lowstocklabel = new ReaLTaiizor.Controls.FoxBigLabel();
-            this.lowstocklist = new ReaLTaiizor.Controls.MaterialCard();
-            this.lowstockgrid = new System.Windows.Forms.DataGridView();
+            this.accountscont = new System.Windows.Forms.Panel();
+            this.foxBigLabel7 = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.addaccbtn = new ReaLTaiizor.Controls.FoxButton();
+            this.editaccbtn = new ReaLTaiizor.Controls.FoxButton();
+            this.foxBigLabel1 = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.materialCard2 = new ReaLTaiizor.Controls.MaterialCard();
+            this.allaccsgrid = new System.Windows.Forms.DataGridView();
             this.nocont = new System.Windows.Forms.Panel();
             this.nostockin = new ReaLTaiizor.Controls.FoxButton();
             this.nostockdesc = new ReaLTaiizor.Controls.FoxBigLabel();
@@ -107,9 +108,9 @@
             this.topbarcont = new System.Windows.Forms.Panel();
             this.materialCard1 = new ReaLTaiizor.Controls.MaterialCard();
             this.admintext = new System.Windows.Forms.Label();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.btnHam = new System.Windows.Forms.PictureBox();
             this.logo = new System.Windows.Forms.PictureBox();
+            this.calculator = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.homebtn = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
@@ -122,21 +123,23 @@
             this.nobtn = new System.Windows.Forms.Button();
             this.panel6 = new System.Windows.Forms.Panel();
             this.accountsbtn = new System.Windows.Forms.Button();
-            this.panel7 = new System.Windows.Forms.Panel();
-            this.logoutbtn = new System.Windows.Forms.Button();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.sidebarTransition = new System.Windows.Forms.Timer(this.components);
             this.object_c381ce6b_b619_44aa_bb6f_43d5bd12089d = new System.Windows.Forms.Button();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.button1 = new System.Windows.Forms.Button();
+            this.panel9 = new System.Windows.Forms.Panel();
+            this.panel10 = new System.Windows.Forms.Panel();
+            this.logoutbtn = new System.Windows.Forms.PictureBox();
             this.main_cont.SuspendLayout();
-            this.accountscont.SuspendLayout();
-            this.materialCard2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.allaccsgrid)).BeginInit();
             this.searchcont.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.searchbarpic)).BeginInit();
             this.searchresultcont.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.searchresultgrid)).BeginInit();
+            this.lowcont.SuspendLayout();
+            this.lowstocklist.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.lowstockgrid)).BeginInit();
             this.homecont.SuspendLayout();
             this.tablelayout1.SuspendLayout();
             this.timecont.SuspendLayout();
@@ -151,9 +154,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.nostockspic)).BeginInit();
             this.lowstockscont.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.lowstockspic)).BeginInit();
-            this.lowcont.SuspendLayout();
-            this.lowstocklist.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.lowstockgrid)).BeginInit();
+            this.accountscont.SuspendLayout();
+            this.materialCard2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.allaccsgrid)).BeginInit();
             this.nocont.SuspendLayout();
             this.nostocklist.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nostockgrid)).BeginInit();
@@ -163,160 +166,39 @@
             this.sidebar.SuspendLayout();
             this.topbarcont.SuspendLayout();
             this.materialCard1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnHam)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.logo)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.calculator)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel5.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel6.SuspendLayout();
-            this.panel7.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.logoutbtn)).BeginInit();
             this.SuspendLayout();
             // 
             // main_cont
             // 
             this.main_cont.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.main_cont.Controls.Add(this.accountscont);
             this.main_cont.Controls.Add(this.searchcont);
-            this.main_cont.Controls.Add(this.homecont);
             this.main_cont.Controls.Add(this.lowcont);
+            this.main_cont.Controls.Add(this.homecont);
+            this.main_cont.Controls.Add(this.accountscont);
             this.main_cont.Controls.Add(this.nocont);
             this.main_cont.Controls.Add(this.logscont);
             this.main_cont.Dock = System.Windows.Forms.DockStyle.Fill;
             this.main_cont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.main_cont.Location = new System.Drawing.Point(308, 3);
             this.main_cont.Name = "main_cont";
-            this.main_cont.Size = new System.Drawing.Size(697, 655);
+            this.main_cont.Size = new System.Drawing.Size(697, 727);
             this.main_cont.TabIndex = 1;
-            // 
-            // accountscont
-            // 
-            this.accountscont.Controls.Add(this.foxBigLabel7);
-            this.accountscont.Controls.Add(this.addaccbtn);
-            this.accountscont.Controls.Add(this.editaccbtn);
-            this.accountscont.Controls.Add(this.foxBigLabel1);
-            this.accountscont.Controls.Add(this.materialCard2);
-            this.accountscont.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.accountscont.Location = new System.Drawing.Point(0, 0);
-            this.accountscont.Name = "accountscont";
-            this.accountscont.Size = new System.Drawing.Size(697, 655);
-            this.accountscont.TabIndex = 11;
-            // 
-            // foxBigLabel7
-            // 
-            this.foxBigLabel7.BackColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel7.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.foxBigLabel7.ForeColor = System.Drawing.Color.White;
-            this.foxBigLabel7.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
-            this.foxBigLabel7.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel7.Location = new System.Drawing.Point(17, 76);
-            this.foxBigLabel7.Margin = new System.Windows.Forms.Padding(10);
-            this.foxBigLabel7.Name = "foxBigLabel7";
-            this.foxBigLabel7.Size = new System.Drawing.Size(511, 22);
-            this.foxBigLabel7.TabIndex = 15;
-            this.foxBigLabel7.Text = "Select a row, and click \"Edit\" or \"Delete\" button to perform the action.";
-            // 
-            // addaccbtn
-            // 
-            this.addaccbtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.addaccbtn.BackColor = System.Drawing.Color.Transparent;
-            this.addaccbtn.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.addaccbtn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.addaccbtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.addaccbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
-            this.addaccbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
-            this.addaccbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
-            this.addaccbtn.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
-            this.addaccbtn.EnabledCalc = true;
-            this.addaccbtn.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
-            this.addaccbtn.ForeColor = System.Drawing.Color.White;
-            this.addaccbtn.Location = new System.Drawing.Point(357, 496);
-            this.addaccbtn.Name = "addaccbtn";
-            this.addaccbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.addaccbtn.Size = new System.Drawing.Size(159, 46);
-            this.addaccbtn.TabIndex = 14;
-            this.addaccbtn.Text = "Add +";
-            this.addaccbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.addaccbtn_Click);
-            // 
-            // editaccbtn
-            // 
-            this.editaccbtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.editaccbtn.BackColor = System.Drawing.Color.Transparent;
-            this.editaccbtn.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.editaccbtn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.editaccbtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.editaccbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
-            this.editaccbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
-            this.editaccbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
-            this.editaccbtn.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
-            this.editaccbtn.EnabledCalc = true;
-            this.editaccbtn.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
-            this.editaccbtn.ForeColor = System.Drawing.Color.White;
-            this.editaccbtn.Location = new System.Drawing.Point(522, 496);
-            this.editaccbtn.Name = "editaccbtn";
-            this.editaccbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.editaccbtn.Size = new System.Drawing.Size(159, 46);
-            this.editaccbtn.TabIndex = 13;
-            this.editaccbtn.Text = "Edit";
-            this.editaccbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.editaccbtn_Click);
-            // 
-            // foxBigLabel1
-            // 
-            this.foxBigLabel1.BackColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel1.Font = new System.Drawing.Font("Segoe UI", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.foxBigLabel1.ForeColor = System.Drawing.Color.White;
-            this.foxBigLabel1.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
-            this.foxBigLabel1.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel1.Location = new System.Drawing.Point(9, 10);
-            this.foxBigLabel1.Name = "foxBigLabel1";
-            this.foxBigLabel1.Size = new System.Drawing.Size(358, 53);
-            this.foxBigLabel1.TabIndex = 11;
-            this.foxBigLabel1.Text = "Manage Accounts";
-            // 
-            // materialCard2
-            // 
-            this.materialCard2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.materialCard2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.materialCard2.Controls.Add(this.allaccsgrid);
-            this.materialCard2.Depth = 0;
-            this.materialCard2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.materialCard2.Location = new System.Drawing.Point(15, 114);
-            this.materialCard2.Margin = new System.Windows.Forms.Padding(14);
-            this.materialCard2.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
-            this.materialCard2.Name = "materialCard2";
-            this.materialCard2.Padding = new System.Windows.Forms.Padding(14);
-            this.materialCard2.Size = new System.Drawing.Size(666, 374);
-            this.materialCard2.TabIndex = 10;
-            // 
-            // allaccsgrid
-            // 
-            this.allaccsgrid.AllowUserToAddRows = false;
-            this.allaccsgrid.AllowUserToDeleteRows = false;
-            this.allaccsgrid.AllowUserToResizeColumns = false;
-            this.allaccsgrid.AllowUserToResizeRows = false;
-            this.allaccsgrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.allaccsgrid.BackgroundColor = System.Drawing.Color.White;
-            this.allaccsgrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.allaccsgrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.allaccsgrid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.allaccsgrid.GridColor = System.Drawing.Color.White;
-            this.allaccsgrid.Location = new System.Drawing.Point(14, 14);
-            this.allaccsgrid.MultiSelect = false;
-            this.allaccsgrid.Name = "allaccsgrid";
-            this.allaccsgrid.ReadOnly = true;
-            this.allaccsgrid.RowHeadersVisible = false;
-            this.allaccsgrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.allaccsgrid.Size = new System.Drawing.Size(638, 346);
-            this.allaccsgrid.TabIndex = 0;
             // 
             // searchcont
             // 
+            this.searchcont.Controls.Add(this.editproductbtn);
             this.searchcont.Controls.Add(this.searchstockin);
             this.searchcont.Controls.Add(this.searchstockout);
             this.searchcont.Controls.Add(this.foxButton1);
@@ -332,8 +214,30 @@
             this.searchcont.Dock = System.Windows.Forms.DockStyle.Fill;
             this.searchcont.Location = new System.Drawing.Point(0, 0);
             this.searchcont.Name = "searchcont";
-            this.searchcont.Size = new System.Drawing.Size(697, 655);
+            this.searchcont.Size = new System.Drawing.Size(697, 727);
             this.searchcont.TabIndex = 3;
+            // 
+            // editproductbtn
+            // 
+            this.editproductbtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.editproductbtn.BackColor = System.Drawing.Color.Transparent;
+            this.editproductbtn.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.editproductbtn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.editproductbtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.editproductbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.editproductbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.editproductbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.editproductbtn.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
+            this.editproductbtn.EnabledCalc = true;
+            this.editproductbtn.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
+            this.editproductbtn.ForeColor = System.Drawing.Color.White;
+            this.editproductbtn.Location = new System.Drawing.Point(9, 636);
+            this.editproductbtn.Name = "editproductbtn";
+            this.editproductbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.editproductbtn.Size = new System.Drawing.Size(173, 53);
+            this.editproductbtn.TabIndex = 16;
+            this.editproductbtn.Text = "Edit Product";
+            this.editproductbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.editproductbtn_Click);
             // 
             // searchstockin
             // 
@@ -349,7 +253,7 @@
             this.searchstockin.EnabledCalc = true;
             this.searchstockin.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
             this.searchstockin.ForeColor = System.Drawing.Color.White;
-            this.searchstockin.Location = new System.Drawing.Point(437, 564);
+            this.searchstockin.Location = new System.Drawing.Point(437, 636);
             this.searchstockin.Name = "searchstockin";
             this.searchstockin.OverColor = System.Drawing.Color.Gray;
             this.searchstockin.Size = new System.Drawing.Size(120, 53);
@@ -371,7 +275,7 @@
             this.searchstockout.EnabledCalc = true;
             this.searchstockout.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
             this.searchstockout.ForeColor = System.Drawing.Color.White;
-            this.searchstockout.Location = new System.Drawing.Point(568, 564);
+            this.searchstockout.Location = new System.Drawing.Point(568, 636);
             this.searchstockout.Name = "searchstockout";
             this.searchstockout.OverColor = System.Drawing.Color.Gray;
             this.searchstockout.Size = new System.Drawing.Size(120, 53);
@@ -520,7 +424,7 @@
             this.searchresultcont.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.searchresultcont.Name = "searchresultcont";
             this.searchresultcont.Padding = new System.Windows.Forms.Padding(14);
-            this.searchresultcont.Size = new System.Drawing.Size(678, 296);
+            this.searchresultcont.Size = new System.Drawing.Size(678, 368);
             this.searchresultcont.TabIndex = 8;
             // 
             // searchresultgrid
@@ -539,7 +443,7 @@
             this.searchresultgrid.ReadOnly = true;
             this.searchresultgrid.RowHeadersVisible = false;
             this.searchresultgrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.searchresultgrid.Size = new System.Drawing.Size(650, 268);
+            this.searchresultgrid.Size = new System.Drawing.Size(650, 340);
             this.searchresultgrid.TabIndex = 0;
             // 
             // categorylabel
@@ -590,6 +494,123 @@
             this.categorydrop.TabIndex = 6;
             this.categorydrop.SelectedIndexChanged += new System.EventHandler(this.categorydrop_SelectedIndexChanged);
             // 
+            // lowcont
+            // 
+            this.lowcont.Controls.Add(this.lowstockin);
+            this.lowcont.Controls.Add(this.lowstockout);
+            this.lowcont.Controls.Add(this.lowstockdesc);
+            this.lowcont.Controls.Add(this.lowstocklabel);
+            this.lowcont.Controls.Add(this.lowstocklist);
+            this.lowcont.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lowcont.Location = new System.Drawing.Point(0, 0);
+            this.lowcont.Name = "lowcont";
+            this.lowcont.Size = new System.Drawing.Size(697, 727);
+            this.lowcont.TabIndex = 5;
+            // 
+            // lowstockin
+            // 
+            this.lowstockin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.lowstockin.BackColor = System.Drawing.Color.Transparent;
+            this.lowstockin.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(151)))), ((int)(((byte)(185)))), ((int)(((byte)(241)))));
+            this.lowstockin.BorderColor = System.Drawing.Color.Transparent;
+            this.lowstockin.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lowstockin.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.lowstockin.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.lowstockin.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.lowstockin.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.lowstockin.EnabledCalc = true;
+            this.lowstockin.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
+            this.lowstockin.ForeColor = System.Drawing.Color.White;
+            this.lowstockin.Location = new System.Drawing.Point(441, 577);
+            this.lowstockin.Name = "lowstockin";
+            this.lowstockin.OverColor = System.Drawing.Color.Gray;
+            this.lowstockin.Size = new System.Drawing.Size(120, 53);
+            this.lowstockin.TabIndex = 4;
+            this.lowstockin.Text = "Stock-in";
+            this.lowstockin.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.lowstockin_Click);
+            // 
+            // lowstockout
+            // 
+            this.lowstockout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.lowstockout.BackColor = System.Drawing.Color.Transparent;
+            this.lowstockout.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(146)))), ((int)(((byte)(179)))), ((int)(((byte)(210)))));
+            this.lowstockout.BorderColor = System.Drawing.Color.Transparent;
+            this.lowstockout.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lowstockout.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.lowstockout.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.lowstockout.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.lowstockout.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.lowstockout.EnabledCalc = true;
+            this.lowstockout.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
+            this.lowstockout.ForeColor = System.Drawing.Color.White;
+            this.lowstockout.Location = new System.Drawing.Point(567, 577);
+            this.lowstockout.Name = "lowstockout";
+            this.lowstockout.OverColor = System.Drawing.Color.Gray;
+            this.lowstockout.Size = new System.Drawing.Size(120, 53);
+            this.lowstockout.TabIndex = 3;
+            this.lowstockout.Text = "Stock-out";
+            this.lowstockout.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.lowstockout_Click);
+            // 
+            // lowstockdesc
+            // 
+            this.lowstockdesc.BackColor = System.Drawing.Color.Transparent;
+            this.lowstockdesc.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lowstockdesc.ForeColor = System.Drawing.Color.White;
+            this.lowstockdesc.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.lowstockdesc.LineColor = System.Drawing.Color.Transparent;
+            this.lowstockdesc.Location = new System.Drawing.Point(17, 61);
+            this.lowstockdesc.Name = "lowstockdesc";
+            this.lowstockdesc.Size = new System.Drawing.Size(503, 28);
+            this.lowstockdesc.TabIndex = 2;
+            this.lowstockdesc.Text = "Products that are below a minimum threshold are listed as Low Stocks. ";
+            // 
+            // lowstocklabel
+            // 
+            this.lowstocklabel.BackColor = System.Drawing.Color.Transparent;
+            this.lowstocklabel.Font = new System.Drawing.Font("Segoe UI", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lowstocklabel.ForeColor = System.Drawing.Color.White;
+            this.lowstocklabel.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.lowstocklabel.LineColor = System.Drawing.Color.Transparent;
+            this.lowstocklabel.Location = new System.Drawing.Point(9, 9);
+            this.lowstocklabel.Name = "lowstocklabel";
+            this.lowstocklabel.Size = new System.Drawing.Size(358, 41);
+            this.lowstocklabel.TabIndex = 1;
+            this.lowstocklabel.Text = "Low Stock Products";
+            // 
+            // lowstocklist
+            // 
+            this.lowstocklist.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lowstocklist.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.lowstocklist.Controls.Add(this.lowstockgrid);
+            this.lowstocklist.Depth = 0;
+            this.lowstocklist.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lowstocklist.Location = new System.Drawing.Point(9, 156);
+            this.lowstocklist.Margin = new System.Windows.Forms.Padding(14);
+            this.lowstocklist.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
+            this.lowstocklist.Name = "lowstocklist";
+            this.lowstocklist.Padding = new System.Windows.Forms.Padding(14);
+            this.lowstocklist.Size = new System.Drawing.Size(678, 414);
+            this.lowstocklist.TabIndex = 0;
+            // 
+            // lowstockgrid
+            // 
+            this.lowstockgrid.AllowUserToAddRows = false;
+            this.lowstockgrid.AllowUserToDeleteRows = false;
+            this.lowstockgrid.AllowUserToResizeColumns = false;
+            this.lowstockgrid.AllowUserToResizeRows = false;
+            this.lowstockgrid.BackgroundColor = System.Drawing.Color.White;
+            this.lowstockgrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.lowstockgrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.lowstockgrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lowstockgrid.Location = new System.Drawing.Point(14, 14);
+            this.lowstockgrid.Name = "lowstockgrid";
+            this.lowstockgrid.ReadOnly = true;
+            this.lowstockgrid.RowHeadersVisible = false;
+            this.lowstockgrid.Size = new System.Drawing.Size(650, 386);
+            this.lowstockgrid.TabIndex = 0;
+            // 
             // homecont
             // 
             this.homecont.Controls.Add(this.tablelayout1);
@@ -602,7 +623,7 @@
             this.homecont.Dock = System.Windows.Forms.DockStyle.Fill;
             this.homecont.Location = new System.Drawing.Point(0, 0);
             this.homecont.Name = "homecont";
-            this.homecont.Size = new System.Drawing.Size(697, 655);
+            this.homecont.Size = new System.Drawing.Size(697, 727);
             this.homecont.TabIndex = 1;
             // 
             // tablelayout1
@@ -761,7 +782,7 @@
             this.datagridcont.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.datagridcont.Name = "datagridcont";
             this.datagridcont.Padding = new System.Windows.Forms.Padding(14);
-            this.datagridcont.Size = new System.Drawing.Size(666, 186);
+            this.datagridcont.Size = new System.Drawing.Size(666, 258);
             this.datagridcont.TabIndex = 9;
             // 
             // ProductsGrid
@@ -780,7 +801,7 @@
             this.ProductsGrid.ReadOnly = true;
             this.ProductsGrid.RowHeadersVisible = false;
             this.ProductsGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.ProductsGrid.Size = new System.Drawing.Size(638, 158);
+            this.ProductsGrid.Size = new System.Drawing.Size(638, 230);
             this.ProductsGrid.TabIndex = 0;
             // 
             // tablecont1
@@ -990,122 +1011,127 @@
             this.foxBigLabel2.Text = "Low Stocks";
             this.foxBigLabel2.Click += new System.EventHandler(this.foxBigLabel2_Click_1);
             // 
-            // lowcont
+            // accountscont
             // 
-            this.lowcont.Controls.Add(this.lowstockin);
-            this.lowcont.Controls.Add(this.lowstockout);
-            this.lowcont.Controls.Add(this.lowstockdesc);
-            this.lowcont.Controls.Add(this.lowstocklabel);
-            this.lowcont.Controls.Add(this.lowstocklist);
-            this.lowcont.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lowcont.Location = new System.Drawing.Point(0, 0);
-            this.lowcont.Name = "lowcont";
-            this.lowcont.Size = new System.Drawing.Size(697, 655);
-            this.lowcont.TabIndex = 5;
+            this.accountscont.Controls.Add(this.foxBigLabel7);
+            this.accountscont.Controls.Add(this.addaccbtn);
+            this.accountscont.Controls.Add(this.editaccbtn);
+            this.accountscont.Controls.Add(this.foxBigLabel1);
+            this.accountscont.Controls.Add(this.materialCard2);
+            this.accountscont.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.accountscont.Location = new System.Drawing.Point(0, 0);
+            this.accountscont.Name = "accountscont";
+            this.accountscont.Size = new System.Drawing.Size(697, 727);
+            this.accountscont.TabIndex = 11;
             // 
-            // lowstockin
+            // foxBigLabel7
             // 
-            this.lowstockin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.lowstockin.BackColor = System.Drawing.Color.Transparent;
-            this.lowstockin.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(151)))), ((int)(((byte)(185)))), ((int)(((byte)(241)))));
-            this.lowstockin.BorderColor = System.Drawing.Color.Transparent;
-            this.lowstockin.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lowstockin.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
-            this.lowstockin.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
-            this.lowstockin.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
-            this.lowstockin.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.lowstockin.EnabledCalc = true;
-            this.lowstockin.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
-            this.lowstockin.ForeColor = System.Drawing.Color.White;
-            this.lowstockin.Location = new System.Drawing.Point(441, 505);
-            this.lowstockin.Name = "lowstockin";
-            this.lowstockin.OverColor = System.Drawing.Color.Gray;
-            this.lowstockin.Size = new System.Drawing.Size(120, 53);
-            this.lowstockin.TabIndex = 4;
-            this.lowstockin.Text = "Stock-in";
-            this.lowstockin.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.lowstockin_Click);
+            this.foxBigLabel7.BackColor = System.Drawing.Color.Transparent;
+            this.foxBigLabel7.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.foxBigLabel7.ForeColor = System.Drawing.Color.White;
+            this.foxBigLabel7.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.foxBigLabel7.LineColor = System.Drawing.Color.Transparent;
+            this.foxBigLabel7.Location = new System.Drawing.Point(17, 76);
+            this.foxBigLabel7.Margin = new System.Windows.Forms.Padding(10);
+            this.foxBigLabel7.Name = "foxBigLabel7";
+            this.foxBigLabel7.Size = new System.Drawing.Size(511, 22);
+            this.foxBigLabel7.TabIndex = 15;
+            this.foxBigLabel7.Text = "Select a row, and click \"Edit\" or \"Delete\" button to perform the action.";
             // 
-            // lowstockout
+            // addaccbtn
             // 
-            this.lowstockout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.lowstockout.BackColor = System.Drawing.Color.Transparent;
-            this.lowstockout.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(146)))), ((int)(((byte)(179)))), ((int)(((byte)(210)))));
-            this.lowstockout.BorderColor = System.Drawing.Color.Transparent;
-            this.lowstockout.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lowstockout.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
-            this.lowstockout.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
-            this.lowstockout.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
-            this.lowstockout.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.lowstockout.EnabledCalc = true;
-            this.lowstockout.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
-            this.lowstockout.ForeColor = System.Drawing.Color.White;
-            this.lowstockout.Location = new System.Drawing.Point(567, 505);
-            this.lowstockout.Name = "lowstockout";
-            this.lowstockout.OverColor = System.Drawing.Color.Gray;
-            this.lowstockout.Size = new System.Drawing.Size(120, 53);
-            this.lowstockout.TabIndex = 3;
-            this.lowstockout.Text = "Stock-out";
-            this.lowstockout.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.lowstockout_Click);
+            this.addaccbtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.addaccbtn.BackColor = System.Drawing.Color.Transparent;
+            this.addaccbtn.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.addaccbtn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.addaccbtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.addaccbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.addaccbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.addaccbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.addaccbtn.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
+            this.addaccbtn.EnabledCalc = true;
+            this.addaccbtn.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
+            this.addaccbtn.ForeColor = System.Drawing.Color.White;
+            this.addaccbtn.Location = new System.Drawing.Point(357, 568);
+            this.addaccbtn.Name = "addaccbtn";
+            this.addaccbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.addaccbtn.Size = new System.Drawing.Size(159, 46);
+            this.addaccbtn.TabIndex = 14;
+            this.addaccbtn.Text = "Add +";
+            this.addaccbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.addaccbtn_Click);
             // 
-            // lowstockdesc
+            // editaccbtn
             // 
-            this.lowstockdesc.BackColor = System.Drawing.Color.Transparent;
-            this.lowstockdesc.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lowstockdesc.ForeColor = System.Drawing.Color.White;
-            this.lowstockdesc.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
-            this.lowstockdesc.LineColor = System.Drawing.Color.Transparent;
-            this.lowstockdesc.Location = new System.Drawing.Point(17, 61);
-            this.lowstockdesc.Name = "lowstockdesc";
-            this.lowstockdesc.Size = new System.Drawing.Size(503, 28);
-            this.lowstockdesc.TabIndex = 2;
-            this.lowstockdesc.Text = "Products that are below a minimum threshold are listed as Low Stocks. ";
+            this.editaccbtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.editaccbtn.BackColor = System.Drawing.Color.Transparent;
+            this.editaccbtn.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.editaccbtn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.editaccbtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.editaccbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.editaccbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.editaccbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.editaccbtn.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
+            this.editaccbtn.EnabledCalc = true;
+            this.editaccbtn.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
+            this.editaccbtn.ForeColor = System.Drawing.Color.White;
+            this.editaccbtn.Location = new System.Drawing.Point(522, 568);
+            this.editaccbtn.Name = "editaccbtn";
+            this.editaccbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.editaccbtn.Size = new System.Drawing.Size(159, 46);
+            this.editaccbtn.TabIndex = 13;
+            this.editaccbtn.Text = "Edit";
+            this.editaccbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.editaccbtn_Click);
             // 
-            // lowstocklabel
+            // foxBigLabel1
             // 
-            this.lowstocklabel.BackColor = System.Drawing.Color.Transparent;
-            this.lowstocklabel.Font = new System.Drawing.Font("Segoe UI", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lowstocklabel.ForeColor = System.Drawing.Color.White;
-            this.lowstocklabel.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
-            this.lowstocklabel.LineColor = System.Drawing.Color.Transparent;
-            this.lowstocklabel.Location = new System.Drawing.Point(9, 9);
-            this.lowstocklabel.Name = "lowstocklabel";
-            this.lowstocklabel.Size = new System.Drawing.Size(358, 41);
-            this.lowstocklabel.TabIndex = 1;
-            this.lowstocklabel.Text = "Low Stock Products";
+            this.foxBigLabel1.BackColor = System.Drawing.Color.Transparent;
+            this.foxBigLabel1.Font = new System.Drawing.Font("Segoe UI", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.foxBigLabel1.ForeColor = System.Drawing.Color.White;
+            this.foxBigLabel1.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.foxBigLabel1.LineColor = System.Drawing.Color.Transparent;
+            this.foxBigLabel1.Location = new System.Drawing.Point(9, 10);
+            this.foxBigLabel1.Name = "foxBigLabel1";
+            this.foxBigLabel1.Size = new System.Drawing.Size(358, 53);
+            this.foxBigLabel1.TabIndex = 11;
+            this.foxBigLabel1.Text = "Manage Accounts";
             // 
-            // lowstocklist
+            // materialCard2
             // 
-            this.lowstocklist.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.materialCard2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.lowstocklist.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.lowstocklist.Controls.Add(this.lowstockgrid);
-            this.lowstocklist.Depth = 0;
-            this.lowstocklist.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lowstocklist.Location = new System.Drawing.Point(9, 156);
-            this.lowstocklist.Margin = new System.Windows.Forms.Padding(14);
-            this.lowstocklist.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
-            this.lowstocklist.Name = "lowstocklist";
-            this.lowstocklist.Padding = new System.Windows.Forms.Padding(14);
-            this.lowstocklist.Size = new System.Drawing.Size(678, 342);
-            this.lowstocklist.TabIndex = 0;
+            this.materialCard2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.materialCard2.Controls.Add(this.allaccsgrid);
+            this.materialCard2.Depth = 0;
+            this.materialCard2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.materialCard2.Location = new System.Drawing.Point(15, 114);
+            this.materialCard2.Margin = new System.Windows.Forms.Padding(14);
+            this.materialCard2.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
+            this.materialCard2.Name = "materialCard2";
+            this.materialCard2.Padding = new System.Windows.Forms.Padding(14);
+            this.materialCard2.Size = new System.Drawing.Size(666, 446);
+            this.materialCard2.TabIndex = 10;
             // 
-            // lowstockgrid
+            // allaccsgrid
             // 
-            this.lowstockgrid.AllowUserToAddRows = false;
-            this.lowstockgrid.AllowUserToDeleteRows = false;
-            this.lowstockgrid.AllowUserToResizeColumns = false;
-            this.lowstockgrid.AllowUserToResizeRows = false;
-            this.lowstockgrid.BackgroundColor = System.Drawing.Color.White;
-            this.lowstockgrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.lowstockgrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.lowstockgrid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lowstockgrid.Location = new System.Drawing.Point(14, 14);
-            this.lowstockgrid.Name = "lowstockgrid";
-            this.lowstockgrid.ReadOnly = true;
-            this.lowstockgrid.RowHeadersVisible = false;
-            this.lowstockgrid.Size = new System.Drawing.Size(650, 314);
-            this.lowstockgrid.TabIndex = 0;
+            this.allaccsgrid.AllowUserToAddRows = false;
+            this.allaccsgrid.AllowUserToDeleteRows = false;
+            this.allaccsgrid.AllowUserToResizeColumns = false;
+            this.allaccsgrid.AllowUserToResizeRows = false;
+            this.allaccsgrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.allaccsgrid.BackgroundColor = System.Drawing.Color.White;
+            this.allaccsgrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.allaccsgrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.allaccsgrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.allaccsgrid.GridColor = System.Drawing.Color.White;
+            this.allaccsgrid.Location = new System.Drawing.Point(14, 14);
+            this.allaccsgrid.MultiSelect = false;
+            this.allaccsgrid.Name = "allaccsgrid";
+            this.allaccsgrid.ReadOnly = true;
+            this.allaccsgrid.RowHeadersVisible = false;
+            this.allaccsgrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.allaccsgrid.Size = new System.Drawing.Size(638, 418);
+            this.allaccsgrid.TabIndex = 0;
             // 
             // nocont
             // 
@@ -1116,7 +1142,7 @@
             this.nocont.Dock = System.Windows.Forms.DockStyle.Fill;
             this.nocont.Location = new System.Drawing.Point(0, 0);
             this.nocont.Name = "nocont";
-            this.nocont.Size = new System.Drawing.Size(697, 655);
+            this.nocont.Size = new System.Drawing.Size(697, 727);
             this.nocont.TabIndex = 7;
             // 
             // nostockin
@@ -1133,7 +1159,7 @@
             this.nostockin.EnabledCalc = true;
             this.nostockin.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
             this.nostockin.ForeColor = System.Drawing.Color.White;
-            this.nostockin.Location = new System.Drawing.Point(567, 505);
+            this.nostockin.Location = new System.Drawing.Point(567, 577);
             this.nostockin.Name = "nostockin";
             this.nostockin.OverColor = System.Drawing.Color.Gray;
             this.nostockin.Size = new System.Drawing.Size(120, 53);
@@ -1181,7 +1207,7 @@
             this.nostocklist.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.nostocklist.Name = "nostocklist";
             this.nostocklist.Padding = new System.Windows.Forms.Padding(14);
-            this.nostocklist.Size = new System.Drawing.Size(676, 342);
+            this.nostocklist.Size = new System.Drawing.Size(676, 414);
             this.nostocklist.TabIndex = 0;
             // 
             // nostockgrid
@@ -1198,7 +1224,7 @@
             this.nostockgrid.Name = "nostockgrid";
             this.nostockgrid.ReadOnly = true;
             this.nostockgrid.RowHeadersVisible = false;
-            this.nostockgrid.Size = new System.Drawing.Size(648, 314);
+            this.nostockgrid.Size = new System.Drawing.Size(648, 386);
             this.nostockgrid.TabIndex = 0;
             // 
             // logscont
@@ -1216,7 +1242,7 @@
             this.logscont.Dock = System.Windows.Forms.DockStyle.Fill;
             this.logscont.Location = new System.Drawing.Point(0, 0);
             this.logscont.Name = "logscont";
-            this.logscont.Size = new System.Drawing.Size(697, 655);
+            this.logscont.Size = new System.Drawing.Size(697, 727);
             this.logscont.TabIndex = 9;
             this.logscont.Paint += new System.Windows.Forms.PaintEventHandler(this.logscont_Paint);
             // 
@@ -1347,7 +1373,7 @@
             this.exportbtn.EnabledCalc = true;
             this.exportbtn.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
             this.exportbtn.ForeColor = System.Drawing.Color.White;
-            this.exportbtn.Location = new System.Drawing.Point(529, 548);
+            this.exportbtn.Location = new System.Drawing.Point(529, 620);
             this.exportbtn.Name = "exportbtn";
             this.exportbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.exportbtn.Size = new System.Drawing.Size(162, 56);
@@ -1371,7 +1397,7 @@
             this.clearbtn.EnabledCalc = true;
             this.clearbtn.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
             this.clearbtn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.clearbtn.Location = new System.Drawing.Point(359, 548);
+            this.clearbtn.Location = new System.Drawing.Point(359, 620);
             this.clearbtn.Name = "clearbtn";
             this.clearbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.clearbtn.Size = new System.Drawing.Size(162, 56);
@@ -1454,21 +1480,21 @@
             this.sidebar.Controls.Add(this.panel3);
             this.sidebar.Controls.Add(this.panel4);
             this.sidebar.Controls.Add(this.panel6);
-            this.sidebar.Controls.Add(this.panel7);
             this.sidebar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.sidebar.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.sidebar.ForeColor = System.Drawing.Color.White;
             this.sidebar.Location = new System.Drawing.Point(3, 3);
             this.sidebar.Name = "sidebar";
-            this.sidebar.Size = new System.Drawing.Size(299, 655);
+            this.sidebar.Size = new System.Drawing.Size(299, 727);
             this.sidebar.TabIndex = 0;
+            this.sidebar.Paint += new System.Windows.Forms.PaintEventHandler(this.sidebar_Paint);
             // 
             // topbarcont
             // 
             this.topbarcont.Controls.Add(this.materialCard1);
-            this.topbarcont.Controls.Add(this.pictureBox2);
             this.topbarcont.Controls.Add(this.btnHam);
             this.topbarcont.Controls.Add(this.logo);
+            this.topbarcont.Controls.Add(this.calculator);
             this.topbarcont.Location = new System.Drawing.Point(3, 3);
             this.topbarcont.Margin = new System.Windows.Forms.Padding(3, 3, 3, 10);
             this.topbarcont.Name = "topbarcont";
@@ -1478,15 +1504,16 @@
             // materialCard1
             // 
             this.materialCard1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.materialCard1.Controls.Add(this.logoutbtn);
             this.materialCard1.Controls.Add(this.admintext);
             this.materialCard1.Depth = 0;
             this.materialCard1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.materialCard1.Location = new System.Drawing.Point(70, 93);
+            this.materialCard1.Location = new System.Drawing.Point(2, 91);
             this.materialCard1.Margin = new System.Windows.Forms.Padding(14);
             this.materialCard1.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.materialCard1.Name = "materialCard1";
             this.materialCard1.Padding = new System.Windows.Forms.Padding(14);
-            this.materialCard1.Size = new System.Drawing.Size(174, 34);
+            this.materialCard1.Size = new System.Drawing.Size(294, 44);
             this.materialCard1.TabIndex = 4;
             // 
             // admintext
@@ -1494,7 +1521,7 @@
             this.admintext.AutoSize = true;
             this.admintext.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.admintext.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.admintext.Location = new System.Drawing.Point(5, 1);
+            this.admintext.Location = new System.Drawing.Point(65, 6);
             this.admintext.Name = "admintext";
             this.admintext.Size = new System.Drawing.Size(74, 30);
             this.admintext.TabIndex = 2;
@@ -1502,24 +1529,14 @@
             this.admintext.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.admintext.Click += new System.EventHandler(this.admintext_Click);
             // 
-            // pictureBox2
-            // 
-            this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-            this.pictureBox2.Location = new System.Drawing.Point(11, 84);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(42, 50);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox2.TabIndex = 3;
-            this.pictureBox2.TabStop = false;
-            // 
             // btnHam
             // 
             this.btnHam.BackColor = System.Drawing.Color.Transparent;
             this.btnHam.Image = ((System.Drawing.Image)(resources.GetObject("btnHam.Image")));
-            this.btnHam.Location = new System.Drawing.Point(11, 3);
+            this.btnHam.Location = new System.Drawing.Point(13, 3);
             this.btnHam.Margin = new System.Windows.Forms.Padding(10, 3, 3, 3);
             this.btnHam.Name = "btnHam";
-            this.btnHam.Size = new System.Drawing.Size(45, 45);
+            this.btnHam.Size = new System.Drawing.Size(40, 40);
             this.btnHam.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.btnHam.TabIndex = 1;
             this.btnHam.TabStop = false;
@@ -1528,17 +1545,32 @@
             // logo
             // 
             this.logo.Image = ((System.Drawing.Image)(resources.GetObject("logo.Image")));
-            this.logo.Location = new System.Drawing.Point(89, 0);
+            this.logo.Location = new System.Drawing.Point(70, 0);
             this.logo.Name = "logo";
-            this.logo.Size = new System.Drawing.Size(130, 83);
+            this.logo.Size = new System.Drawing.Size(174, 86);
             this.logo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.logo.TabIndex = 1;
             this.logo.TabStop = false;
             // 
+            // calculator
+            // 
+            this.calculator.Image = ((System.Drawing.Image)(resources.GetObject("calculator.Image")));
+            this.calculator.Location = new System.Drawing.Point(18, 51);
+            this.calculator.Margin = new System.Windows.Forms.Padding(19, 15, 3, 15);
+            this.calculator.Name = "calculator";
+            this.calculator.Size = new System.Drawing.Size(30, 30);
+            this.calculator.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.calculator.TabIndex = 7;
+            this.calculator.TabStop = false;
+            this.calculator.Click += new System.EventHandler(this.calculatorbtn_Click);
+            this.calculator.MouseDown += new System.Windows.Forms.MouseEventHandler(this.pictureBox1_MouseDown);
+            this.calculator.MouseUp += new System.Windows.Forms.MouseEventHandler(this.calculator_MouseUp);
+            // 
             // panel1
             // 
             this.panel1.Controls.Add(this.homebtn);
-            this.panel1.Location = new System.Drawing.Point(3, 156);
+            this.panel1.Location = new System.Drawing.Point(3, 178);
+            this.panel1.Margin = new System.Windows.Forms.Padding(3, 25, 3, 3);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(305, 67);
             this.panel1.TabIndex = 1;
@@ -1563,7 +1595,7 @@
             // panel2
             // 
             this.panel2.Controls.Add(this.searchbtn);
-            this.panel2.Location = new System.Drawing.Point(3, 229);
+            this.panel2.Location = new System.Drawing.Point(3, 251);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(305, 67);
             this.panel2.TabIndex = 3;
@@ -1588,7 +1620,7 @@
             // panel5
             // 
             this.panel5.Controls.Add(this.logsbtn);
-            this.panel5.Location = new System.Drawing.Point(3, 302);
+            this.panel5.Location = new System.Drawing.Point(3, 324);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(305, 67);
             this.panel5.TabIndex = 3;
@@ -1615,7 +1647,7 @@
             this.panel3.BackColor = System.Drawing.Color.White;
             this.panel3.Controls.Add(this.lowbtn);
             this.panel3.ForeColor = System.Drawing.Color.Black;
-            this.panel3.Location = new System.Drawing.Point(3, 375);
+            this.panel3.Location = new System.Drawing.Point(3, 397);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(305, 67);
             this.panel3.TabIndex = 4;
@@ -1639,7 +1671,7 @@
             // panel4
             // 
             this.panel4.Controls.Add(this.nobtn);
-            this.panel4.Location = new System.Drawing.Point(3, 448);
+            this.panel4.Location = new System.Drawing.Point(3, 470);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(305, 67);
             this.panel4.TabIndex = 3;
@@ -1664,7 +1696,7 @@
             // panel6
             // 
             this.panel6.Controls.Add(this.accountsbtn);
-            this.panel6.Location = new System.Drawing.Point(3, 521);
+            this.panel6.Location = new System.Drawing.Point(3, 543);
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(305, 67);
             this.panel6.TabIndex = 5;
@@ -1678,42 +1710,13 @@
             this.accountsbtn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.accountsbtn.Location = new System.Drawing.Point(-12, -23);
             this.accountsbtn.Name = "accountsbtn";
-            this.accountsbtn.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
+            this.accountsbtn.Padding = new System.Windows.Forms.Padding(26, 0, 0, 0);
             this.accountsbtn.Size = new System.Drawing.Size(338, 113);
             this.accountsbtn.TabIndex = 2;
             this.accountsbtn.Text = "             Accounts";
             this.accountsbtn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.accountsbtn.UseVisualStyleBackColor = false;
             this.accountsbtn.Click += new System.EventHandler(this.accountsbtn_Click);
-            // 
-            // panel7
-            // 
-            this.panel7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.panel7.Controls.Add(this.logoutbtn);
-            this.sidebar.SetFlowBreak(this.panel7, true);
-            this.panel7.Location = new System.Drawing.Point(3, 611);
-            this.panel7.Margin = new System.Windows.Forms.Padding(3, 20, 3, 3);
-            this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(305, 33);
-            this.panel7.TabIndex = 6;
-            // 
-            // logoutbtn
-            // 
-            this.logoutbtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.logoutbtn.BackColor = System.Drawing.Color.White;
-            this.logoutbtn.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.logoutbtn.ForeColor = System.Drawing.Color.Maroon;
-            this.logoutbtn.Image = ((System.Drawing.Image)(resources.GetObject("logoutbtn.Image")));
-            this.logoutbtn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.logoutbtn.Location = new System.Drawing.Point(-11, -39);
-            this.logoutbtn.Name = "logoutbtn";
-            this.logoutbtn.Padding = new System.Windows.Forms.Padding(26, 0, 0, 0);
-            this.logoutbtn.Size = new System.Drawing.Size(338, 113);
-            this.logoutbtn.TabIndex = 2;
-            this.logoutbtn.Text = "             Logout";
-            this.logoutbtn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.logoutbtn.UseVisualStyleBackColor = false;
-            this.logoutbtn.Click += new System.EventHandler(this.logoutbtn_Click);
             // 
             // timer1
             // 
@@ -1752,7 +1755,8 @@
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 1;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(1008, 661);
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 733F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(1008, 733);
             this.tableLayoutPanel1.TabIndex = 6;
             // 
             // dataGridView1
@@ -1774,11 +1778,54 @@
             this.dataGridView1.Size = new System.Drawing.Size(697, 655);
             this.dataGridView1.TabIndex = 1;
             // 
+            // button1
+            // 
+            this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button1.BackColor = System.Drawing.Color.White;
+            this.button1.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.ForeColor = System.Drawing.Color.Maroon;
+            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
+            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button1.Location = new System.Drawing.Point(-17, -40);
+            this.button1.Name = "button1";
+            this.button1.Padding = new System.Windows.Forms.Padding(26, 0, 0, 0);
+            this.button1.Size = new System.Drawing.Size(338, 113);
+            this.button1.TabIndex = 3;
+            this.button1.Text = "             Logout";
+            this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button1.UseVisualStyleBackColor = false;
+            // 
+            // panel9
+            // 
+            this.panel9.Location = new System.Drawing.Point(314, 3);
+            this.panel9.Name = "panel9";
+            this.panel9.Size = new System.Drawing.Size(200, 100);
+            this.panel9.TabIndex = 8;
+            // 
+            // panel10
+            // 
+            this.panel10.Location = new System.Drawing.Point(10, 698);
+            this.panel10.Name = "panel10";
+            this.panel10.Size = new System.Drawing.Size(200, 100);
+            this.panel10.TabIndex = 12;
+            // 
+            // logoutbtn
+            // 
+            this.logoutbtn.Image = ((System.Drawing.Image)(resources.GetObject("logoutbtn.Image")));
+            this.logoutbtn.Location = new System.Drawing.Point(19, 6);
+            this.logoutbtn.Margin = new System.Windows.Forms.Padding(19, 15, 3, 15);
+            this.logoutbtn.Name = "logoutbtn";
+            this.logoutbtn.Size = new System.Drawing.Size(32, 32);
+            this.logoutbtn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.logoutbtn.TabIndex = 8;
+            this.logoutbtn.TabStop = false;
+            this.logoutbtn.Click += new System.EventHandler(this.logoutbtn_Click);
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1008, 661);
+            this.ClientSize = new System.Drawing.Size(1008, 733);
             this.Controls.Add(this.tableLayoutPanel1);
             this.MinimumSize = new System.Drawing.Size(1024, 700);
             this.Name = "Dashboard";
@@ -1788,13 +1835,13 @@
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Dashboard_FormClosing);
             this.Load += new System.EventHandler(this.Dashboard_Load);
             this.main_cont.ResumeLayout(false);
-            this.accountscont.ResumeLayout(false);
-            this.materialCard2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.allaccsgrid)).EndInit();
             this.searchcont.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.searchbarpic)).EndInit();
             this.searchresultcont.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.searchresultgrid)).EndInit();
+            this.lowcont.ResumeLayout(false);
+            this.lowstocklist.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.lowstockgrid)).EndInit();
             this.homecont.ResumeLayout(false);
             this.tablelayout1.ResumeLayout(false);
             this.timecont.ResumeLayout(false);
@@ -1809,9 +1856,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.nostockspic)).EndInit();
             this.lowstockscont.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.lowstockspic)).EndInit();
-            this.lowcont.ResumeLayout(false);
-            this.lowstocklist.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.lowstockgrid)).EndInit();
+            this.accountscont.ResumeLayout(false);
+            this.materialCard2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.allaccsgrid)).EndInit();
             this.nocont.ResumeLayout(false);
             this.nostocklist.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.nostockgrid)).EndInit();
@@ -1822,18 +1869,18 @@
             this.topbarcont.ResumeLayout(false);
             this.materialCard1.ResumeLayout(false);
             this.materialCard1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnHam)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.logo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.calculator)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel5.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
             this.panel6.ResumeLayout(false);
-            this.panel7.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.logoutbtn)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1925,13 +1972,10 @@
         private System.Windows.Forms.PictureBox btnHam;
         private System.Windows.Forms.Timer sidebarTransition;
         private System.Windows.Forms.Panel topbarcont;
-        private System.Windows.Forms.PictureBox pictureBox2;
-        private ReaLTaiizor.Controls.FoxButton logout;
+    
         private System.Windows.Forms.Button object_c381ce6b_b619_44aa_bb6f_43d5bd12089d;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private ReaLTaiizor.Controls.MaterialCard materialCard1;
-        private System.Windows.Forms.Panel panel7;
-        private System.Windows.Forms.Button logoutbtn;
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel1;
         private ReaLTaiizor.Controls.MaterialCard materialCard2;
         private System.Windows.Forms.DataGridView allaccsgrid;
@@ -1939,5 +1983,11 @@
         private ReaLTaiizor.Controls.FoxButton editaccbtn;
         private ReaLTaiizor.Controls.FoxButton addaccbtn;
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel7;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Panel panel9;
+        private System.Windows.Forms.Panel panel10;
+        private System.Windows.Forms.PictureBox calculator;
+        private ReaLTaiizor.Controls.FoxButton editproductbtn;
+        private System.Windows.Forms.PictureBox logoutbtn;
     }
 }

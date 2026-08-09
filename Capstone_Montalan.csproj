@@ -199,6 +199,12 @@
     <Compile Include="AddAccSuccess.Designer.cs">
       <DependentUpon>AddAccSuccess.cs</DependentUpon>
     </Compile>
+    <Compile Include="Calculator.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calculator.Designer.cs">
+      <DependentUpon>Calculator.cs</DependentUpon>
+    </Compile>
     <Compile Include="ClearNoSelect.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -236,6 +242,12 @@
     <Compile Include="EditAccSuccess.Designer.cs">
       <DependentUpon>EditAccSuccess.cs</DependentUpon>
     </Compile>
+    <Compile Include="EditProduct.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditProduct.Designer.cs">
+      <DependentUpon>EditProduct.cs</DependentUpon>
+    </Compile>
     <Compile Include="ExportForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -272,6 +284,12 @@
     </Compile>
     <Compile Include="loginpage.Designer.cs">
       <DependentUpon>loginpage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LogoutConfirm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LogoutConfirm.Designer.cs">
+      <DependentUpon>LogoutConfirm.cs</DependentUpon>
     </Compile>
     <Compile Include="LogsFullDetails.cs">
       <SubType>Form</SubType>
@@ -311,6 +329,9 @@
     <EmbeddedResource Include="AddAccSuccess.resx">
       <DependentUpon>AddAccSuccess.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Calculator.resx">
+      <DependentUpon>Calculator.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ClearNoSelect.resx">
       <DependentUpon>ClearNoSelect.cs</DependentUpon>
     </EmbeddedResource>
@@ -329,6 +350,9 @@
     <EmbeddedResource Include="EditAccSuccess.resx">
       <DependentUpon>EditAccSuccess.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="EditProduct.resx">
+      <DependentUpon>EditProduct.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ExportForm.resx">
       <DependentUpon>ExportForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -346,6 +370,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="loginpage.resx">
       <DependentUpon>loginpage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LogoutConfirm.resx">
+      <DependentUpon>LogoutConfirm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LogsFullDetails.resx">
       <DependentUpon>LogsFullDetails.cs</DependentUpon>

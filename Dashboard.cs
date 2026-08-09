@@ -19,6 +19,7 @@ namespace Capstone_Montalan
     {
         public string currentUserRole = "";
         bool isFiltering = false;
+        private Calculator calcForm = null;
         public Dashboard(string role)
         {
             InitializeComponent();
@@ -100,7 +101,7 @@ namespace Capstone_Montalan
                 btn.ForeColor = Color.Black;
             }
 
-            clickedBtn.BackColor = Color.Gray;
+            clickedBtn.BackColor = Color.FromArgb(12, 17, 44);
             clickedBtn.ForeColor = Color.White;
 
             activeButton = clickedBtn;
@@ -118,6 +119,16 @@ namespace Capstone_Montalan
             panelToShow.Visible = true;
         }
 
+        private void logoutbtn_Click(object sender, EventArgs e)
+        {
+            LogoutConfirm logoutConfirm = new LogoutConfirm();
+            logoutConfirm.ShowDialog();
+
+            if (logoutConfirm.DialogResult == DialogResult.Yes)
+            {
+                this.Close();
+            }
+        }
 
 
         bool sidebarExpand = true;
@@ -185,6 +196,8 @@ namespace Capstone_Montalan
 
                 lowbtn.Visible = false;
                 nobtn.Visible = false;
+
+                editproductbtn.Visible = false;
             }
 
             else if (role == "mechanic")
@@ -200,11 +213,43 @@ namespace Capstone_Montalan
 
                 logsbtn.Visible = false;
                 logscont.Visible = false;
+
+                editproductbtn.Visible = false;
             }
         }
 
 
+        private void calculatorbtn_Click(object sender, EventArgs e)
 
+        {
+            if (calcForm == null || calcForm.IsDisposed)
+            {
+                calcForm = new Calculator();
+                calcForm.Show();
+            }
+            else
+            {
+                
+                if (calcForm.WindowState == FormWindowState.Minimized)
+                {
+                    calcForm.WindowState = FormWindowState.Normal; // Un-minimize it if needed
+                }
+
+                calcForm.BringToFront();
+                calcForm.Focus();
+            }
+        }
+            
+
+        private void pictureBox1_MouseDown(object sender, MouseEventArgs e)
+        {
+            calculator.BackColor = Color.Gray;
+        }
+
+        private void calculator_MouseUp(object sender, MouseEventArgs e)
+        {
+            calculator.BackColor = Color.White;
+        }
 
 
         //---------------------------------------------------- HOME SECTION -----------------------------------------------------------
@@ -601,7 +646,25 @@ namespace Capstone_Montalan
             
         }
 
+        private void editproductbtn_Click(object sender, EventArgs e)
+        {
+            
+            // 1. Check if the user selected at least one row
+            if (searchresultgrid.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select at least one product to edit.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
+            // 2. Open the EditProduct form and pass the selected rows to it
+            using (EditProduct editForm = new EditProduct(searchresultgrid.SelectedRows))
+            {
+                editForm.ShowDialog();
+            }
+
+            RefreshAllGridsAfterFormClose();
+
+        }
 
 
 
@@ -1032,7 +1095,7 @@ namespace Capstone_Montalan
         private void LoadProductsToLogsGrid()
         {
             string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
-            string query = "SELECT l.LogID, p.Category, p.SubCategory, u.Username, p.ProductID, p.ProductName, l.ActionType, l.Quantity, l.UnitPrice, l.TotalPrice, l.LogDate, l.LogDescription, l.BatchID, CONVERT(VARCHAR(10), l.LogDate, 112) + '-' + LEFT(CAST(l.BatchID AS VARCHAR(50)), 4) AS BatchReference FROM Logs l INNER JOIN Products p on l.ProductID = p.ProductID INNER JOIN Users u on l.UserID = u.UserID ORDER BY l.LogDate DESC";
+            string query = "SELECT l.LogID, p.Category, p.SubCategory, u.Username, p.ProductID, p.ProductName, l.ActionType, l.Quantity, l.UnitPrice, l.TotalPrice, l.LogDate, l.LogDescription, l.BatchID, CONVERT(VARCHAR(10), l.LogDate, 112) + '-' + LEFT(CAST(l.BatchID AS VARCHAR(50)), 5) AS BatchReference FROM Logs l INNER JOIN Products p on l.ProductID = p.ProductID INNER JOIN Users u on l.UserID = u.UserID ORDER BY l.LogDate DESC";
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
@@ -1062,7 +1125,7 @@ namespace Capstone_Montalan
                     {
                         logsgrid.Columns["BatchReference"].HeaderText = "Batch Ref";
                         logsgrid.Columns["BatchReference"].DisplayIndex = 0; 
-                        logsgrid.Columns["BatchReference"].Width = 115;
+                        logsgrid.Columns["BatchReference"].Width = 125;
 
                     }
                     logsgrid.Columns["ProductName"].HeaderText = "Product Name";
@@ -1388,22 +1451,7 @@ namespace Capstone_Montalan
 
 
 
-        private void logoutbtn_Click(object sender, EventArgs e)
-        {
-            DialogResult confirm = MessageBox.Show(
-       "Are you sure you want to logout?",
-       "Logout",
-       MessageBoxButtons.YesNo,
-       MessageBoxIcon.Question
-   );
-
-            if (confirm == DialogResult.Yes)
-            {
-                login Login = new login();
-                Login.Show();
-                this.Close();
-            }
-        }
+       
 
 
 
@@ -1472,6 +1520,11 @@ namespace Capstone_Montalan
         }
 
         private void searchbarpic_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void sidebar_Paint(object sender, PaintEventArgs e)
         {
 
         }
