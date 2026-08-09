@@ -101,8 +101,8 @@ namespace Capstone_Montalan
                 btn.ForeColor = Color.Black;
             }
 
-            clickedBtn.BackColor = Color.FromArgb(12, 17, 44);
-            clickedBtn.ForeColor = Color.White;
+            clickedBtn.BackColor = Color.FromArgb(151, 185, 241);
+            clickedBtn.ForeColor = Color.Black;
 
             activeButton = clickedBtn;
         }

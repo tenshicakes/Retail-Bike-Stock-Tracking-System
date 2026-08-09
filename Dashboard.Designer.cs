@@ -183,12 +183,12 @@
             // main_cont
             // 
             this.main_cont.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.main_cont.Controls.Add(this.logscont);
             this.main_cont.Controls.Add(this.searchcont);
             this.main_cont.Controls.Add(this.lowcont);
             this.main_cont.Controls.Add(this.homecont);
             this.main_cont.Controls.Add(this.accountscont);
             this.main_cont.Controls.Add(this.nocont);
-            this.main_cont.Controls.Add(this.logscont);
             this.main_cont.Dock = System.Windows.Forms.DockStyle.Fill;
             this.main_cont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.main_cont.Location = new System.Drawing.Point(308, 3);
@@ -1255,13 +1255,13 @@
             this.filterbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
             this.filterbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
             this.filterbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
-            this.filterbtn.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.filterbtn.DownColor = System.Drawing.Color.Gray;
             this.filterbtn.EnabledCalc = true;
             this.filterbtn.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
             this.filterbtn.ForeColor = System.Drawing.Color.White;
             this.filterbtn.Location = new System.Drawing.Point(532, 193);
             this.filterbtn.Name = "filterbtn";
-            this.filterbtn.OverColor = System.Drawing.Color.DarkGray;
+            this.filterbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.filterbtn.Size = new System.Drawing.Size(159, 46);
             this.filterbtn.TabIndex = 8;
             this.filterbtn.Text = "Filter";
