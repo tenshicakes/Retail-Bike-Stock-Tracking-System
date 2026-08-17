@@ -31,6 +31,21 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Dashboard));
             this.main_cont = new System.Windows.Forms.Panel();
+            this.searchcont = new System.Windows.Forms.Panel();
+            this.editproductbtn = new ReaLTaiizor.Controls.FoxButton();
+            this.searchstockin = new ReaLTaiizor.Controls.FoxButton();
+            this.searchstockout = new ReaLTaiizor.Controls.FoxButton();
+            this.foxButton1 = new ReaLTaiizor.Controls.FoxButton();
+            this.searchbarpic = new System.Windows.Forms.PictureBox();
+            this.showbtn = new ReaLTaiizor.Controls.FoxButton();
+            this.searchbartxtbox = new ReaLTaiizor.Controls.DungeonTextBox();
+            this.subcategorydrop = new ReaLTaiizor.Controls.DungeonComboBox();
+            this.subcategorylabel = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.foxBigLabel6 = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.searchresultcont = new ReaLTaiizor.Controls.MaterialCard();
+            this.searchresultgrid = new System.Windows.Forms.DataGridView();
+            this.categorylabel = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.categorydrop = new ReaLTaiizor.Controls.DungeonComboBox();
             this.homecont = new System.Windows.Forms.Panel();
             this.tablelayout1 = new System.Windows.Forms.TableLayoutPanel();
             this.timecont = new ReaLTaiizor.Controls.MaterialCard();
@@ -69,21 +84,6 @@
             this.logslabel = new ReaLTaiizor.Controls.FoxBigLabel();
             this.logslist = new ReaLTaiizor.Controls.MaterialCard();
             this.logsgrid = new System.Windows.Forms.DataGridView();
-            this.searchcont = new System.Windows.Forms.Panel();
-            this.editproductbtn = new ReaLTaiizor.Controls.FoxButton();
-            this.searchstockin = new ReaLTaiizor.Controls.FoxButton();
-            this.searchstockout = new ReaLTaiizor.Controls.FoxButton();
-            this.foxButton1 = new ReaLTaiizor.Controls.FoxButton();
-            this.searchbarpic = new System.Windows.Forms.PictureBox();
-            this.showbtn = new ReaLTaiizor.Controls.FoxButton();
-            this.searchbartxtbox = new ReaLTaiizor.Controls.DungeonTextBox();
-            this.subcategorydrop = new ReaLTaiizor.Controls.DungeonComboBox();
-            this.subcategorylabel = new ReaLTaiizor.Controls.FoxBigLabel();
-            this.foxBigLabel6 = new ReaLTaiizor.Controls.FoxBigLabel();
-            this.searchresultcont = new ReaLTaiizor.Controls.MaterialCard();
-            this.searchresultgrid = new System.Windows.Forms.DataGridView();
-            this.categorylabel = new ReaLTaiizor.Controls.FoxBigLabel();
-            this.categorydrop = new ReaLTaiizor.Controls.DungeonComboBox();
             this.lowcont = new System.Windows.Forms.Panel();
             this.lowstockin = new ReaLTaiizor.Controls.FoxButton();
             this.lowstockout = new ReaLTaiizor.Controls.FoxButton();
@@ -133,6 +133,10 @@
             this.panel9 = new System.Windows.Forms.Panel();
             this.panel10 = new System.Windows.Forms.Panel();
             this.main_cont.SuspendLayout();
+            this.searchcont.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.searchbarpic)).BeginInit();
+            this.searchresultcont.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.searchresultgrid)).BeginInit();
             this.homecont.SuspendLayout();
             this.tablelayout1.SuspendLayout();
             this.timecont.SuspendLayout();
@@ -150,10 +154,6 @@
             this.logscont.SuspendLayout();
             this.logslist.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.logsgrid)).BeginInit();
-            this.searchcont.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.searchbarpic)).BeginInit();
-            this.searchresultcont.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.searchresultgrid)).BeginInit();
             this.lowcont.SuspendLayout();
             this.lowstocklist.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.lowstockgrid)).BeginInit();
@@ -195,6 +195,304 @@
             this.main_cont.Name = "main_cont";
             this.main_cont.Size = new System.Drawing.Size(697, 727);
             this.main_cont.TabIndex = 1;
+            // 
+            // searchcont
+            // 
+            this.searchcont.Controls.Add(this.editproductbtn);
+            this.searchcont.Controls.Add(this.searchstockin);
+            this.searchcont.Controls.Add(this.searchstockout);
+            this.searchcont.Controls.Add(this.foxButton1);
+            this.searchcont.Controls.Add(this.searchbarpic);
+            this.searchcont.Controls.Add(this.showbtn);
+            this.searchcont.Controls.Add(this.searchbartxtbox);
+            this.searchcont.Controls.Add(this.subcategorydrop);
+            this.searchcont.Controls.Add(this.subcategorylabel);
+            this.searchcont.Controls.Add(this.foxBigLabel6);
+            this.searchcont.Controls.Add(this.searchresultcont);
+            this.searchcont.Controls.Add(this.categorylabel);
+            this.searchcont.Controls.Add(this.categorydrop);
+            this.searchcont.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.searchcont.Location = new System.Drawing.Point(0, 0);
+            this.searchcont.Name = "searchcont";
+            this.searchcont.Size = new System.Drawing.Size(697, 727);
+            this.searchcont.TabIndex = 3;
+            // 
+            // editproductbtn
+            // 
+            this.editproductbtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.editproductbtn.BackColor = System.Drawing.Color.Transparent;
+            this.editproductbtn.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.editproductbtn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.editproductbtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.editproductbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.editproductbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.editproductbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.editproductbtn.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
+            this.editproductbtn.EnabledCalc = true;
+            this.editproductbtn.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
+            this.editproductbtn.ForeColor = System.Drawing.Color.White;
+            this.editproductbtn.Location = new System.Drawing.Point(9, 636);
+            this.editproductbtn.Name = "editproductbtn";
+            this.editproductbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.editproductbtn.Size = new System.Drawing.Size(173, 53);
+            this.editproductbtn.TabIndex = 16;
+            this.editproductbtn.Text = "Edit Product";
+            this.editproductbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.editproductbtn_Click);
+            // 
+            // searchstockin
+            // 
+            this.searchstockin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.searchstockin.BackColor = System.Drawing.Color.Transparent;
+            this.searchstockin.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(151)))), ((int)(((byte)(185)))), ((int)(((byte)(241)))));
+            this.searchstockin.BorderColor = System.Drawing.Color.Transparent;
+            this.searchstockin.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.searchstockin.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.searchstockin.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.searchstockin.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.searchstockin.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.searchstockin.EnabledCalc = true;
+            this.searchstockin.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
+            this.searchstockin.ForeColor = System.Drawing.Color.White;
+            this.searchstockin.Location = new System.Drawing.Point(437, 636);
+            this.searchstockin.Name = "searchstockin";
+            this.searchstockin.OverColor = System.Drawing.Color.Gray;
+            this.searchstockin.Size = new System.Drawing.Size(120, 53);
+            this.searchstockin.TabIndex = 14;
+            this.searchstockin.Text = "Stock-in";
+            this.searchstockin.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.searchstockin_Click);
+            // 
+            // searchstockout
+            // 
+            this.searchstockout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.searchstockout.BackColor = System.Drawing.Color.Transparent;
+            this.searchstockout.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(146)))), ((int)(((byte)(179)))), ((int)(((byte)(210)))));
+            this.searchstockout.BorderColor = System.Drawing.Color.Transparent;
+            this.searchstockout.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.searchstockout.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.searchstockout.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.searchstockout.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.searchstockout.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.searchstockout.EnabledCalc = true;
+            this.searchstockout.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
+            this.searchstockout.ForeColor = System.Drawing.Color.White;
+            this.searchstockout.Location = new System.Drawing.Point(568, 636);
+            this.searchstockout.Name = "searchstockout";
+            this.searchstockout.OverColor = System.Drawing.Color.Gray;
+            this.searchstockout.Size = new System.Drawing.Size(120, 53);
+            this.searchstockout.TabIndex = 15;
+            this.searchstockout.Text = "Stock-out";
+            this.searchstockout.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.searchstockout_Click);
+            // 
+            // foxButton1
+            // 
+            this.foxButton1.BackColor = System.Drawing.Color.Transparent;
+            this.foxButton1.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.foxButton1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.foxButton1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.foxButton1.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.foxButton1.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.foxButton1.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.foxButton1.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
+            this.foxButton1.EnabledCalc = true;
+            this.foxButton1.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
+            this.foxButton1.ForeColor = System.Drawing.Color.White;
+            this.foxButton1.Location = new System.Drawing.Point(532, 9);
+            this.foxButton1.Name = "foxButton1";
+            this.foxButton1.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.foxButton1.Size = new System.Drawing.Size(156, 46);
+            this.foxButton1.TabIndex = 13;
+            this.foxButton1.Text = "Search";
+            // 
+            // searchbarpic
+            // 
+            this.searchbarpic.BackColor = System.Drawing.Color.White;
+            this.searchbarpic.Image = ((System.Drawing.Image)(resources.GetObject("searchbarpic.Image")));
+            this.searchbarpic.Location = new System.Drawing.Point(457, 17);
+            this.searchbarpic.Name = "searchbarpic";
+            this.searchbarpic.Size = new System.Drawing.Size(45, 34);
+            this.searchbarpic.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.searchbarpic.TabIndex = 4;
+            this.searchbarpic.TabStop = false;
+            this.searchbarpic.Click += new System.EventHandler(this.searchbarpic_Click);
+            // 
+            // showbtn
+            // 
+            this.showbtn.BackColor = System.Drawing.Color.Transparent;
+            this.showbtn.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.showbtn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.showbtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.showbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.showbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.showbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.showbtn.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
+            this.showbtn.EnabledCalc = true;
+            this.showbtn.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
+            this.showbtn.ForeColor = System.Drawing.Color.White;
+            this.showbtn.Location = new System.Drawing.Point(528, 135);
+            this.showbtn.Name = "showbtn";
+            this.showbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.showbtn.Size = new System.Drawing.Size(159, 46);
+            this.showbtn.TabIndex = 12;
+            this.showbtn.Text = "Filter";
+            this.showbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.foxButton1_Click);
+            // 
+            // searchbartxtbox
+            // 
+            this.searchbartxtbox.BackColor = System.Drawing.Color.Transparent;
+            this.searchbartxtbox.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+            this.searchbartxtbox.EdgeColor = System.Drawing.Color.White;
+            this.searchbartxtbox.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.searchbartxtbox.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.searchbartxtbox.Location = new System.Drawing.Point(9, 9);
+            this.searchbartxtbox.MaxLength = 32767;
+            this.searchbartxtbox.Multiline = false;
+            this.searchbartxtbox.Name = "searchbartxtbox";
+            this.searchbartxtbox.Padding = new System.Windows.Forms.Padding(3);
+            this.searchbartxtbox.ReadOnly = false;
+            this.searchbartxtbox.Size = new System.Drawing.Size(502, 46);
+            this.searchbartxtbox.TabIndex = 3;
+            this.searchbartxtbox.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
+            this.searchbartxtbox.UseSystemPasswordChar = false;
+            // 
+            // subcategorydrop
+            // 
+            this.subcategorydrop.BackColor = System.Drawing.Color.White;
+            this.subcategorydrop.ColorA = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.subcategorydrop.ColorB = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.subcategorydrop.ColorC = System.Drawing.Color.White;
+            this.subcategorydrop.ColorD = System.Drawing.Color.White;
+            this.subcategorydrop.ColorE = System.Drawing.Color.White;
+            this.subcategorydrop.ColorF = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.subcategorydrop.ColorG = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.subcategorydrop.ColorH = System.Drawing.Color.White;
+            this.subcategorydrop.ColorI = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.subcategorydrop.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.subcategorydrop.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.subcategorydrop.DropDownHeight = 500;
+            this.subcategorydrop.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.subcategorydrop.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.subcategorydrop.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.subcategorydrop.FormattingEnabled = true;
+            this.subcategorydrop.HoverSelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.subcategorydrop.IntegralHeight = false;
+            this.subcategorydrop.ItemHeight = 40;
+            this.subcategorydrop.Location = new System.Drawing.Point(272, 135);
+            this.subcategorydrop.MaxDropDownItems = 4;
+            this.subcategorydrop.Name = "subcategorydrop";
+            this.subcategorydrop.Size = new System.Drawing.Size(243, 46);
+            this.subcategorydrop.StartIndex = 0;
+            this.subcategorydrop.TabIndex = 11;
+            // 
+            // subcategorylabel
+            // 
+            this.subcategorylabel.BackColor = System.Drawing.Color.Transparent;
+            this.subcategorylabel.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.subcategorylabel.ForeColor = System.Drawing.Color.White;
+            this.subcategorylabel.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.subcategorylabel.LineColor = System.Drawing.Color.Transparent;
+            this.subcategorylabel.Location = new System.Drawing.Point(272, 81);
+            this.subcategorylabel.Name = "subcategorylabel";
+            this.subcategorylabel.Size = new System.Drawing.Size(210, 51);
+            this.subcategorylabel.TabIndex = 10;
+            this.subcategorylabel.Text = "Sub-category";
+            this.subcategorylabel.Click += new System.EventHandler(this.foxBigLabel7_Click);
+            // 
+            // foxBigLabel6
+            // 
+            this.foxBigLabel6.BackColor = System.Drawing.Color.Transparent;
+            this.foxBigLabel6.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.foxBigLabel6.ForeColor = System.Drawing.Color.White;
+            this.foxBigLabel6.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.foxBigLabel6.LineColor = System.Drawing.Color.Transparent;
+            this.foxBigLabel6.Location = new System.Drawing.Point(9, 205);
+            this.foxBigLabel6.Name = "foxBigLabel6";
+            this.foxBigLabel6.Size = new System.Drawing.Size(165, 51);
+            this.foxBigLabel6.TabIndex = 9;
+            this.foxBigLabel6.Text = "Results";
+            // 
+            // searchresultcont
+            // 
+            this.searchresultcont.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.searchresultcont.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.searchresultcont.Controls.Add(this.searchresultgrid);
+            this.searchresultcont.Depth = 0;
+            this.searchresultcont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.searchresultcont.Location = new System.Drawing.Point(9, 258);
+            this.searchresultcont.Margin = new System.Windows.Forms.Padding(14);
+            this.searchresultcont.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
+            this.searchresultcont.Name = "searchresultcont";
+            this.searchresultcont.Padding = new System.Windows.Forms.Padding(14);
+            this.searchresultcont.Size = new System.Drawing.Size(678, 368);
+            this.searchresultcont.TabIndex = 8;
+            // 
+            // searchresultgrid
+            // 
+            this.searchresultgrid.AllowUserToAddRows = false;
+            this.searchresultgrid.AllowUserToDeleteRows = false;
+            this.searchresultgrid.AllowUserToResizeColumns = false;
+            this.searchresultgrid.AllowUserToResizeRows = false;
+            this.searchresultgrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.searchresultgrid.BackgroundColor = System.Drawing.Color.White;
+            this.searchresultgrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.searchresultgrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.searchresultgrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.searchresultgrid.Location = new System.Drawing.Point(14, 14);
+            this.searchresultgrid.Name = "searchresultgrid";
+            this.searchresultgrid.ReadOnly = true;
+            this.searchresultgrid.RowHeadersVisible = false;
+            this.searchresultgrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.searchresultgrid.Size = new System.Drawing.Size(650, 340);
+            this.searchresultgrid.TabIndex = 0;
+            // 
+            // categorylabel
+            // 
+            this.categorylabel.BackColor = System.Drawing.Color.Transparent;
+            this.categorylabel.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.categorylabel.ForeColor = System.Drawing.Color.White;
+            this.categorylabel.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.categorylabel.LineColor = System.Drawing.Color.Transparent;
+            this.categorylabel.Location = new System.Drawing.Point(9, 81);
+            this.categorylabel.Name = "categorylabel";
+            this.categorylabel.Size = new System.Drawing.Size(165, 51);
+            this.categorylabel.TabIndex = 7;
+            this.categorylabel.Text = "Category";
+            // 
+            // categorydrop
+            // 
+            this.categorydrop.BackColor = System.Drawing.Color.White;
+            this.categorydrop.ColorA = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.categorydrop.ColorB = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.categorydrop.ColorC = System.Drawing.Color.White;
+            this.categorydrop.ColorD = System.Drawing.Color.White;
+            this.categorydrop.ColorE = System.Drawing.Color.White;
+            this.categorydrop.ColorF = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.categorydrop.ColorG = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.categorydrop.ColorH = System.Drawing.Color.White;
+            this.categorydrop.ColorI = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.categorydrop.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.categorydrop.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.categorydrop.DropDownHeight = 500;
+            this.categorydrop.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.categorydrop.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.categorydrop.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.categorydrop.FormattingEnabled = true;
+            this.categorydrop.HoverSelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.categorydrop.IntegralHeight = false;
+            this.categorydrop.ItemHeight = 40;
+            this.categorydrop.Items.AddRange(new object[] {
+            "All",
+            "Whole Bikes",
+            "Bike Parts",
+            "Accessories"});
+            this.categorydrop.Location = new System.Drawing.Point(9, 135);
+            this.categorydrop.MaxDropDownItems = 4;
+            this.categorydrop.Name = "categorydrop";
+            this.categorydrop.Size = new System.Drawing.Size(243, 46);
+            this.categorydrop.StartIndex = 0;
+            this.categorydrop.TabIndex = 6;
+            this.categorydrop.SelectedIndexChanged += new System.EventHandler(this.categorydrop_SelectedIndexChanged);
             // 
             // homecont
             // 
@@ -838,304 +1136,6 @@
             this.logsgrid.TabIndex = 0;
             this.logsgrid.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.logsgrid_CellContentClick);
             this.logsgrid.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.logsgrid_CellDoubleClick);
-            // 
-            // searchcont
-            // 
-            this.searchcont.Controls.Add(this.editproductbtn);
-            this.searchcont.Controls.Add(this.searchstockin);
-            this.searchcont.Controls.Add(this.searchstockout);
-            this.searchcont.Controls.Add(this.foxButton1);
-            this.searchcont.Controls.Add(this.searchbarpic);
-            this.searchcont.Controls.Add(this.showbtn);
-            this.searchcont.Controls.Add(this.searchbartxtbox);
-            this.searchcont.Controls.Add(this.subcategorydrop);
-            this.searchcont.Controls.Add(this.subcategorylabel);
-            this.searchcont.Controls.Add(this.foxBigLabel6);
-            this.searchcont.Controls.Add(this.searchresultcont);
-            this.searchcont.Controls.Add(this.categorylabel);
-            this.searchcont.Controls.Add(this.categorydrop);
-            this.searchcont.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.searchcont.Location = new System.Drawing.Point(0, 0);
-            this.searchcont.Name = "searchcont";
-            this.searchcont.Size = new System.Drawing.Size(697, 727);
-            this.searchcont.TabIndex = 3;
-            // 
-            // editproductbtn
-            // 
-            this.editproductbtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.editproductbtn.BackColor = System.Drawing.Color.Transparent;
-            this.editproductbtn.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.editproductbtn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.editproductbtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.editproductbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
-            this.editproductbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
-            this.editproductbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
-            this.editproductbtn.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
-            this.editproductbtn.EnabledCalc = true;
-            this.editproductbtn.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
-            this.editproductbtn.ForeColor = System.Drawing.Color.White;
-            this.editproductbtn.Location = new System.Drawing.Point(9, 636);
-            this.editproductbtn.Name = "editproductbtn";
-            this.editproductbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.editproductbtn.Size = new System.Drawing.Size(173, 53);
-            this.editproductbtn.TabIndex = 16;
-            this.editproductbtn.Text = "Edit Product";
-            this.editproductbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.editproductbtn_Click);
-            // 
-            // searchstockin
-            // 
-            this.searchstockin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.searchstockin.BackColor = System.Drawing.Color.Transparent;
-            this.searchstockin.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(151)))), ((int)(((byte)(185)))), ((int)(((byte)(241)))));
-            this.searchstockin.BorderColor = System.Drawing.Color.Transparent;
-            this.searchstockin.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.searchstockin.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
-            this.searchstockin.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
-            this.searchstockin.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
-            this.searchstockin.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.searchstockin.EnabledCalc = true;
-            this.searchstockin.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
-            this.searchstockin.ForeColor = System.Drawing.Color.White;
-            this.searchstockin.Location = new System.Drawing.Point(437, 636);
-            this.searchstockin.Name = "searchstockin";
-            this.searchstockin.OverColor = System.Drawing.Color.Gray;
-            this.searchstockin.Size = new System.Drawing.Size(120, 53);
-            this.searchstockin.TabIndex = 14;
-            this.searchstockin.Text = "Stock-in";
-            this.searchstockin.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.searchstockin_Click);
-            // 
-            // searchstockout
-            // 
-            this.searchstockout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.searchstockout.BackColor = System.Drawing.Color.Transparent;
-            this.searchstockout.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(146)))), ((int)(((byte)(179)))), ((int)(((byte)(210)))));
-            this.searchstockout.BorderColor = System.Drawing.Color.Transparent;
-            this.searchstockout.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.searchstockout.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
-            this.searchstockout.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
-            this.searchstockout.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
-            this.searchstockout.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.searchstockout.EnabledCalc = true;
-            this.searchstockout.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
-            this.searchstockout.ForeColor = System.Drawing.Color.White;
-            this.searchstockout.Location = new System.Drawing.Point(568, 636);
-            this.searchstockout.Name = "searchstockout";
-            this.searchstockout.OverColor = System.Drawing.Color.Gray;
-            this.searchstockout.Size = new System.Drawing.Size(120, 53);
-            this.searchstockout.TabIndex = 15;
-            this.searchstockout.Text = "Stock-out";
-            this.searchstockout.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.searchstockout_Click);
-            // 
-            // foxButton1
-            // 
-            this.foxButton1.BackColor = System.Drawing.Color.Transparent;
-            this.foxButton1.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.foxButton1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.foxButton1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.foxButton1.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
-            this.foxButton1.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
-            this.foxButton1.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
-            this.foxButton1.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
-            this.foxButton1.EnabledCalc = true;
-            this.foxButton1.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
-            this.foxButton1.ForeColor = System.Drawing.Color.White;
-            this.foxButton1.Location = new System.Drawing.Point(532, 9);
-            this.foxButton1.Name = "foxButton1";
-            this.foxButton1.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.foxButton1.Size = new System.Drawing.Size(156, 46);
-            this.foxButton1.TabIndex = 13;
-            this.foxButton1.Text = "Search";
-            // 
-            // searchbarpic
-            // 
-            this.searchbarpic.BackColor = System.Drawing.Color.White;
-            this.searchbarpic.Image = ((System.Drawing.Image)(resources.GetObject("searchbarpic.Image")));
-            this.searchbarpic.Location = new System.Drawing.Point(457, 17);
-            this.searchbarpic.Name = "searchbarpic";
-            this.searchbarpic.Size = new System.Drawing.Size(45, 34);
-            this.searchbarpic.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.searchbarpic.TabIndex = 4;
-            this.searchbarpic.TabStop = false;
-            this.searchbarpic.Click += new System.EventHandler(this.searchbarpic_Click);
-            // 
-            // showbtn
-            // 
-            this.showbtn.BackColor = System.Drawing.Color.Transparent;
-            this.showbtn.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.showbtn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.showbtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.showbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
-            this.showbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
-            this.showbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
-            this.showbtn.DownColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
-            this.showbtn.EnabledCalc = true;
-            this.showbtn.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
-            this.showbtn.ForeColor = System.Drawing.Color.White;
-            this.showbtn.Location = new System.Drawing.Point(528, 135);
-            this.showbtn.Name = "showbtn";
-            this.showbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.showbtn.Size = new System.Drawing.Size(159, 46);
-            this.showbtn.TabIndex = 12;
-            this.showbtn.Text = "Filter";
-            this.showbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.foxButton1_Click);
-            // 
-            // searchbartxtbox
-            // 
-            this.searchbartxtbox.BackColor = System.Drawing.Color.Transparent;
-            this.searchbartxtbox.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-            this.searchbartxtbox.EdgeColor = System.Drawing.Color.White;
-            this.searchbartxtbox.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.searchbartxtbox.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.searchbartxtbox.Location = new System.Drawing.Point(9, 9);
-            this.searchbartxtbox.MaxLength = 32767;
-            this.searchbartxtbox.Multiline = false;
-            this.searchbartxtbox.Name = "searchbartxtbox";
-            this.searchbartxtbox.Padding = new System.Windows.Forms.Padding(3);
-            this.searchbartxtbox.ReadOnly = false;
-            this.searchbartxtbox.Size = new System.Drawing.Size(502, 46);
-            this.searchbartxtbox.TabIndex = 3;
-            this.searchbartxtbox.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
-            this.searchbartxtbox.UseSystemPasswordChar = false;
-            // 
-            // subcategorydrop
-            // 
-            this.subcategorydrop.BackColor = System.Drawing.Color.White;
-            this.subcategorydrop.ColorA = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.subcategorydrop.ColorB = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.subcategorydrop.ColorC = System.Drawing.Color.White;
-            this.subcategorydrop.ColorD = System.Drawing.Color.White;
-            this.subcategorydrop.ColorE = System.Drawing.Color.White;
-            this.subcategorydrop.ColorF = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.subcategorydrop.ColorG = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.subcategorydrop.ColorH = System.Drawing.Color.White;
-            this.subcategorydrop.ColorI = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.subcategorydrop.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.subcategorydrop.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.subcategorydrop.DropDownHeight = 500;
-            this.subcategorydrop.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.subcategorydrop.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.subcategorydrop.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.subcategorydrop.FormattingEnabled = true;
-            this.subcategorydrop.HoverSelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.subcategorydrop.IntegralHeight = false;
-            this.subcategorydrop.ItemHeight = 40;
-            this.subcategorydrop.Location = new System.Drawing.Point(272, 135);
-            this.subcategorydrop.MaxDropDownItems = 4;
-            this.subcategorydrop.Name = "subcategorydrop";
-            this.subcategorydrop.Size = new System.Drawing.Size(243, 46);
-            this.subcategorydrop.StartIndex = 0;
-            this.subcategorydrop.TabIndex = 11;
-            // 
-            // subcategorylabel
-            // 
-            this.subcategorylabel.BackColor = System.Drawing.Color.Transparent;
-            this.subcategorylabel.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.subcategorylabel.ForeColor = System.Drawing.Color.White;
-            this.subcategorylabel.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
-            this.subcategorylabel.LineColor = System.Drawing.Color.Transparent;
-            this.subcategorylabel.Location = new System.Drawing.Point(272, 81);
-            this.subcategorylabel.Name = "subcategorylabel";
-            this.subcategorylabel.Size = new System.Drawing.Size(210, 51);
-            this.subcategorylabel.TabIndex = 10;
-            this.subcategorylabel.Text = "Sub-category";
-            this.subcategorylabel.Click += new System.EventHandler(this.foxBigLabel7_Click);
-            // 
-            // foxBigLabel6
-            // 
-            this.foxBigLabel6.BackColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel6.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.foxBigLabel6.ForeColor = System.Drawing.Color.White;
-            this.foxBigLabel6.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
-            this.foxBigLabel6.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel6.Location = new System.Drawing.Point(9, 205);
-            this.foxBigLabel6.Name = "foxBigLabel6";
-            this.foxBigLabel6.Size = new System.Drawing.Size(165, 51);
-            this.foxBigLabel6.TabIndex = 9;
-            this.foxBigLabel6.Text = "Results";
-            // 
-            // searchresultcont
-            // 
-            this.searchresultcont.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.searchresultcont.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.searchresultcont.Controls.Add(this.searchresultgrid);
-            this.searchresultcont.Depth = 0;
-            this.searchresultcont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.searchresultcont.Location = new System.Drawing.Point(9, 258);
-            this.searchresultcont.Margin = new System.Windows.Forms.Padding(14);
-            this.searchresultcont.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
-            this.searchresultcont.Name = "searchresultcont";
-            this.searchresultcont.Padding = new System.Windows.Forms.Padding(14);
-            this.searchresultcont.Size = new System.Drawing.Size(678, 368);
-            this.searchresultcont.TabIndex = 8;
-            // 
-            // searchresultgrid
-            // 
-            this.searchresultgrid.AllowUserToAddRows = false;
-            this.searchresultgrid.AllowUserToDeleteRows = false;
-            this.searchresultgrid.AllowUserToResizeColumns = false;
-            this.searchresultgrid.AllowUserToResizeRows = false;
-            this.searchresultgrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.searchresultgrid.BackgroundColor = System.Drawing.Color.White;
-            this.searchresultgrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.searchresultgrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.searchresultgrid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.searchresultgrid.Location = new System.Drawing.Point(14, 14);
-            this.searchresultgrid.Name = "searchresultgrid";
-            this.searchresultgrid.ReadOnly = true;
-            this.searchresultgrid.RowHeadersVisible = false;
-            this.searchresultgrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.searchresultgrid.Size = new System.Drawing.Size(650, 340);
-            this.searchresultgrid.TabIndex = 0;
-            // 
-            // categorylabel
-            // 
-            this.categorylabel.BackColor = System.Drawing.Color.Transparent;
-            this.categorylabel.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.categorylabel.ForeColor = System.Drawing.Color.White;
-            this.categorylabel.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
-            this.categorylabel.LineColor = System.Drawing.Color.Transparent;
-            this.categorylabel.Location = new System.Drawing.Point(9, 81);
-            this.categorylabel.Name = "categorylabel";
-            this.categorylabel.Size = new System.Drawing.Size(165, 51);
-            this.categorylabel.TabIndex = 7;
-            this.categorylabel.Text = "Category";
-            // 
-            // categorydrop
-            // 
-            this.categorydrop.BackColor = System.Drawing.Color.White;
-            this.categorydrop.ColorA = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.categorydrop.ColorB = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.categorydrop.ColorC = System.Drawing.Color.White;
-            this.categorydrop.ColorD = System.Drawing.Color.White;
-            this.categorydrop.ColorE = System.Drawing.Color.White;
-            this.categorydrop.ColorF = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.categorydrop.ColorG = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.categorydrop.ColorH = System.Drawing.Color.White;
-            this.categorydrop.ColorI = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.categorydrop.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.categorydrop.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.categorydrop.DropDownHeight = 500;
-            this.categorydrop.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.categorydrop.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.categorydrop.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.categorydrop.FormattingEnabled = true;
-            this.categorydrop.HoverSelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.categorydrop.IntegralHeight = false;
-            this.categorydrop.ItemHeight = 40;
-            this.categorydrop.Items.AddRange(new object[] {
-            "All",
-            "Whole Bikes",
-            "Bike Parts",
-            "Accessories"});
-            this.categorydrop.Location = new System.Drawing.Point(9, 135);
-            this.categorydrop.MaxDropDownItems = 4;
-            this.categorydrop.Name = "categorydrop";
-            this.categorydrop.Size = new System.Drawing.Size(243, 46);
-            this.categorydrop.StartIndex = 0;
-            this.categorydrop.TabIndex = 6;
-            this.categorydrop.SelectedIndexChanged += new System.EventHandler(this.categorydrop_SelectedIndexChanged);
             // 
             // lowcont
             // 
@@ -1835,6 +1835,10 @@
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Dashboard_FormClosing);
             this.Load += new System.EventHandler(this.Dashboard_Load);
             this.main_cont.ResumeLayout(false);
+            this.searchcont.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.searchbarpic)).EndInit();
+            this.searchresultcont.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.searchresultgrid)).EndInit();
             this.homecont.ResumeLayout(false);
             this.tablelayout1.ResumeLayout(false);
             this.timecont.ResumeLayout(false);
@@ -1852,10 +1856,6 @@
             this.logscont.ResumeLayout(false);
             this.logslist.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.logsgrid)).EndInit();
-            this.searchcont.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.searchbarpic)).EndInit();
-            this.searchresultcont.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.searchresultgrid)).EndInit();
             this.lowcont.ResumeLayout(false);
             this.lowstocklist.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.lowstockgrid)).EndInit();
