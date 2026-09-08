@@ -48,8 +48,6 @@
             this.categorydrop = new ReaLTaiizor.Controls.DungeonComboBox();
             this.homecont = new System.Windows.Forms.Panel();
             this.tablelayout1 = new System.Windows.Forms.TableLayoutPanel();
-            this.timecont = new ReaLTaiizor.Controls.MaterialCard();
-            this.timetext = new ReaLTaiizor.Controls.FoxBigLabel();
             this.datecont = new ReaLTaiizor.Controls.MaterialCard();
             this.datetext = new ReaLTaiizor.Controls.FoxBigLabel();
             this.homestockin = new ReaLTaiizor.Controls.FoxButton();
@@ -132,6 +130,8 @@
             this.button1 = new System.Windows.Forms.Button();
             this.panel9 = new System.Windows.Forms.Panel();
             this.panel10 = new System.Windows.Forms.Panel();
+            this.timetext = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.timecont = new ReaLTaiizor.Controls.MaterialCard();
             this.main_cont.SuspendLayout();
             this.searchcont.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.searchbarpic)).BeginInit();
@@ -139,7 +139,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.searchresultgrid)).BeginInit();
             this.homecont.SuspendLayout();
             this.tablelayout1.SuspendLayout();
-            this.timecont.SuspendLayout();
             this.datecont.SuspendLayout();
             this.datagridcont.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ProductsGrid)).BeginInit();
@@ -178,13 +177,14 @@
             this.panel6.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.timecont.SuspendLayout();
             this.SuspendLayout();
             // 
             // main_cont
             // 
             this.main_cont.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.main_cont.Controls.Add(this.searchcont);
             this.main_cont.Controls.Add(this.homecont);
+            this.main_cont.Controls.Add(this.searchcont);
             this.main_cont.Controls.Add(this.logscont);
             this.main_cont.Controls.Add(this.lowcont);
             this.main_cont.Controls.Add(this.accountscont);
@@ -524,40 +524,6 @@
             this.tablelayout1.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablelayout1.Size = new System.Drawing.Size(677, 146);
             this.tablelayout1.TabIndex = 1;
-            // 
-            // timecont
-            // 
-            this.timecont.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.timecont.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.timecont.Controls.Add(this.timetext);
-            this.timecont.Depth = 0;
-            this.timecont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.timecont.Location = new System.Drawing.Point(14, 14);
-            this.timecont.Margin = new System.Windows.Forms.Padding(14);
-            this.timecont.MinimumSize = new System.Drawing.Size(330, 108);
-            this.timecont.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
-            this.timecont.Name = "timecont";
-            this.timecont.Padding = new System.Windows.Forms.Padding(14);
-            this.timecont.Size = new System.Drawing.Size(330, 118);
-            this.timecont.TabIndex = 1;
-            // 
-            // timetext
-            // 
-            this.timetext.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.timetext.BackColor = System.Drawing.Color.White;
-            this.timetext.Font = new System.Drawing.Font("Segoe UI", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.timetext.ForeColor = System.Drawing.Color.Black;
-            this.timetext.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
-            this.timetext.LineColor = System.Drawing.Color.Transparent;
-            this.timetext.Location = new System.Drawing.Point(42, 30);
-            this.timetext.Margin = new System.Windows.Forms.Padding(10);
-            this.timetext.Name = "timetext";
-            this.timetext.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.timetext.Size = new System.Drawing.Size(227, 53);
-            this.timetext.TabIndex = 1;
-            this.timetext.Text = "00:00:00 PM";
             // 
             // datecont
             // 
@@ -1821,6 +1787,38 @@
             this.panel10.Size = new System.Drawing.Size(200, 100);
             this.panel10.TabIndex = 12;
             // 
+            // timetext
+            // 
+            this.timetext.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.timetext.BackColor = System.Drawing.Color.White;
+            this.timetext.Font = new System.Drawing.Font("Segoe UI", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.timetext.ForeColor = System.Drawing.Color.Black;
+            this.timetext.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.timetext.LineColor = System.Drawing.Color.Transparent;
+            this.timetext.Location = new System.Drawing.Point(42, 30);
+            this.timetext.Margin = new System.Windows.Forms.Padding(10);
+            this.timetext.Name = "timetext";
+            this.timetext.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.timetext.Size = new System.Drawing.Size(227, 53);
+            this.timetext.TabIndex = 1;
+            this.timetext.Text = "00:00:00 PM";
+            // 
+            // timecont
+            // 
+            this.timecont.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.timecont.Controls.Add(this.timetext);
+            this.timecont.Depth = 0;
+            this.timecont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.timecont.Location = new System.Drawing.Point(14, 14);
+            this.timecont.Margin = new System.Windows.Forms.Padding(14);
+            this.timecont.MinimumSize = new System.Drawing.Size(330, 108);
+            this.timecont.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
+            this.timecont.Name = "timecont";
+            this.timecont.Padding = new System.Windows.Forms.Padding(14);
+            this.timecont.Size = new System.Drawing.Size(330, 118);
+            this.timecont.TabIndex = 1;
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1841,7 +1839,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.searchresultgrid)).EndInit();
             this.homecont.ResumeLayout(false);
             this.tablelayout1.ResumeLayout(false);
-            this.timecont.ResumeLayout(false);
             this.datecont.ResumeLayout(false);
             this.datagridcont.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.ProductsGrid)).EndInit();
@@ -1881,6 +1878,7 @@
             this.panel6.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.timecont.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -1894,8 +1892,6 @@
         private System.Windows.Forms.Panel searchcont;
         private System.Windows.Forms.Panel homecont;
         private ReaLTaiizor.Controls.MaterialCard datecont;
-        private ReaLTaiizor.Controls.MaterialCard timecont;
-        private ReaLTaiizor.Controls.FoxBigLabel timetext;
         private ReaLTaiizor.Controls.FoxBigLabel datetext;
         private System.Windows.Forms.Timer timer1;
         private System.Windows.Forms.Panel accountscont;
@@ -1989,5 +1985,7 @@
         private System.Windows.Forms.PictureBox calculator;
         private ReaLTaiizor.Controls.FoxButton editproductbtn;
         private System.Windows.Forms.PictureBox logoutbtn;
+        private ReaLTaiizor.Controls.MaterialCard timecont;
+        private ReaLTaiizor.Controls.FoxBigLabel timetext;
     }
 }
