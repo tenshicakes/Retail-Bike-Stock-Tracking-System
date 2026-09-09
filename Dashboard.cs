@@ -142,7 +142,7 @@ namespace Capstone_Montalan
 
             if (sidebarExpand)
             {
-                tableLayoutPanel1.ColumnStyles[0].Width -= 228f;
+                tableLayoutPanel1.ColumnStyles[0].Width -=15f;
                 if (tableLayoutPanel1.ColumnStyles[0].Width <= minWidth)
                 {
                     tableLayoutPanel1.ColumnStyles[0].Width = minWidth;
@@ -152,7 +152,7 @@ namespace Capstone_Montalan
             }
             else
             {
-                tableLayoutPanel1.ColumnStyles[0].Width += 228f;
+                tableLayoutPanel1.ColumnStyles[0].Width += 15f;
                 if (tableLayoutPanel1.ColumnStyles[0].Width >= maxWidth)
                 {
                     tableLayoutPanel1.ColumnStyles[0].Width = maxWidth;
