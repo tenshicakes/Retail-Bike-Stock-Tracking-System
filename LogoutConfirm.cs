@@ -28,5 +28,10 @@ namespace Capstone_Montalan
             this.DialogResult = DialogResult.No;
             this.Close();
         }
+
+        private void LogoutConfirm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

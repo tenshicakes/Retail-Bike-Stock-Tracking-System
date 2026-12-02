@@ -107,7 +107,6 @@
             this.sidebar = new System.Windows.Forms.FlowLayoutPanel();
             this.topbarcont = new System.Windows.Forms.Panel();
             this.materialCard1 = new ReaLTaiizor.Controls.MaterialCard();
-            this.logoutbtn = new System.Windows.Forms.PictureBox();
             this.admintext = new System.Windows.Forms.Label();
             this.btnHam = new System.Windows.Forms.PictureBox();
             this.logo = new System.Windows.Forms.PictureBox();
@@ -132,6 +131,8 @@
             this.button1 = new System.Windows.Forms.Button();
             this.panel9 = new System.Windows.Forms.Panel();
             this.panel10 = new System.Windows.Forms.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.main_cont.SuspendLayout();
             this.homecont.SuspendLayout();
             this.tablelayout1.SuspendLayout();
@@ -166,7 +167,6 @@
             this.sidebar.SuspendLayout();
             this.topbarcont.SuspendLayout();
             this.materialCard1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.logoutbtn)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnHam)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.logo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.calculator)).BeginInit();
@@ -178,6 +178,8 @@
             this.panel6.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
             // 
             // main_cont
@@ -1504,8 +1506,9 @@
             // materialCard1
             // 
             this.materialCard1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.materialCard1.Controls.Add(this.logoutbtn);
+            this.materialCard1.Controls.Add(this.pictureBox2);
             this.materialCard1.Controls.Add(this.admintext);
+            this.materialCard1.Controls.Add(this.pictureBox1);
             this.materialCard1.Depth = 0;
             this.materialCard1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.materialCard1.Location = new System.Drawing.Point(2, 91);
@@ -1515,18 +1518,6 @@
             this.materialCard1.Padding = new System.Windows.Forms.Padding(14);
             this.materialCard1.Size = new System.Drawing.Size(294, 44);
             this.materialCard1.TabIndex = 4;
-            // 
-            // logoutbtn
-            // 
-            this.logoutbtn.Image = ((System.Drawing.Image)(resources.GetObject("logoutbtn.Image")));
-            this.logoutbtn.Location = new System.Drawing.Point(19, 6);
-            this.logoutbtn.Margin = new System.Windows.Forms.Padding(19, 15, 3, 15);
-            this.logoutbtn.Name = "logoutbtn";
-            this.logoutbtn.Size = new System.Drawing.Size(32, 32);
-            this.logoutbtn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.logoutbtn.TabIndex = 8;
-            this.logoutbtn.TabStop = false;
-            this.logoutbtn.Click += new System.EventHandler(this.logoutbtn_Click);
             // 
             // admintext
             // 
@@ -1559,7 +1550,7 @@
             this.logo.Image = ((System.Drawing.Image)(resources.GetObject("logo.Image")));
             this.logo.Location = new System.Drawing.Point(70, 0);
             this.logo.Name = "logo";
-            this.logo.Size = new System.Drawing.Size(174, 86);
+            this.logo.Size = new System.Drawing.Size(183, 86);
             this.logo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.logo.TabIndex = 1;
             this.logo.TabStop = false;
@@ -1567,10 +1558,10 @@
             // calculator
             // 
             this.calculator.Image = ((System.Drawing.Image)(resources.GetObject("calculator.Image")));
-            this.calculator.Location = new System.Drawing.Point(18, 51);
+            this.calculator.Location = new System.Drawing.Point(13, 51);
             this.calculator.Margin = new System.Windows.Forms.Padding(19, 15, 3, 15);
             this.calculator.Name = "calculator";
-            this.calculator.Size = new System.Drawing.Size(30, 30);
+            this.calculator.Size = new System.Drawing.Size(40, 35);
             this.calculator.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.calculator.TabIndex = 7;
             this.calculator.TabStop = false;
@@ -1822,13 +1813,34 @@
             this.panel10.Size = new System.Drawing.Size(200, 100);
             this.panel10.TabIndex = 12;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(10, 4);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(40, 35);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 8;
+            this.pictureBox1.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
+            this.pictureBox2.Location = new System.Drawing.Point(252, 6);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(39, 32);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.TabIndex = 9;
+            this.pictureBox2.TabStop = false;
+            this.pictureBox2.Click += new System.EventHandler(this.logoutbtn_Click);
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1008, 733);
             this.Controls.Add(this.tableLayoutPanel1);
-            this.MinimumSize = new System.Drawing.Size(1024, 700);
+            this.MinimumSize = new System.Drawing.Size(1024, 772);
             this.Name = "Dashboard";
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -1870,7 +1882,6 @@
             this.topbarcont.ResumeLayout(false);
             this.materialCard1.ResumeLayout(false);
             this.materialCard1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.logoutbtn)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnHam)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.logo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.calculator)).EndInit();
@@ -1882,6 +1893,8 @@
             this.panel6.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1987,8 +2000,9 @@
         private System.Windows.Forms.Panel panel10;
         private System.Windows.Forms.PictureBox calculator;
         private ReaLTaiizor.Controls.FoxButton editproductbtn;
-        private System.Windows.Forms.PictureBox logoutbtn;
         private ReaLTaiizor.Controls.MaterialCard timecont;
         private ReaLTaiizor.Controls.FoxBigLabel timetext;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox pictureBox2;
     }
 }

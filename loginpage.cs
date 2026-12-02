@@ -19,10 +19,17 @@ namespace Capstone_Montalan
         public login()
         {
             InitializeComponent();
-            
+            this.FormClosing += loginform_FormClosing;
 
         }
 
+        private void loginform_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (e.CloseReason == CloseReason.UserClosing)
+            {
+                Application.Exit();
+            }
+        }
 
 
 

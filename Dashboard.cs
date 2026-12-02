@@ -121,16 +121,7 @@ namespace Capstone_Montalan
             panelToShow.Visible = true;
         }
 
-        private void logoutbtn_Click(object sender, EventArgs e)
-        {
-            LogoutConfirm logoutConfirm = new LogoutConfirm();
-            logoutConfirm.ShowDialog();
-
-            if (logoutConfirm.DialogResult == DialogResult.Yes)
-            {
-                this.Close();
-            }
-        }
+        
 
 
         bool sidebarExpand = true;
@@ -1450,10 +1441,23 @@ namespace Capstone_Montalan
 
         //---------------------------------------------- LOGOUT FUNCTION -----------------------------------------------------
 
+        private void logoutbtn_Click(object sender, EventArgs e)
+        {
+            using (LogoutConfirm logout = new LogoutConfirm())
+            {
+                if (logout.ShowDialog() == DialogResult.Yes)
+                {
+                    GlobalVariables.storedusername = null;
+
+                    login Login = new login();
+                    Login.Show();
+                    this.Hide();
+                }
+            }
+        }
 
 
 
-       
 
 
 
