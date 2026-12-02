@@ -54,6 +54,8 @@ namespace Capstone_Montalan
 
             admintext.Text = GlobalVariables.storedusername;
 
+            clearbtn.Visible = false;
+
             
         }
 
