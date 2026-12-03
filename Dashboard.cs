@@ -1368,16 +1368,34 @@ namespace Capstone_Montalan
         //ACCOUNTS GRID DESIGN
         //========================
         private void LoadAccsToAllAccsGrid()
+{
+    // Guardrail: Ensure only an Admin can load this table
+    if (!currentUserRole.Equals("Admin", StringComparison.OrdinalIgnoreCase))
+    {
+        allaccsgrid.DataSource = null;
+        return;
+    }
+
+    try
+    {
+        string query = "SELECT UserID, Username, Role FROM Users WHERE Role <> 'Admin'";
+        DataTable dt = DB.GetTable(query);
+        allaccsgrid.DataSource = dt;
+
+        if (allaccsgrid.Columns.Count > 0)
         {
-            string query = "SELECT UserID, Username, Role FROM Users";
-            DataTable dt = DB.GetTable(query);
-            allaccsgrid.DataSource = dt;
-           
             allaccsgrid.Columns["UserID"].HeaderText = "ID";
+            allaccsgrid.Columns["UserID"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             allaccsgrid.Columns["UserID"].Width = 40;
             allaccsgrid.Columns["Username"].HeaderText = "Username";
             allaccsgrid.Columns["Role"].HeaderText = "Role";
         }
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show("Error loading accounts: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
+}
       
         private void SetupAllAccsGridStyle()
         {
