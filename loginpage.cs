@@ -75,24 +75,32 @@ namespace Capstone_Montalan
         //======================= LOGIN BUTTON CLICK EVENT =========================
         
         private void loginbtn_Click(object sender, EventArgs e) => Login();
-        
+
         private void Login()
         {
-            
-            if (string.IsNullOrWhiteSpace(username_txtbox.Text) || string.IsNullOrWhiteSpace(password_txtbox.Text))
-            {
-                MessageBox.Show("Please fill out all fields.", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            // Check if currently locked out
             if (isLockedOut)
             {
                 MessageBox.Show($"Security Lock: Please wait {lockoutSeconds} seconds.", "Locked", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
 
-            
+            string username = username_txtbox.Text.Trim();
+            string password = password_txtbox.Text;
+
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+            {
+                MessageBox.Show("Please fill out all fields.", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+           
+            if (password.Length < 8)
+            {
+                MessageBox.Show("Password must be at least 8 characters long.", "Invalid Password Format", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                password_txtbox.Focus();
+                return;
+            }
+
             string connString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
 
             try
@@ -101,39 +109,31 @@ namespace Capstone_Montalan
                 {
                     conn.Open();
 
-                   
                     string query = "SELECT UserID, Role FROM Users WHERE Username = @user AND Password = @pass";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
-                        cmd.Parameters.AddWithValue("@user", username_txtbox.Text);
-
+                        cmd.Parameters.AddWithValue("@user", username);
                         
-
-                        // Send the scrambled version to the database check
-                        cmd.Parameters.AddWithValue("@pass", password_txtbox.Text);
-
+                        cmd.Parameters.AddWithValue("@pass", HashPassword(password));
 
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-
-                            if (reader.Read()) // LOGIN SUCCESS
+                            if (reader.Read())
                             {
-                                int userID = Convert.ToInt32(reader["UserID"]); 
-                                string userRole = reader["Role"].ToString(); 
-                                loginAttempts = 0; 
+                                int userID = Convert.ToInt32(reader["UserID"]);
+                                string userRole = reader["Role"].ToString();
+                                loginAttempts = 0;
 
                                 GlobalVariables.storeduserid = userID;
-                                GlobalVariables.storedusername = username_txtbox.Text;
+                                GlobalVariables.storedusername = username;
 
-                                // Pass the role into the Dashboard
                                 Dashboard dash = new Dashboard(userRole);
                                 dash.Show();
                                 this.Hide();
                             }
-                            else 
+                            else
                             {
-                               
                                 loginAttempts++;
 
                                 if (loginAttempts >= 3)
@@ -155,7 +155,23 @@ namespace Capstone_Montalan
             }
         }
 
-       
+        private string HashPassword(string password)
+        {
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                byte[] bytes = Encoding.UTF8.GetBytes(password);
+                byte[] hashBytes = sha256.ComputeHash(bytes);
+
+                StringBuilder sb = new StringBuilder();
+                foreach (byte b in hashBytes)
+                {
+                    sb.Append(b.ToString("x2"));
+                }
+                return sb.ToString();
+            }
+        }
+
+
 
 
 
