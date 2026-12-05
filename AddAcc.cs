@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Security.Cryptography;
 
 namespace Capstone_Montalan
 {
@@ -54,11 +55,10 @@ namespace Capstone_Montalan
 
             try
             {
-                
                 string checkQuery = "SELECT COUNT(*) FROM Users WHERE LOWER(Username) = LOWER(@Username)";
                 SqlParameter[] checkParams = new SqlParameter[]
                 {
-            new SqlParameter("@Username", username)
+                    new SqlParameter("@Username", username)
                 };
 
                 DataTable checkDt = DB.GetTable(checkQuery, checkParams);
@@ -69,13 +69,14 @@ namespace Capstone_Montalan
                     return;
                 }
 
-                string query = "INSERT INTO Users (Username, Password, Role) VALUES (@Username, @Password, @Role)";
+                string hashedPassword = ComputeSha256Hash(password);
 
+                string query = "INSERT INTO Users (Username, Password, Role) VALUES (@Username, @Password, @Role)";
                 SqlParameter[] parameters = new SqlParameter[]
                 {
-            new SqlParameter("@Username", username),
-            new SqlParameter("@Password", password),
-            new SqlParameter("@Role", role)
+                    new SqlParameter("@Username", username),
+                    new SqlParameter("@Password", hashedPassword),
+                    new SqlParameter("@Role", role)
                 };
 
                 DB.ExecuteNonQuery(query, parameters);
@@ -87,6 +88,20 @@ namespace Capstone_Montalan
             catch (Exception ex)
             {
                 MessageBox.Show("Error creating account: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private string ComputeSha256Hash(string rawData)
+        {
+            using (SHA256 sha256Hash = SHA256.Create())
+            {
+                byte[] bytes = sha256Hash.ComputeHash(Encoding.UTF8.GetBytes(rawData));
+                StringBuilder builder = new StringBuilder();
+                for (int i = 0; i < bytes.Length; i++)
+                {
+                    builder.Append(bytes[i].ToString("x2"));
+                }
+                return builder.ToString();
             }
         }
 

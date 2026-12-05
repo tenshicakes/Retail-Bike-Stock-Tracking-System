@@ -40,7 +40,6 @@ namespace Capstone_Montalan
                 return;
             }
 
-            
             if (!string.IsNullOrEmpty(newPassword) && newPassword.Length < 8)
             {
                 PassTooShort passshort = new PassTooShort();
@@ -50,7 +49,6 @@ namespace Capstone_Montalan
 
             try
             {
-                
                 string checkQuery = "SELECT COUNT(*) FROM Users WHERE LOWER(Username) = LOWER(@Username) AND UserID != @UserID";
                 SqlParameter[] checkParams = new SqlParameter[]
                 {
@@ -71,8 +69,9 @@ namespace Capstone_Montalan
 
                 if (!string.IsNullOrEmpty(newPassword))
                 {
+                    string hashedPassword = ComputeSha256Hash(newPassword);
                     query = "UPDATE Users SET Username = @Username, Role = @Role, Password = @Password WHERE UserID = @UserID";
-                    parameters.Add(new SqlParameter("@Password", newPassword));
+                    parameters.Add(new SqlParameter("@Password", hashedPassword));
                 }
                 else
                 {
@@ -93,6 +92,20 @@ namespace Capstone_Montalan
             catch (Exception ex)
             {
                 MessageBox.Show("Error updating account: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private string ComputeSha256Hash(string rawData)
+        {
+            using (SHA256 sha256Hash = SHA256.Create())
+            {
+                byte[] bytes = sha256Hash.ComputeHash(Encoding.UTF8.GetBytes(rawData));
+                StringBuilder builder = new StringBuilder();
+                for (int i = 0; i < bytes.Length; i++)
+                {
+                    builder.Append(bytes[i].ToString("x2"));
+                }
+                return builder.ToString();
             }
         }
 
