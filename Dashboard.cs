@@ -225,7 +225,7 @@ namespace Capstone_Montalan
                 
                 if (calcForm.WindowState == FormWindowState.Minimized)
                 {
-                    calcForm.WindowState = FormWindowState.Normal; // Un-minimize it if needed
+                    calcForm.WindowState = FormWindowState.Normal; 
                 }
 
                 calcForm.BringToFront();
@@ -293,7 +293,15 @@ namespace Capstone_Montalan
             ProductsGrid.RowTemplate.Height = 40;
         }
 
+        //=======================
+        // ADD/REMOVE PRODUCTS BUTTON
+        //=======================
 
+        private void addproductsbtn_Click(object sender, EventArgs e)
+        {
+            AddProducts addprod = new AddProducts();
+            addprod.ShowDialog();
+        }
 
 
         //========================
@@ -1176,7 +1184,6 @@ namespace Capstone_Montalan
         //========================
         private void SetupLogsGridStyle()
         {
-            // Background and base settings
             logsgrid.BackgroundColor = Color.White;
             logsgrid.BorderStyle = BorderStyle.None;
             logsgrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -1186,25 +1193,21 @@ namespace Capstone_Montalan
             logsgrid.MultiSelect = true;
             logsgrid.ReadOnly = true;
             logsgrid.AllowUserToAddRows = false;
-
-            // Font and Style for the content cells
             logsgrid.DefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Regular);
             logsgrid.DefaultCellStyle.BackColor = Color.White;
             logsgrid.DefaultCellStyle.ForeColor = Color.Black;
             logsgrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(12, 17, 44);
             logsgrid.DefaultCellStyle.SelectionForeColor = Color.White;
-
-            // Font and Style for the Column Headers
             logsgrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11, FontStyle.Bold);
             logsgrid.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
             logsgrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
             logsgrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
             logsgrid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
 
-            // Required for custom header background colors to show
+     
             logsgrid.EnableHeadersVisualStyles = false;
 
-            // Height for the rows so they don't look cramped
+      
             logsgrid.RowTemplate.Height = 40;
 
         }

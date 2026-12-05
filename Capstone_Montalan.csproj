@@ -199,23 +199,35 @@
     <Compile Include="AddAcc.Designer.cs">
       <DependentUpon>AddAcc.cs</DependentUpon>
     </Compile>
-    <Compile Include="AddAccEmptyField.cs">
+    <Compile Include="Custom Prompts\AddAccEmptyField.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AddAccEmptyField.Designer.cs">
+    <Compile Include="Custom Prompts\AddAccEmptyField.Designer.cs">
       <DependentUpon>AddAccEmptyField.cs</DependentUpon>
     </Compile>
-    <Compile Include="AddAccPassNoMatch.cs">
+    <Compile Include="Custom Prompts\AddAccPassNoMatch.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AddAccPassNoMatch.Designer.cs">
+    <Compile Include="Custom Prompts\AddAccPassNoMatch.Designer.cs">
       <DependentUpon>AddAccPassNoMatch.cs</DependentUpon>
     </Compile>
-    <Compile Include="AddAccSuccess.cs">
+    <Compile Include="Custom Prompts\AddAccSameName.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AddAccSuccess.Designer.cs">
+    <Compile Include="Custom Prompts\AddAccSameName.Designer.cs">
+      <DependentUpon>AddAccSameName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Custom Prompts\AddAccSuccess.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Custom Prompts\AddAccSuccess.Designer.cs">
       <DependentUpon>AddAccSuccess.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddProducts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddProducts.Designer.cs">
+      <DependentUpon>AddProducts.cs</DependentUpon>
     </Compile>
     <Compile Include="Calculator.cs">
       <SubType>Form</SubType>
@@ -223,16 +235,16 @@
     <Compile Include="Calculator.Designer.cs">
       <DependentUpon>Calculator.cs</DependentUpon>
     </Compile>
-    <Compile Include="ClearNoSelect.cs">
+    <Compile Include="Custom Prompts\ClearNoSelect.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ClearNoSelect.Designer.cs">
+    <Compile Include="Custom Prompts\ClearNoSelect.Designer.cs">
       <DependentUpon>ClearNoSelect.cs</DependentUpon>
     </Compile>
-    <Compile Include="ClearPrompt.cs">
+    <Compile Include="Custom Prompts\ClearPrompt.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ClearPrompt.Designer.cs">
+    <Compile Include="Custom Prompts\ClearPrompt.Designer.cs">
       <DependentUpon>ClearPrompt.cs</DependentUpon>
     </Compile>
     <Compile Include="Dashboard.cs">
@@ -248,16 +260,16 @@
     <Compile Include="EditAcc.Designer.cs">
       <DependentUpon>EditAcc.cs</DependentUpon>
     </Compile>
-    <Compile Include="EditAccNoSelect.cs">
+    <Compile Include="Custom Prompts\EditAccNoSelect.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="EditAccNoSelect.Designer.cs">
+    <Compile Include="Custom Prompts\EditAccNoSelect.Designer.cs">
       <DependentUpon>EditAccNoSelect.cs</DependentUpon>
     </Compile>
-    <Compile Include="EditAccSuccess.cs">
+    <Compile Include="Custom Prompts\EditAccSuccess.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="EditAccSuccess.Designer.cs">
+    <Compile Include="Custom Prompts\EditAccSuccess.Designer.cs">
       <DependentUpon>EditAccSuccess.cs</DependentUpon>
     </Compile>
     <Compile Include="EditProduct.cs">
@@ -272,16 +284,16 @@
     <Compile Include="ExportForm.Designer.cs">
       <DependentUpon>ExportForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="ExportNoSelect.cs">
+    <Compile Include="Custom Prompts\ExportNoSelect.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ExportNoSelect.Designer.cs">
+    <Compile Include="Custom Prompts\ExportNoSelect.Designer.cs">
       <DependentUpon>ExportNoSelect.cs</DependentUpon>
     </Compile>
-    <Compile Include="ExportPrompt.cs">
+    <Compile Include="Custom Prompts\ExportPrompt.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ExportPrompt.Designer.cs">
+    <Compile Include="Custom Prompts\ExportPrompt.Designer.cs">
       <DependentUpon>ExportPrompt.cs</DependentUpon>
     </Compile>
     <Compile Include="GlobalVariables.cs" />
@@ -291,10 +303,10 @@
     <Compile Include="LogInfoForm.Designer.cs">
       <DependentUpon>LogInfoForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="LogInfoFormNoQuantity.cs">
+    <Compile Include="Custom Prompts\LogInfoFormNoQuantity.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="LogInfoFormNoQuantity.Designer.cs">
+    <Compile Include="Custom Prompts\LogInfoFormNoQuantity.Designer.cs">
       <DependentUpon>LogInfoFormNoQuantity.cs</DependentUpon>
     </Compile>
     <Compile Include="loginpage.cs">
@@ -303,10 +315,10 @@
     <Compile Include="loginpage.Designer.cs">
       <DependentUpon>loginpage.cs</DependentUpon>
     </Compile>
-    <Compile Include="LogoutConfirm.cs">
+    <Compile Include="Custom Prompts\LogoutConfirm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="LogoutConfirm.Designer.cs">
+    <Compile Include="Custom Prompts\LogoutConfirm.Designer.cs">
       <DependentUpon>LogoutConfirm.cs</DependentUpon>
     </Compile>
     <Compile Include="LogsFullDetails.cs">
@@ -315,45 +327,57 @@
     <Compile Include="LogsFullDetails.Designer.cs">
       <DependentUpon>LogsFullDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="ProductNoSelect.cs">
+    <Compile Include="Custom Prompts\ProductNoSelect.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ProductNoSelect.Designer.cs">
+    <Compile Include="Custom Prompts\ProductNoSelect.Designer.cs">
       <DependentUpon>ProductNoSelect.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Custom Prompts\PassTooShort.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Custom Prompts\PassTooShort.Designer.cs">
+      <DependentUpon>PassTooShort.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="StockoutZeroStock.cs">
+    <Compile Include="Custom Prompts\StockoutZeroStock.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="StockoutZeroStock.Designer.cs">
+    <Compile Include="Custom Prompts\StockoutZeroStock.Designer.cs">
       <DependentUpon>StockoutZeroStock.cs</DependentUpon>
     </Compile>
-    <Compile Include="TransacSuccess.cs">
+    <Compile Include="Custom Prompts\TransacSuccess.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="TransacSuccess.Designer.cs">
+    <Compile Include="Custom Prompts\TransacSuccess.Designer.cs">
       <DependentUpon>TransacSuccess.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="AddAcc.resx">
       <DependentUpon>AddAcc.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="AddAccEmptyField.resx">
+    <EmbeddedResource Include="Custom Prompts\AddAccEmptyField.resx">
       <DependentUpon>AddAccEmptyField.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="AddAccPassNoMatch.resx">
+    <EmbeddedResource Include="Custom Prompts\AddAccPassNoMatch.resx">
       <DependentUpon>AddAccPassNoMatch.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="AddAccSuccess.resx">
+    <EmbeddedResource Include="Custom Prompts\AddAccSameName.resx">
+      <DependentUpon>AddAccSameName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Custom Prompts\AddAccSuccess.resx">
       <DependentUpon>AddAccSuccess.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddProducts.resx">
+      <DependentUpon>AddProducts.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Calculator.resx">
       <DependentUpon>Calculator.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ClearNoSelect.resx">
+    <EmbeddedResource Include="Custom Prompts\ClearNoSelect.resx">
       <DependentUpon>ClearNoSelect.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ClearPrompt.resx">
+    <EmbeddedResource Include="Custom Prompts\ClearPrompt.resx">
       <DependentUpon>ClearPrompt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Dashboard.resx">
@@ -362,10 +386,10 @@
     <EmbeddedResource Include="EditAcc.resx">
       <DependentUpon>EditAcc.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="EditAccNoSelect.resx">
+    <EmbeddedResource Include="Custom Prompts\EditAccNoSelect.resx">
       <DependentUpon>EditAccNoSelect.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="EditAccSuccess.resx">
+    <EmbeddedResource Include="Custom Prompts\EditAccSuccess.resx">
       <DependentUpon>EditAccSuccess.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="EditProduct.resx">
@@ -374,29 +398,32 @@
     <EmbeddedResource Include="ExportForm.resx">
       <DependentUpon>ExportForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ExportNoSelect.resx">
+    <EmbeddedResource Include="Custom Prompts\ExportNoSelect.resx">
       <DependentUpon>ExportNoSelect.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ExportPrompt.resx">
+    <EmbeddedResource Include="Custom Prompts\ExportPrompt.resx">
       <DependentUpon>ExportPrompt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LogInfoForm.resx">
       <DependentUpon>LogInfoForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="LogInfoFormNoQuantity.resx">
+    <EmbeddedResource Include="Custom Prompts\LogInfoFormNoQuantity.resx">
       <DependentUpon>LogInfoFormNoQuantity.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="loginpage.resx">
       <DependentUpon>loginpage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="LogoutConfirm.resx">
+    <EmbeddedResource Include="Custom Prompts\LogoutConfirm.resx">
       <DependentUpon>LogoutConfirm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LogsFullDetails.resx">
       <DependentUpon>LogsFullDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ProductNoSelect.resx">
+    <EmbeddedResource Include="Custom Prompts\ProductNoSelect.resx">
       <DependentUpon>ProductNoSelect.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Custom Prompts\PassTooShort.resx">
+      <DependentUpon>PassTooShort.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -408,10 +435,10 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="StockoutZeroStock.resx">
+    <EmbeddedResource Include="Custom Prompts\StockoutZeroStock.resx">
       <DependentUpon>StockoutZeroStock.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="TransacSuccess.resx">
+    <EmbeddedResource Include="Custom Prompts\TransacSuccess.resx">
       <DependentUpon>TransacSuccess.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Capstone_Montalan_TemporaryKey.pfx" />
@@ -452,6 +479,7 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>

@@ -36,19 +36,41 @@ namespace Capstone_Montalan
 
             if (string.IsNullOrEmpty(newUsername) || string.IsNullOrEmpty(newRole))
             {
-                MessageBox.Show("Username and Role cannot be empty.");
+                MessageBox.Show("Username and Role cannot be empty.", "Missing Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            
+            if (!string.IsNullOrEmpty(newPassword) && newPassword.Length < 8)
+            {
+                PassTooShort passshort = new PassTooShort();
+                passshort.ShowDialog();
                 return;
             }
 
             try
             {
+                
+                string checkQuery = "SELECT COUNT(*) FROM Users WHERE LOWER(Username) = LOWER(@Username) AND UserID != @UserID";
+                SqlParameter[] checkParams = new SqlParameter[]
+                {
+            new SqlParameter("@Username", newUsername),
+            new SqlParameter("@UserID", targetUserId)
+                };
+
+                DataTable checkDt = DB.GetTable(checkQuery, checkParams);
+                if (checkDt.Rows.Count > 0 && Convert.ToInt32(checkDt.Rows[0][0]) > 0)
+                {
+                    AddAccSameName samename = new AddAccSameName();
+                    samename.ShowDialog();
+                    return;
+                }
+
                 string query;
                 List<SqlParameter> parameters = new List<SqlParameter>();
 
                 if (!string.IsNullOrEmpty(newPassword))
                 {
-                    
-
                     query = "UPDATE Users SET Username = @Username, Role = @Role, Password = @Password WHERE UserID = @UserID";
                     parameters.Add(new SqlParameter("@Password", newPassword));
                 }
@@ -61,7 +83,6 @@ namespace Capstone_Montalan
                 parameters.Add(new SqlParameter("@Role", newRole));
                 parameters.Add(new SqlParameter("@UserID", targetUserId));
 
-       
                 DB.ExecuteNonQuery(query, parameters.ToArray());
 
                 EditAccSuccess sucess = new EditAccSuccess();
@@ -71,7 +92,7 @@ namespace Capstone_Montalan
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error updating account: " + ex.Message);
+                MessageBox.Show("Error updating account: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

@@ -16,7 +16,7 @@ namespace Capstone_Montalan
         public AddAcc()
         {
             InitializeComponent();
-            addrole_cmbox.SelectedIndex = 0; // Set default selected index to 0 
+            addrole_cmbox.SelectedIndex = 0; 
         }
 
         private void AddAcc_Load(object sender, EventArgs e)
@@ -32,9 +32,16 @@ namespace Capstone_Montalan
             string role = addrole_cmbox.SelectedItem?.ToString();
 
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password) || string.IsNullOrEmpty(confirmPassword) || string.IsNullOrEmpty(role))
-            {   
-               AddAccEmptyField emptyfield = new AddAccEmptyField();
+            {
+                AddAccEmptyField emptyfield = new AddAccEmptyField();
                 emptyfield.ShowDialog();
+                return;
+            }
+
+            if (password.Length < 8)
+            {
+                PassTooShort passshort = new PassTooShort();
+                passshort.ShowDialog();
                 return;
             }
 
@@ -47,13 +54,28 @@ namespace Capstone_Montalan
 
             try
             {
+                
+                string checkQuery = "SELECT COUNT(*) FROM Users WHERE LOWER(Username) = LOWER(@Username)";
+                SqlParameter[] checkParams = new SqlParameter[]
+                {
+            new SqlParameter("@Username", username)
+                };
+
+                DataTable checkDt = DB.GetTable(checkQuery, checkParams);
+                if (checkDt.Rows.Count > 0 && Convert.ToInt32(checkDt.Rows[0][0]) > 0)
+                {
+                    AddAccSameName samename = new AddAccSameName();
+                    samename.ShowDialog();
+                    return;
+                }
+
                 string query = "INSERT INTO Users (Username, Password, Role) VALUES (@Username, @Password, @Role)";
 
                 SqlParameter[] parameters = new SqlParameter[]
                 {
-                new SqlParameter("@Username", username),
-                new SqlParameter("@Password", password),
-                new SqlParameter("@Role", role)
+            new SqlParameter("@Username", username),
+            new SqlParameter("@Password", password),
+            new SqlParameter("@Role", role)
                 };
 
                 DB.ExecuteNonQuery(query, parameters);
