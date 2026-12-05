@@ -22,5 +22,10 @@ namespace Capstone_Montalan
         {
             this.Close();
         }
+
+        private void ProductNoSelect_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

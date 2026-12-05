@@ -371,7 +371,9 @@ namespace Capstone_Montalan
 
             if (activeRows.Count == 0)
             {
-                MessageBox.Show("Selected product(s) are deactivated. Please activate them before performing stock transactions.", "Deactivated Product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                DeactivatedProductsPrompt deacprod = new DeactivatedProductsPrompt();
+                deacprod.ShowDialog();
+       
                 return;
             }
 
@@ -712,7 +714,8 @@ namespace Capstone_Montalan
 
             if (activeRows.Count == 0)
             {
-                MessageBox.Show("Selected product(s) are deactivated. Please activate them before performing stock transactions.", "Deactivated Product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+               DeactivatedProductsPrompt deactprod = new DeactivatedProductsPrompt();
+                deactprod.ShowDialog();
                 return;
             }
 
@@ -761,7 +764,8 @@ namespace Capstone_Montalan
           
             if (searchresultgrid.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Please select at least one product to edit.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ProductNoSelect noselect = new ProductNoSelect("Please select at least one product.");
+                noselect.ShowDialog();
                 return;
             }
 
@@ -801,7 +805,9 @@ namespace Capstone_Montalan
         {
             if (searchresultgrid.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Please select a product first.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ProductNoSelect noselect = new ProductNoSelect("Please select at least one product.");
+                noselect.ShowDialog();
+
                 return;
             }
 
@@ -976,7 +982,9 @@ namespace Capstone_Montalan
 
             if (activeRows.Count == 0)
             {
-                MessageBox.Show("Selected product(s) are deactivated. Please activate them before performing stock transactions.", "Deactivated Product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                DeactivatedProductsPrompt deactprod = new DeactivatedProductsPrompt();
+                deactprod.ShowDialog();
+                
                 return;
             }
 
@@ -1130,7 +1138,8 @@ namespace Capstone_Montalan
 
             if (activeRows.Count == 0)
             {
-                MessageBox.Show("Selected product(s) are deactivated. Please activate them before performing stock transactions.", "Deactivated Product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+               DeactivatedProductsPrompt deactprod = new DeactivatedProductsPrompt();
+            deactprod.ShowDialog();
                 return;
             }
 
