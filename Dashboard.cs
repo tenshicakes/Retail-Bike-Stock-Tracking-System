@@ -538,6 +538,16 @@ namespace Capstone_Montalan
         }
 
         //========================
+        // SEARCHBAR FUNCTION
+        //========================
+
+        private void searchbartxtbox_TextChanged(object sender, EventArgs e)
+        {
+            LoadProductsToSearchGrid();
+        }
+
+
+        //========================
         //SEARCH CATEGORY DROPDOWN FUNCTION
         //========================
         private void categorydrop_SelectedIndexChanged(object sender, EventArgs e)
@@ -601,22 +611,22 @@ namespace Capstone_Montalan
         private void LoadProductsToSearchGrid()
         {
             bool isAdmin = string.Equals(currentUserRole, "Admin", StringComparison.OrdinalIgnoreCase) ||
-               string.Equals(currentUserRole, "Owner", StringComparison.OrdinalIgnoreCase);
+                           string.Equals(currentUserRole, "Owner", StringComparison.OrdinalIgnoreCase);
 
             string query = @"SELECT 
-                        ProductID,
-                        ProductName,
-                        Category,
-                        SubCategory,
-                        Price,
-                        Stocks,
-                        ImagePath,
-                        CASE 
-                            WHEN IsActive = 1 THEN 'Active'
-                            ELSE 'Deactivated'
-                        END AS Status
-                     FROM Products
-                     WHERE 1 = 1";
+                ProductID,
+                ProductName,
+                Category,
+                SubCategory,
+                Price,
+                Stocks,
+                ImagePath,
+                CASE 
+                    WHEN IsActive = 1 THEN 'Active'
+                    ELSE 'Deactivated'
+                END AS Status
+             FROM Products
+             WHERE 1 = 1";
 
             if (!isAdmin)
             {
@@ -625,16 +635,23 @@ namespace Capstone_Montalan
 
             List<SqlParameter> parameters = new List<SqlParameter>();
 
-            if (categorydrop.Text != "All")
+            if (!string.IsNullOrEmpty(categorydrop.Text) && categorydrop.Text != "All")
             {
                 query += " AND Category = @Category";
                 parameters.Add(new SqlParameter("@Category", categorydrop.Text));
             }
 
-            if (subcategorydrop.Text != "All")
+            if (!string.IsNullOrEmpty(subcategorydrop.Text) && subcategorydrop.Text != "All")
             {
                 query += " AND SubCategory = @SubCategory";
                 parameters.Add(new SqlParameter("@SubCategory", subcategorydrop.Text));
+            }
+
+            string searchKeyword = searchbartxtbox.Text.Trim();
+            if (!string.IsNullOrEmpty(searchKeyword))
+            {
+                query += " AND (ProductName LIKE @Search OR CAST(ProductID AS VARCHAR(20)) LIKE @Search)";
+                parameters.Add(new SqlParameter("@Search", "%" + searchKeyword + "%"));
             }
 
             searchresultgrid.DataSource = DB.GetTable(query, parameters.ToArray());
@@ -1287,44 +1304,26 @@ namespace Capstone_Montalan
         //=========================
         private void filterbtn_Click(object sender, EventArgs e)
         {
-            
             if (logsgrid.DataSource == null) return;
 
-            
             DataTable dt = (DataTable)logsgrid.DataSource;
 
-            if (!isFiltering)
+            string category = logscategdrop.SelectedItem?.ToString();
+            string subCategory = logssubcategdrop.SelectedItem?.ToString();
+
+            List<string> filters = new List<string>();
+
+            if (!string.IsNullOrEmpty(category) && category != "All")
             {
-
-                isFiltering = !isFiltering;
-                
-                    filterbtn.BaseColor = Color.Gray;
-                    filterbtn.ForeColor = Color.White;
-                                            
-                string category = logscategdrop.SelectedItem?.ToString();
-                string subCategory = logssubcategdrop.SelectedItem?.ToString();
-
-                
-                List<string> filters = new List<string>();
-
-                if (category != "All")
-                    filters.Add($"Category = '{category}'");
-
-                if (subCategory != "All")
-                    filters.Add($"SubCategory = '{subCategory}'");
-
-                
-                dt.DefaultView.RowFilter = string.Join(" AND ", filters);
-                filterbtn.Refresh();
+                filters.Add($"Category = '{category.Replace("'", "''")}'");
             }
-            else
+
+            if (!string.IsNullOrEmpty(subCategory) && subCategory != "All")
             {
-                isFiltering = !isFiltering;
-                filterbtn.BaseColor = Color.FromArgb(12, 17, 44);
-                filterbtn.ForeColor = Color.White;
-                filterbtn.Refresh();
-                dt.DefaultView.RowFilter = "";
+                filters.Add($"SubCategory = '{subCategory.Replace("'", "''")}'");
             }
+
+            dt.DefaultView.RowFilter = string.Join(" AND ", filters);
         }
 
 
