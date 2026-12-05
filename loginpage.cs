@@ -109,7 +109,7 @@ namespace Capstone_Montalan
                 {
                     conn.Open();
 
-                    string query = "SELECT UserID, Role FROM Users WHERE Username = @user AND Password = @pass";
+                    string query = "SELECT UserID, Role FROM Users WHERE Username = @user AND Password = @pass AND IsActive = 1";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {

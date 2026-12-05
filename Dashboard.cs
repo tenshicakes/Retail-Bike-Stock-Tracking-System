@@ -191,6 +191,7 @@ namespace Capstone_Montalan
                 nobtn.Visible = false;
 
                 editproductbtn.Visible = false;
+                deactproduct.Visible = false;
             }
 
             else if (role == "mechanic")
@@ -208,6 +209,7 @@ namespace Capstone_Montalan
                 logscont.Visible = false;
 
                 editproductbtn.Visible = false;
+                deactproduct.Visible = false;
             }
         }
 
@@ -242,6 +244,40 @@ namespace Capstone_Montalan
         private void calculator_MouseUp(object sender, MouseEventArgs e)
         {
             calculator.BackColor = Color.White;
+        }
+
+        private bool IsProductActive(DataGridViewRow row)
+        {
+            DataGridView grid = row.DataGridView;
+
+            if (grid != null && grid.Columns.Contains("Status"))
+            {
+                string status = row.Cells["Status"].Value?.ToString();
+                return string.Equals(status, "Active", StringComparison.OrdinalIgnoreCase);
+            }
+
+            if (grid != null && grid.Columns.Contains("IsActive"))
+            {
+                object val = row.Cells["IsActive"].Value;
+                if (val == null || val == DBNull.Value) return false;
+
+                string strVal = val.ToString();
+                if (string.Equals(strVal, "Active", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(strVal, "Activated", StringComparison.OrdinalIgnoreCase))
+                    return true;
+                if (string.Equals(strVal, "Deactivated", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(strVal, "Inactive", StringComparison.OrdinalIgnoreCase))
+                    return false;
+
+                return Convert.ToBoolean(val);
+            }
+
+            
+            int productId = Convert.ToInt32(row.Cells["ProductID"].Value);
+            string query = "SELECT IsActive FROM Products WHERE ProductID = @ProductID";
+            DataTable dt = DB.GetTable(query, new SqlParameter[] { new SqlParameter("@ProductID", productId) });
+
+            return dt.Rows.Count > 0 && Convert.ToBoolean(dt.Rows[0]["IsActive"]);
         }
 
 
@@ -317,7 +353,6 @@ namespace Capstone_Montalan
         //========================
         private void OpenLogInfoForm(string action)
         {
-
             if (ProductsGrid.SelectedRows.Count == 0)
             {
                 ProductNoSelect productnoselect = new ProductNoSelect("Please select at least one product.");
@@ -325,9 +360,24 @@ namespace Capstone_Montalan
                 return;
             }
 
+            List<DataGridViewRow> activeRows = new List<DataGridViewRow>();
+            foreach (DataGridViewRow row in ProductsGrid.SelectedRows)
+            {
+                if (IsProductActive(row))
+                {
+                    activeRows.Add(row);
+                }
+            }
+
+            if (activeRows.Count == 0)
+            {
+                MessageBox.Show("Selected product(s) are deactivated. Please activate them before performing stock transactions.", "Deactivated Product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (action == "Stock-out")
             {
-                foreach (DataGridViewRow row in ProductsGrid.SelectedRows)
+                foreach (DataGridViewRow row in activeRows)
                 {
                     int currentStock = Convert.ToInt32(row.Cells["Stocks"].Value);
                     if (currentStock <= 0)
@@ -345,7 +395,7 @@ namespace Capstone_Montalan
             selectedItems.Columns.Add("Stocks");
             selectedItems.Columns.Add("Price");
 
-            foreach (DataGridViewRow row in ProductsGrid.SelectedRows)
+            foreach (DataGridViewRow row in activeRows)
             {
                 selectedItems.Rows.Add(
                     row.Cells["ProductID"].Value,
@@ -366,8 +416,13 @@ namespace Capstone_Montalan
         //========================
         private void LoadProductsToGrid()
         {
+            bool isAdmin = string.Equals(currentUserRole, "Admin", StringComparison.OrdinalIgnoreCase) ||
+              string.Equals(currentUserRole, "Owner", StringComparison.OrdinalIgnoreCase);
+
+
+
             string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
-            string query = "SELECT ProductID, ProductName, Category, SubCategory, Price, Stocks FROM Products";
+            string query = "SELECT ProductID, ProductName, Category, SubCategory, Price, Stocks, CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status FROM Products";
 
             try
             {
@@ -386,6 +441,15 @@ namespace Capstone_Montalan
                     ProductsGrid.Columns["Price"].HeaderText = "Price (PHP)";
                     ProductsGrid.Columns["Price"].DefaultCellStyle.Format = "N2";
                     ProductsGrid.Columns["Stocks"].HeaderText = "Stock Level";
+                    ProductsGrid.Columns["Status"].HeaderText = "Status";
+                    ProductsGrid.Columns["Status"].Visible = isAdmin;
+
+
+                    if (!isAdmin) 
+                    {
+                        query += " AND IsActive = 1";
+                        
+                    }
                 }
             }
             catch (Exception ex)
@@ -415,7 +479,8 @@ namespace Capstone_Montalan
             COUNT(*) AS TotalItems,
             SUM(CASE WHEN Stocks > 0 AND Stocks < 3 THEN 1 ELSE 0 END) AS LowStock,
             SUM(CASE WHEN Stocks = 0 THEN 1 ELSE 0 END) AS NoStock
-        FROM Products";
+        FROM Products
+        WHERE IsActive = 1;";
 
             try
             {
@@ -533,22 +598,44 @@ namespace Capstone_Montalan
 
         private void LoadProductsToSearchGrid()
         {
-            string query = @"SELECT *
+            bool isAdmin = string.Equals(currentUserRole, "Admin", StringComparison.OrdinalIgnoreCase) ||
+               string.Equals(currentUserRole, "Owner", StringComparison.OrdinalIgnoreCase);
+
+            string query = @"SELECT 
+                        ProductID,
+                        ProductName,
+                        Category,
+                        SubCategory,
+                        Price,
+                        Stocks,
+                        ImagePath,
+                        CASE 
+                            WHEN IsActive = 1 THEN 'Active'
+                            ELSE 'Deactivated'
+                        END AS Status
                      FROM Products
                      WHERE 1 = 1";
 
+            if (!isAdmin)
+            {
+                query += " AND IsActive = 1";
+            }
+
+            List<SqlParameter> parameters = new List<SqlParameter>();
 
             if (categorydrop.Text != "All")
             {
-                query += $" AND Category = '{categorydrop.Text}'";
+                query += " AND Category = @Category";
+                parameters.Add(new SqlParameter("@Category", categorydrop.Text));
             }
 
             if (subcategorydrop.Text != "All")
             {
-                query += $" AND SubCategory = '{subcategorydrop.Text}'";
+                query += " AND SubCategory = @SubCategory";
+                parameters.Add(new SqlParameter("@SubCategory", subcategorydrop.Text));
             }
 
-            searchresultgrid.DataSource = DB.GetTable(query);
+            searchresultgrid.DataSource = DB.GetTable(query, parameters.ToArray());
 
             searchresultgrid.Columns["ProductID"].HeaderText = "ID";
             searchresultgrid.Columns["ProductID"].Width = 40;
@@ -560,8 +647,13 @@ namespace Capstone_Montalan
             searchresultgrid.Columns["Stocks"].HeaderText = "Stock Level";
             searchresultgrid.Columns["ImagePath"].Visible = false;
 
+            searchresultgrid.Columns["Status"].HeaderText = "Status";
+            searchresultgrid.Columns["Status"].Visible = isAdmin;
+
             searchresultgrid.Refresh();
             SetupSearchGridStyle();
+            UpdateDeactProductButtonText();
+            deactproduct.Visible = isAdmin;
         }
 
         private void SetupSearchGridStyle()
@@ -602,7 +694,6 @@ namespace Capstone_Montalan
 
         private void OpenSearchLogInfoForm(string action)
         {
-
             if (searchresultgrid.SelectedRows.Count == 0)
             {
                 ProductNoSelect productnoselect = new ProductNoSelect("Please select at least one product.");
@@ -610,9 +701,24 @@ namespace Capstone_Montalan
                 return;
             }
 
+            List<DataGridViewRow> activeRows = new List<DataGridViewRow>();
+            foreach (DataGridViewRow row in searchresultgrid.SelectedRows)
+            {
+                if (IsProductActive(row))
+                {
+                    activeRows.Add(row);
+                }
+            }
+
+            if (activeRows.Count == 0)
+            {
+                MessageBox.Show("Selected product(s) are deactivated. Please activate them before performing stock transactions.", "Deactivated Product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (action == "Stock-out")
             {
-                foreach (DataGridViewRow row in searchresultgrid.SelectedRows)
+                foreach (DataGridViewRow row in activeRows)
                 {
                     int currentStock = Convert.ToInt32(row.Cells["Stocks"].Value);
                     if (currentStock <= 0)
@@ -623,14 +729,14 @@ namespace Capstone_Montalan
                     }
                 }
             }
- 
+
             DataTable selectedItems = new DataTable();
             selectedItems.Columns.Add("ProductID");
             selectedItems.Columns.Add("ProductName");
             selectedItems.Columns.Add("Stocks");
             selectedItems.Columns.Add("Price");
 
-            foreach (DataGridViewRow row in searchresultgrid.SelectedRows)
+            foreach (DataGridViewRow row in activeRows)
             {
                 selectedItems.Rows.Add(
                     row.Cells["ProductID"].Value,
@@ -643,21 +749,23 @@ namespace Capstone_Montalan
             LogInfoForm logForm = new LogInfoForm(selectedItems, action);
             logForm.ShowDialog();
             RefreshAllGridsAfterFormClose();
-
-            
         }
+
+        //==========================
+        //EDIT AND DEACTIVATE PRODUCTS
+        //==========================
 
         private void editproductbtn_Click(object sender, EventArgs e)
         {
             
-            // 1. Check if the user selected at least one row
+          
             if (searchresultgrid.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Please select at least one product to edit.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // 2. Open the EditProduct form and pass the selected rows to it
+            
             using (EditProduct editForm = new EditProduct(searchresultgrid.SelectedRows))
             {
                 editForm.ShowDialog();
@@ -666,6 +774,101 @@ namespace Capstone_Montalan
             RefreshAllGridsAfterFormClose();
 
         }
+
+        private void searchresultgrid_SelectionChanged(object sender, EventArgs e)
+        {
+            UpdateDeactProductButtonText();
+            deactproduct.Refresh();
+        }
+
+        private void UpdateDeactProductButtonText()
+        {
+            if (searchresultgrid.SelectedRows.Count == 0 || !searchresultgrid.Columns.Contains("Status"))
+            {
+                deactproduct.Text = "Deactivate";
+                return;
+            }
+
+            DataGridViewRow row = searchresultgrid.SelectedRows[0];
+            string status = row.Cells["Status"].Value?.ToString();
+            bool isActive = string.Equals(status, "Active", StringComparison.OrdinalIgnoreCase);
+
+            deactproduct.Text = isActive ? "Deactivate" : "Activate";
+            deactproduct.Refresh();
+        }
+
+        private void deactproduct_Click(object sender, EventArgs e)
+        {
+            if (searchresultgrid.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a product first.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DataGridViewRow primaryRow = searchresultgrid.SelectedRows[0];
+            string status = primaryRow.Cells["Status"].Value?.ToString();
+            bool isActive = string.Equals(status, "Active", StringComparison.OrdinalIgnoreCase);
+
+            bool newStatus = !isActive;
+            string actionText = isActive ? "deactivate" : "activate";
+            string titleText = isActive ? "Confirm Deactivation" : "Confirm Activation";
+
+            string confirmMessage;
+            if (searchresultgrid.SelectedRows.Count == 1)
+            {
+                string productName = primaryRow.Cells["ProductName"].Value?.ToString();
+                confirmMessage = $"Are you sure you want to {actionText} \"{productName}\"?";
+            }
+            else
+            {
+                confirmMessage = $"Are you sure you want to {actionText} {searchresultgrid.SelectedRows.Count} selected products?";
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                confirmMessage,
+                titleText,
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            try
+            {
+                foreach (DataGridViewRow row in searchresultgrid.SelectedRows)
+                {
+                    int productId = Convert.ToInt32(row.Cells["ProductID"].Value);
+
+                    string query = "UPDATE Products SET IsActive = @IsActive WHERE ProductID = @ProductID";
+                    SqlParameter[] parameters = new SqlParameter[]
+                    {
+                new SqlParameter("@IsActive", newStatus),
+                new SqlParameter("@ProductID", productId)
+                    };
+
+                    DB.ExecuteNonQuery(query, parameters);
+                }
+
+                string pastTense = newStatus ? "activated" : "deactivated";
+                MessageBox.Show(
+                    searchresultgrid.SelectedRows.Count == 1
+                        ? $"Product has been {pastTense}."
+                        : $"Selected products have been {pastTense}.",
+                    "Product Status Updated",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+
+                LoadProductsToSearchGrid();
+                RefreshAllGridsAfterFormClose();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating product status: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
 
 
 
@@ -687,7 +890,7 @@ namespace Capstone_Montalan
         private void LoadProductsToLowStockGrid()
         {
             string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
-            string query = "SELECT ProductID, ProductName, Category, SubCategory, Price, Stocks FROM Products WHERE Stocks > 0 AND Stocks < 3";
+            string query = "SELECT ProductID, ProductName, Category, SubCategory, Price, Stocks, CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status FROM Products WHERE 1 = 1 AND Stocks > 0 AND Stocks < 3";
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
@@ -704,6 +907,7 @@ namespace Capstone_Montalan
                     lowstockgrid.Columns["Price"].HeaderText = "Price (PHP)";
                     lowstockgrid.Columns["Price"].DefaultCellStyle.Format = "N2";
                     lowstockgrid.Columns["Stocks"].HeaderText = "Stock Level";
+                    lowstockgrid.Columns["Status"].HeaderText = "Status";
                 }
             }
             catch (Exception ex)
@@ -754,7 +958,6 @@ namespace Capstone_Montalan
 
         private void OpenLowStockLogInfoForm(string action)
         {
-
             if (lowstockgrid.SelectedRows.Count == 0)
             {
                 ProductNoSelect productnoselect = new ProductNoSelect("Please select at least one product.");
@@ -762,9 +965,24 @@ namespace Capstone_Montalan
                 return;
             }
 
+            List<DataGridViewRow> activeRows = new List<DataGridViewRow>();
+            foreach (DataGridViewRow row in lowstockgrid.SelectedRows)
+            {
+                if (IsProductActive(row))
+                {
+                    activeRows.Add(row);
+                }
+            }
+
+            if (activeRows.Count == 0)
+            {
+                MessageBox.Show("Selected product(s) are deactivated. Please activate them before performing stock transactions.", "Deactivated Product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (action == "Stock-out")
             {
-                foreach (DataGridViewRow row in lowstockgrid.SelectedRows)
+                foreach (DataGridViewRow row in activeRows)
                 {
                     int currentStock = Convert.ToInt32(row.Cells["Stocks"].Value);
                     if (currentStock <= 0)
@@ -776,15 +994,13 @@ namespace Capstone_Montalan
                 }
             }
 
-
             DataTable selectedItems = new DataTable();
             selectedItems.Columns.Add("ProductID");
             selectedItems.Columns.Add("ProductName");
             selectedItems.Columns.Add("Stocks");
             selectedItems.Columns.Add("Price");
 
-
-            foreach (DataGridViewRow row in lowstockgrid.SelectedRows)
+            foreach (DataGridViewRow row in activeRows)
             {
                 selectedItems.Rows.Add(
                     row.Cells["ProductID"].Value,
@@ -794,10 +1010,8 @@ namespace Capstone_Montalan
                 );
             }
 
-
             LogInfoForm logForm = new LogInfoForm(selectedItems, action);
             logForm.ShowDialog();
-
             RefreshAllGridsAfterFormClose();
         }
 
@@ -830,7 +1044,7 @@ namespace Capstone_Montalan
         private void LoadProductsToNoStockGrid()
         {
             string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
-            string query = "SELECT ProductID, ProductName, Category, SubCategory, Price, Stocks FROM Products WHERE Stocks = 0";
+            string query = "SELECT ProductID, ProductName, Category, SubCategory, Price, Stocks, CASE WHEN IsActive = 1 THEN 'Activated' ELSE 'Deactivated' END AS Status FROM Products WHERE Stocks = 0";
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
@@ -847,6 +1061,7 @@ namespace Capstone_Montalan
                     nostockgrid.Columns["Price"].HeaderText = "Price (PHP)";
                     nostockgrid.Columns["Price"].DefaultCellStyle.Format = "N2";
                     nostockgrid.Columns["Stocks"].HeaderText = "Stock Level";
+                    nostockgrid.Columns["Status"].HeaderText = "Status";
                 }
             }
             catch (Exception ex)
@@ -893,7 +1108,7 @@ namespace Capstone_Montalan
         //STOCK-IN AND FUNCTION
         //========================
         private void nostockin_Click(object sender, EventArgs e) => OpenNoStockLogInfoForm("Stock-in");
-        
+
 
         private void OpenNoStockLogInfoForm(string action)
         {
@@ -904,13 +1119,28 @@ namespace Capstone_Montalan
                 return;
             }
 
+            List<DataGridViewRow> activeRows = new List<DataGridViewRow>();
+            foreach (DataGridViewRow row in nostockgrid.SelectedRows)
+            {
+                if (IsProductActive(row))
+                {
+                    activeRows.Add(row);
+                }
+            }
+
+            if (activeRows.Count == 0)
+            {
+                MessageBox.Show("Selected product(s) are deactivated. Please activate them before performing stock transactions.", "Deactivated Product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             DataTable selectedItems = new DataTable();
             selectedItems.Columns.Add("ProductID");
             selectedItems.Columns.Add("ProductName");
             selectedItems.Columns.Add("Stocks");
             selectedItems.Columns.Add("Price");
 
-            foreach (DataGridViewRow row in nostockgrid.SelectedRows)
+            foreach (DataGridViewRow row in activeRows)
             {
                 selectedItems.Rows.Add(
                     row.Cells["ProductID"].Value,
@@ -946,7 +1176,7 @@ namespace Capstone_Montalan
 
         //--------------------------------------------- LOGS SECTION -----------------------------------------------------------
 
-      
+
         private void logsbtn_Click(object sender, EventArgs e)
         {
             SetActiveButton(logsbtn);
@@ -1152,12 +1382,12 @@ namespace Capstone_Montalan
         //========================
         private void logsgrid_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            // Check if the user clicked a valid row
+            
             if (e.RowIndex >= 0)
             {
                 DataGridViewRow row = logsgrid.Rows[e.RowIndex];
 
-                // Extracting data from cells
+              
                 string batchRef = row.Cells["BatchReference"].Value.ToString();
                 string productname = row.Cells["ProductName"].Value.ToString(); 
                 string logId = row.Cells["LogID"].Value.ToString();
@@ -1170,7 +1400,7 @@ namespace Capstone_Montalan
                 string date = row.Cells["LogDate"].Value.ToString();
                 string desc = row.Cells["LogDescription"].Value.ToString();
 
-                // Detail form
+        
                 LogsFullDetails details = new LogsFullDetails( batchRef, productname, logId, username, prod, action, qty, price, total, date, desc);
                 details.ShowDialog();
             }
@@ -1226,7 +1456,7 @@ namespace Capstone_Montalan
                 clearnoselect.ShowDialog();
                 return;
             }
-            // Use the custom PromptForm
+          
             ClearPrompt prompt = new ClearPrompt("How would you like to clear the logs?");
             prompt.ShowDialog();
 
@@ -1370,36 +1600,54 @@ namespace Capstone_Montalan
         //========================
         //ACCOUNTS GRID DESIGN
         //========================
+
+        
         private void LoadAccsToAllAccsGrid()
-{
-    // Guardrail: Ensure only an Admin can load this table
-    if (!currentUserRole.Equals("Admin", StringComparison.OrdinalIgnoreCase))
-    {
-        allaccsgrid.DataSource = null;
-        return;
-    }
-
-    try
-    {
-        string query = "SELECT UserID, Username, Role FROM Users WHERE Role <> 'Admin'";
-        DataTable dt = DB.GetTable(query);
-        allaccsgrid.DataSource = dt;
-
-        if (allaccsgrid.Columns.Count > 0)
         {
-            allaccsgrid.Columns["UserID"].HeaderText = "ID";
-            allaccsgrid.Columns["UserID"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            allaccsgrid.Columns["UserID"].Width = 40;
-            allaccsgrid.Columns["Username"].HeaderText = "Username";
-            allaccsgrid.Columns["Role"].HeaderText = "Role";
+            if (!currentUserRole.Equals("Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                allaccsgrid.DataSource = null;
+                return;
+            }
+
+            try
+            {
+                string query = @"SELECT 
+                            UserID, 
+                            Username, 
+                            Role, 
+                            CASE 
+                                WHEN IsActive = 1 THEN 'Active'
+                                ELSE 'Deactivated'
+                            END AS IsActive
+                         FROM Users 
+                         WHERE Role <> 'Admin'";
+
+                DataTable dt = DB.GetTable(query);
+                allaccsgrid.DataSource = dt;
+
+                if (allaccsgrid.Columns.Count > 0)
+                {
+                    allaccsgrid.Columns["UserID"].HeaderText = "ID";
+                    allaccsgrid.Columns["UserID"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                    allaccsgrid.Columns["UserID"].Width = 40;
+
+                    allaccsgrid.Columns["Username"].HeaderText = "Username";
+                    allaccsgrid.Columns["Role"].HeaderText = "Role";
+                    allaccsgrid.Columns["IsActive"].HeaderText = "Account Status";
+
+                    UpdateChangeAccButtonText();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading accounts: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            
         }
-    }
-    catch (Exception ex)
-    {
-        MessageBox.Show("Error loading accounts: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-    }
-}
-      
+
+
         private void SetupAllAccsGridStyle()
         {
             
@@ -1427,7 +1675,7 @@ namespace Capstone_Montalan
 
 
         //============================
-        //ACCOUNTS ADD AND EDIT BUTTON FUNCTION
+        //ACCOUNTS ADD, EDIT, ACTIVATE/DEACTIVATE BUTTON FUNCTION
         //============================
         private void editaccbtn_Click(object sender, EventArgs e)
         {
@@ -1458,6 +1706,84 @@ namespace Capstone_Montalan
             AddAcc addAccForm = new AddAcc();
             addAccForm.ShowDialog();
             RefreshAllGridsAfterFormClose();
+        }
+
+        private void allaccsgrid_SelectionChanged(object sender, EventArgs e)
+        {
+            UpdateChangeAccButtonText();
+            changeacc.Refresh();
+        }
+
+        private void UpdateChangeAccButtonText()
+        {
+            if (allaccsgrid.SelectedRows.Count == 0)
+            {
+                changeacc.Text = "Deactivate";
+                return;
+            }
+
+            DataGridViewRow row = allaccsgrid.SelectedRows[0];
+            string status = row.Cells["IsActive"].Value?.ToString();
+            bool isActive = string.Equals(status, "Active", StringComparison.OrdinalIgnoreCase);
+
+            changeacc.Text = isActive ? "Deactivate" : "Activate";
+
+            changeacc.Refresh();
+        }
+
+        private void changeacc_Click(object sender, EventArgs e)
+        {
+            if (allaccsgrid.SelectedRows.Count == 0)
+            {
+                EditAccNoSelect editnoselect = new EditAccNoSelect();
+                editnoselect.ShowDialog();
+                return;
+            }
+
+            DataGridViewRow row = allaccsgrid.SelectedRows[0];
+            int userId = Convert.ToInt32(row.Cells["UserID"].Value);
+            string username = row.Cells["Username"].Value.ToString();
+            string status = row.Cells["IsActive"].Value?.ToString();
+            bool isActive = string.Equals(status, "Active", StringComparison.OrdinalIgnoreCase);
+
+            bool newStatus = !isActive;
+            string actionText = isActive ? "deactivate" : "activate";
+            string titleText = isActive ? "Confirm Deactivation" : "Confirm Activation";
+
+            DialogResult confirm = MessageBox.Show(
+                $"Are you sure you want to {actionText} the account \"{username}\"?",
+                titleText,
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            try
+            {
+                string query = "UPDATE Users SET IsActive = @IsActive WHERE UserID = @UserID";
+                SqlParameter[] parameters = new SqlParameter[]
+                {
+            new SqlParameter("@IsActive", newStatus),
+            new SqlParameter("@UserID", userId)
+                };
+
+                DB.ExecuteNonQuery(query, parameters);
+
+                MessageBox.Show(
+                    $"Account \"{username}\" has been {(newStatus ? "activated" : "deactivated")}.",
+                    "Account Status Updated",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+
+                RefreshAllGridsAfterFormClose();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating account status: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         //---------------------------------------------- LOGOUT FUNCTION -----------------------------------------------------
