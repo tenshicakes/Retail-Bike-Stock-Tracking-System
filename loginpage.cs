@@ -89,14 +89,17 @@ namespace Capstone_Montalan
 
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Please fill out all fields.", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                FilloutAllField fillout = new FilloutAllField();
+                fillout.ShowDialog();
                 return;
             }
 
            
             if (password.Length < 8)
             {
-                MessageBox.Show("Password must be at least 8 characters long.", "Invalid Password Format", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                PassTooShort tooshort = new PassTooShort();
+                tooshort.ShowDialog();
+               
                 password_txtbox.Focus();
                 return;
             }
@@ -142,7 +145,9 @@ namespace Capstone_Montalan
                                 }
                                 else
                                 {
-                                    MessageBox.Show($"Invalid Username or Password. Attempts remaining: {3 - loginAttempts}", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                    AttemptRemaining attempt = new AttemptRemaining($"Invalid Username or Password. Attempts remaining: {3 - loginAttempts}");
+                                    attempt.ShowDialog();
+                                    
                                 }
                             }
                         }

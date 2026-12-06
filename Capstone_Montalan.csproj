@@ -199,6 +199,12 @@
     <Compile Include="AddAcc.Designer.cs">
       <DependentUpon>AddAcc.cs</DependentUpon>
     </Compile>
+    <Compile Include="Custom Prompts\AttemptRemaining.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Custom Prompts\AttemptRemaining.Designer.cs">
+      <DependentUpon>AttemptRemaining.cs</DependentUpon>
+    </Compile>
     <Compile Include="Custom Prompts\AddAccEmptyField.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -284,10 +290,10 @@
     <Compile Include="EditProduct.Designer.cs">
       <DependentUpon>EditProduct.cs</DependentUpon>
     </Compile>
-    <Compile Include="EnterPass.cs">
+    <Compile Include="Custom Prompts\EnterPass.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="EnterPass.Designer.cs">
+    <Compile Include="Custom Prompts\EnterPass.Designer.cs">
       <DependentUpon>EnterPass.cs</DependentUpon>
     </Compile>
     <Compile Include="ExportForm.cs">
@@ -307,6 +313,12 @@
     </Compile>
     <Compile Include="Custom Prompts\ExportPrompt.Designer.cs">
       <DependentUpon>ExportPrompt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Custom Prompts\FilloutAllField.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Custom Prompts\FilloutAllField.Designer.cs">
+      <DependentUpon>FilloutAllField.cs</DependentUpon>
     </Compile>
     <Compile Include="GlobalVariables.cs" />
     <Compile Include="Custom Prompts\IncorrectPass.cs">
@@ -392,6 +404,9 @@
     <EmbeddedResource Include="AddAcc.resx">
       <DependentUpon>AddAcc.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Custom Prompts\AttemptRemaining.resx">
+      <DependentUpon>AttemptRemaining.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Custom Prompts\AddAccEmptyField.resx">
       <DependentUpon>AddAccEmptyField.cs</DependentUpon>
     </EmbeddedResource>
@@ -434,7 +449,7 @@
     <EmbeddedResource Include="EditProduct.resx">
       <DependentUpon>EditProduct.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="EnterPass.resx">
+    <EmbeddedResource Include="Custom Prompts\EnterPass.resx">
       <DependentUpon>EnterPass.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ExportForm.resx">
@@ -448,6 +463,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Custom Prompts\IncorrectPass.resx">
       <DependentUpon>IncorrectPass.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Custom Prompts\FilloutAllField.resx">
+      <DependentUpon>FilloutAllField.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LogInfoForm.resx">
       <DependentUpon>LogInfoForm.cs</DependentUpon>
