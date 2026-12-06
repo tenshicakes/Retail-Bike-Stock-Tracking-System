@@ -1696,7 +1696,7 @@ namespace Capstone_Montalan
 
 
         //============================
-        //ACCOUNTS ADD, EDIT, ACTIVATE/DEACTIVATE BUTTON FUNCTION
+        //ACCOUNTS ADD, EDIT, ACTIVATE/DEACTIVATE, RESET 2FA BUTTON FUNCTION
         //============================
         private void editaccbtn_Click(object sender, EventArgs e)
         {
@@ -1804,6 +1804,91 @@ namespace Capstone_Montalan
             catch (Exception ex)
             {
                 MessageBox.Show("Error updating account status: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void resetbtn_Click(object sender, EventArgs e)
+        {
+            if (allaccsgrid.SelectedRows.Count == 0)
+            {
+                EditAccNoSelect editnoselect = new EditAccNoSelect();
+                editnoselect.ShowDialog();
+                return;
+            }
+
+            DataGridViewRow row = allaccsgrid.SelectedRows[0];
+            int userId = Convert.ToInt32(row.Cells["UserID"].Value);
+            string username = row.Cells["Username"].Value?.ToString();
+
+            try
+            {
+                // Check if 2FA is currently enabled for the selected account
+                string checkQuery = "SELECT IsTwoFactorEnabled FROM Users WHERE UserID = @UserID";
+                DataTable dt = DB.GetTable(checkQuery, new SqlParameter[]
+                {
+            new SqlParameter("@UserID", userId)
+                });
+
+                bool has2FA = dt.Rows.Count > 0 &&
+                              dt.Rows[0]["IsTwoFactorEnabled"] != DBNull.Value &&
+                              Convert.ToBoolean(dt.Rows[0]["IsTwoFactorEnabled"]);
+
+                if (!has2FA)
+                {
+                    MessageBox.Show(
+                        $"Two-Factor Authentication is not currently enabled for \"{username}\".",
+                        "2FA Not Enabled",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    );
+                    return;
+                }
+
+                DialogResult confirm = MessageBox.Show(
+                    $"Are you sure you want to reset Two-Factor Authentication for \"{username}\"?\n\nThey will be able to log in using only their password until they set up 2FA again.",
+                    "Confirm 2FA Reset",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                );
+
+                if (confirm != DialogResult.Yes)
+                    return;
+
+                string resetQuery = "UPDATE Users SET IsTwoFactorEnabled = 0, TwoFactorSecret = NULL WHERE UserID = @UserID";
+                SqlParameter[] resetParams = new SqlParameter[]
+                {
+            new SqlParameter("@UserID", userId)
+                };
+
+                bool success = DB.ExecuteTransaction(
+                    new string[] { resetQuery },
+                    new SqlParameter[][] { resetParams }
+                );
+
+                if (success)
+                {
+                    MessageBox.Show(
+                        $"Two-Factor Authentication has been reset for \"{username}\".",
+                        "2FA Reset Successful",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    );
+
+                    RefreshAllGridsAfterFormClose();
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "Failed to reset 2FA. The transaction was rolled back.",
+                        "Reset Failed",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error resetting 2FA: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

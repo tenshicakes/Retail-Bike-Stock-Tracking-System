@@ -236,6 +236,7 @@
             this.resetbtn.Size = new System.Drawing.Size(159, 46);
             this.resetbtn.TabIndex = 17;
             this.resetbtn.Text = "Reset 2FA";
+            this.resetbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.resetbtn_Click);
             // 
             // changeacc
             // 

@@ -66,6 +66,7 @@ namespace Capstone_Montalan
             {
                
                 loginbtn.Text = $"Wait ({lockoutSeconds}s)";
+                loginbtn.Refresh();
             }
         }
 
