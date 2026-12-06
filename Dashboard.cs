@@ -280,6 +280,18 @@ namespace Capstone_Montalan
             return dt.Rows.Count > 0 && Convert.ToBoolean(dt.Rows[0]["IsActive"]);
         }
 
+        //==========================
+        //PROFILE DETAILS FUNCTION
+        //==========================
+        private void profiledetails_Click(object sender, EventArgs e)
+        {
+            using (ProfileDetails profileForm = new ProfileDetails())
+            {
+                profileForm.ShowDialog();
+                
+            }
+            admintext.Text = GlobalVariables.storedusername;
+        }
 
         //---------------------------------------------------- HOME SECTION -----------------------------------------------------------
 

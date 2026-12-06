@@ -284,6 +284,12 @@
     <Compile Include="EditProduct.Designer.cs">
       <DependentUpon>EditProduct.cs</DependentUpon>
     </Compile>
+    <Compile Include="EnterPass.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EnterPass.Designer.cs">
+      <DependentUpon>EnterPass.cs</DependentUpon>
+    </Compile>
     <Compile Include="ExportForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -303,6 +309,12 @@
       <DependentUpon>ExportPrompt.cs</DependentUpon>
     </Compile>
     <Compile Include="GlobalVariables.cs" />
+    <Compile Include="Custom Prompts\IncorrectPass.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Custom Prompts\IncorrectPass.Designer.cs">
+      <DependentUpon>IncorrectPass.cs</DependentUpon>
+    </Compile>
     <Compile Include="LogInfoForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -345,6 +357,18 @@
     <Compile Include="Custom Prompts\PassTooShort.Designer.cs">
       <DependentUpon>PassTooShort.cs</DependentUpon>
     </Compile>
+    <Compile Include="Custom Prompts\PasswordNotMatch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Custom Prompts\PasswordNotMatch.Designer.cs">
+      <DependentUpon>PasswordNotMatch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ProfileDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProfileDetails.Designer.cs">
+      <DependentUpon>ProfileDetails.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Custom Prompts\StockoutZeroStock.cs">
@@ -358,6 +382,12 @@
     </Compile>
     <Compile Include="Custom Prompts\TransacSuccess.Designer.cs">
       <DependentUpon>TransacSuccess.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Custom Prompts\UsernameEmpty.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Custom Prompts\UsernameEmpty.Designer.cs">
+      <DependentUpon>UsernameEmpty.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="AddAcc.resx">
       <DependentUpon>AddAcc.cs</DependentUpon>
@@ -404,6 +434,9 @@
     <EmbeddedResource Include="EditProduct.resx">
       <DependentUpon>EditProduct.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="EnterPass.resx">
+      <DependentUpon>EnterPass.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ExportForm.resx">
       <DependentUpon>ExportForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -412,6 +445,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Custom Prompts\ExportPrompt.resx">
       <DependentUpon>ExportPrompt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Custom Prompts\IncorrectPass.resx">
+      <DependentUpon>IncorrectPass.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LogInfoForm.resx">
       <DependentUpon>LogInfoForm.cs</DependentUpon>
@@ -434,6 +470,12 @@
     <EmbeddedResource Include="Custom Prompts\PassTooShort.resx">
       <DependentUpon>PassTooShort.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Custom Prompts\PasswordNotMatch.resx">
+      <DependentUpon>PasswordNotMatch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProfileDetails.resx">
+      <DependentUpon>ProfileDetails.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -449,6 +491,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Custom Prompts\TransacSuccess.resx">
       <DependentUpon>TransacSuccess.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Custom Prompts\UsernameEmpty.resx">
+      <DependentUpon>UsernameEmpty.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Capstone_Montalan_TemporaryKey.pfx" />
     <None Include="packages.config" />

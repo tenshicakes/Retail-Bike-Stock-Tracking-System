@@ -111,7 +111,7 @@
             this.materialCard1 = new ReaLTaiizor.Controls.MaterialCard();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.admintext = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.profiledetails = new System.Windows.Forms.PictureBox();
             this.btnHam = new System.Windows.Forms.PictureBox();
             this.logo = new System.Windows.Forms.PictureBox();
             this.calculator = new System.Windows.Forms.PictureBox();
@@ -170,7 +170,7 @@
             this.topbarcont.SuspendLayout();
             this.materialCard1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.profiledetails)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnHam)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.logo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.calculator)).BeginInit();
@@ -1561,7 +1561,7 @@
             this.materialCard1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.materialCard1.Controls.Add(this.pictureBox2);
             this.materialCard1.Controls.Add(this.admintext);
-            this.materialCard1.Controls.Add(this.pictureBox1);
+            this.materialCard1.Controls.Add(this.profiledetails);
             this.materialCard1.Depth = 0;
             this.materialCard1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.materialCard1.Location = new System.Drawing.Point(2, 91);
@@ -1596,15 +1596,16 @@
             this.admintext.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.admintext.Click += new System.EventHandler(this.admintext_Click);
             // 
-            // pictureBox1
+            // profiledetails
             // 
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(14, 6);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 8;
-            this.pictureBox1.TabStop = false;
+            this.profiledetails.Image = ((System.Drawing.Image)(resources.GetObject("profiledetails.Image")));
+            this.profiledetails.Location = new System.Drawing.Point(14, 6);
+            this.profiledetails.Name = "profiledetails";
+            this.profiledetails.Size = new System.Drawing.Size(32, 32);
+            this.profiledetails.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.profiledetails.TabIndex = 8;
+            this.profiledetails.TabStop = false;
+            this.profiledetails.Click += new System.EventHandler(this.profiledetails_Click);
             // 
             // btnHam
             // 
@@ -1936,7 +1937,7 @@
             this.materialCard1.ResumeLayout(false);
             this.materialCard1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.profiledetails)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnHam)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.logo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.calculator)).EndInit();
@@ -2054,7 +2055,7 @@
         private ReaLTaiizor.Controls.FoxButton editproductbtn;
         private ReaLTaiizor.Controls.MaterialCard timecont;
         private ReaLTaiizor.Controls.FoxBigLabel timetext;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox profiledetails;
         private System.Windows.Forms.PictureBox pictureBox2;
         private ReaLTaiizor.Controls.FoxButton addproductsbtn;
         private ReaLTaiizor.Controls.FoxButton changeacc;
