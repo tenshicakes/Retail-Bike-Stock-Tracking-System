@@ -94,12 +94,10 @@ namespace Capstone_Montalan
                 return;
             }
 
-           
             if (password.Length < 8)
             {
                 PassTooShort tooshort = new PassTooShort();
                 tooshort.ShowDialog();
-               
                 password_txtbox.Focus();
                 return;
             }
@@ -112,12 +110,11 @@ namespace Capstone_Montalan
                 {
                     conn.Open();
 
-                    string query = "SELECT UserID, Role FROM Users WHERE Username = @user AND Password = @pass AND IsActive = 1";
+                    string query = "SELECT UserID, Role, IsTwoFactorEnabled, TwoFactorSecret FROM Users WHERE Username = @user AND Password = @pass AND IsActive = 1";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@user", username);
-                        
                         cmd.Parameters.AddWithValue("@pass", HashPassword(password));
 
                         using (SqlDataReader reader = cmd.ExecuteReader())
@@ -126,6 +123,29 @@ namespace Capstone_Montalan
                             {
                                 int userID = Convert.ToInt32(reader["UserID"]);
                                 string userRole = reader["Role"].ToString();
+                                bool is2FAEnabled = reader["IsTwoFactorEnabled"] != DBNull.Value && Convert.ToBoolean(reader["IsTwoFactorEnabled"]);
+                                string twoFactorSecret = reader["TwoFactorSecret"]?.ToString();
+
+                                if (is2FAEnabled && !string.IsNullOrEmpty(twoFactorSecret))
+                                {
+                                    using (Verify2FA verifyForm = new Verify2FA(username, twoFactorSecret, loginAttempts))
+                                    {
+                                        DialogResult result = verifyForm.ShowDialog();
+
+                                        if (result == DialogResult.Abort)
+                                        {
+                                            StartLockout();
+                                            return;
+                                        }
+
+                                        if (result != DialogResult.OK)
+                                        {
+                                            // User closed/canceled the 2FA prompt without verifying
+                                            return;
+                                        }
+                                    }
+                                }
+
                                 loginAttempts = 0;
 
                                 GlobalVariables.storeduserid = userID;
@@ -147,7 +167,6 @@ namespace Capstone_Montalan
                                 {
                                     AttemptRemaining attempt = new AttemptRemaining($"Invalid Username or Password. Attempts remaining: {3 - loginAttempts}");
                                     attempt.ShowDialog();
-                                    
                                 }
                             }
                         }
