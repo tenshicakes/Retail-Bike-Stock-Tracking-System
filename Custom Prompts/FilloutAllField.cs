@@ -26,5 +26,10 @@ namespace Capstone_Montalan
         {
 
         }
+
+        private void FilloutAllField_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

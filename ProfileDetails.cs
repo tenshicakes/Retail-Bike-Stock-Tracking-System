@@ -24,6 +24,7 @@ namespace Capstone_Montalan
             InitializeComponent();
 
             usernametxt.Text = GlobalVariables.storedusername;
+            usernametxt.Enabled = !IsBackupAdmin();
 
             currentpasstxt.Text = "";
             changepasstxt.Text = "";
@@ -33,9 +34,8 @@ namespace Capstone_Montalan
             changepasstxt.UseSystemPasswordChar = true;
             confirmpasstxt.UseSystemPasswordChar = true;
 
-            
             qrcode.SizeMode = PictureBoxSizeMode.Zoom;
-            
+
             ConfigureSixDigitInput(verifycodetxt);
             ResetTwoFactorSetupUI();
         }
@@ -43,7 +43,17 @@ namespace Capstone_Montalan
         private void ProfileDetails_Load(object sender, EventArgs e)
         {
             usernametxt.Text = GlobalVariables.storedusername;
+            usernametxt.Enabled = !IsBackupAdmin();
             LoadTwoFactorStatus();
+        }
+
+        private bool IsBackupAdmin()
+        {
+            return string.Equals(
+                (GlobalVariables.storedusername ?? string.Empty).Trim(),
+                "admin-backup",
+                StringComparison.OrdinalIgnoreCase
+            );
         }
 
         private void LoadTwoFactorStatus()
@@ -140,14 +150,19 @@ namespace Capstone_Montalan
 
         private void savebtn_Click(object sender, EventArgs e)
         {
-            string newUsername = usernametxt.Text.Trim();
+            bool isBackupAdmin = IsBackupAdmin();
+            string originalUsername = (GlobalVariables.storedusername ?? string.Empty).Trim();
+            string newUsername = isBackupAdmin ? originalUsername : usernametxt.Text.Trim();
             string currentPassword = currentpasstxt.Text.Trim();
             string newPassword = changepasstxt.Text.Trim();
             string confirmPassword = confirmpasstxt.Text.Trim();
 
-            string originalUsername = (GlobalVariables.storedusername ?? string.Empty).Trim();
+            if (isBackupAdmin)
+            {
+                usernametxt.Text = originalUsername;
+            }
 
-            bool isUsernameChanged = !string.Equals(newUsername, originalUsername, StringComparison.Ordinal);
+            bool isUsernameChanged = !isBackupAdmin && !string.Equals(newUsername, originalUsername, StringComparison.Ordinal);
             bool isPasswordChanged = !string.IsNullOrEmpty(newPassword) || !string.IsNullOrEmpty(confirmPassword);
 
             if (!isUsernameChanged && !isPasswordChanged)

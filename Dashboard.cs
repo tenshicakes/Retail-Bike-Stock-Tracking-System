@@ -1656,7 +1656,7 @@ namespace Capstone_Montalan
         //ACCOUNTS GRID DESIGN
         //========================
 
-        
+
         private void LoadAccsToAllAccsGrid()
         {
             if (!currentUserRole.Equals("Admin", StringComparison.OrdinalIgnoreCase))
@@ -1668,17 +1668,22 @@ namespace Capstone_Montalan
             try
             {
                 string query = @"SELECT 
-                            UserID, 
-                            Username, 
-                            Role, 
-                            CASE 
-                                WHEN IsActive = 1 THEN 'Active'
-                                ELSE 'Deactivated'
-                            END AS IsActive
-                         FROM Users 
-                         WHERE Role <> 'Admin'";
+                    UserID, 
+                    Username, 
+                    Role, 
+                    CASE 
+                        WHEN IsActive = 1 THEN 'Active'
+                        ELSE 'Deactivated'
+                    END AS IsActive
+                 FROM Users 
+                 WHERE UserID <> @CurrentUserID";
 
-                DataTable dt = DB.GetTable(query);
+                SqlParameter[] parameters = new SqlParameter[]
+                {
+            new SqlParameter("@CurrentUserID", GlobalVariables.storeduserid)
+                };
+
+                DataTable dt = DB.GetTable(query, parameters);
                 allaccsgrid.DataSource = dt;
 
                 if (allaccsgrid.Columns.Count > 0)
@@ -1698,8 +1703,6 @@ namespace Capstone_Montalan
             {
                 MessageBox.Show("Error loading accounts: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-            
         }
 
 
@@ -1797,9 +1800,33 @@ namespace Capstone_Montalan
 
             DataGridViewRow row = allaccsgrid.SelectedRows[0];
             int userId = Convert.ToInt32(row.Cells["UserID"].Value);
-            string username = row.Cells["Username"].Value.ToString();
+            string username = row.Cells["Username"].Value?.ToString();
+            string role = row.Cells["Role"].Value?.ToString();
             string status = row.Cells["IsActive"].Value?.ToString();
             bool isActive = string.Equals(status, "Active", StringComparison.OrdinalIgnoreCase);
+
+            bool isTargetBackupAdmin = string.Equals(username, "admin-backup", StringComparison.OrdinalIgnoreCase);
+            bool isCurrentBackupAdmin = string.Equals(GlobalVariables.storedusername, "admin-backup", StringComparison.OrdinalIgnoreCase);
+            bool isTargetAdmin = string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
+
+            
+            if (isActive)
+            {
+                if (isTargetBackupAdmin)
+                {
+                    
+                    CannotDeactAdmin cannotdeactadmin = new CannotDeactAdmin();
+                    cannotdeactadmin.ShowDialog(); 
+                    return;
+                }
+
+                if (isCurrentBackupAdmin && isTargetAdmin)
+                {
+                    CannotDeactAdmin cannotdeactadmin = new CannotDeactAdmin();
+                    cannotdeactadmin.ShowDialog();
+                    return;
+                }
+            }
 
             bool newStatus = !isActive;
             string actionText = isActive ? "deactivate" : "activate";
@@ -1824,16 +1851,31 @@ namespace Capstone_Montalan
             new SqlParameter("@UserID", userId)
                 };
 
-                DB.ExecuteNonQuery(query, parameters);
-
-                MessageBox.Show(
-                    $"Account \"{username}\" has been {(newStatus ? "activated" : "deactivated")}.",
-                    "Account Status Updated",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
+                bool success = DB.ExecuteTransaction(
+                    new string[] { query },
+                    new SqlParameter[][] { parameters }
                 );
 
-                RefreshAllGridsAfterFormClose();
+                if (success)
+                {
+                    MessageBox.Show(
+                        $"Account \"{username}\" has been {(newStatus ? "activated" : "deactivated")}.",
+                        "Account Status Updated",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    );
+
+                    RefreshAllGridsAfterFormClose();
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "Failed to update account status. The transaction was rolled back.",
+                        "Update Failed",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
+                }
             }
             catch (Exception ex)
             {
@@ -1856,7 +1898,7 @@ namespace Capstone_Montalan
 
             try
             {
-                // Check if 2FA is currently enabled for the selected account
+          
                 string checkQuery = "SELECT IsTwoFactorEnabled FROM Users WHERE UserID = @UserID";
                 DataTable dt = DB.GetTable(checkQuery, new SqlParameter[]
                 {

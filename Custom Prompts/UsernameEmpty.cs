@@ -21,10 +21,5 @@ namespace Capstone_Montalan
         {
             this.Close();
         }
-
-        private void messagelbl_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }
