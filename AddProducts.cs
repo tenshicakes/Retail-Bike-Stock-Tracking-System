@@ -258,7 +258,8 @@ namespace Capstone_Montalan
                 string.IsNullOrWhiteSpace(category) ||
                 string.IsNullOrWhiteSpace(subCategory))
             {
-                MessageBox.Show("Please fill out all fields before adding the product.", "Missing Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                FilloutAllField allfield = new FilloutAllField();
+                allfield.ShowDialog();
                 return;
             }
 
