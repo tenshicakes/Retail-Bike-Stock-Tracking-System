@@ -81,7 +81,7 @@
             this.MinimumSize = new System.Drawing.Size(343, 128);
             this.Name = "FilloutAllField";
             this.ShowIcon = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.FilloutAllField_Load);
             this.ResumeLayout(false);
 

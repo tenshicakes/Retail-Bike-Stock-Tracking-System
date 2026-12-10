@@ -208,10 +208,10 @@
     <Compile Include="AddAcc.Designer.cs">
       <DependentUpon>AddAcc.cs</DependentUpon>
     </Compile>
-    <Compile Include="AddCode.cs">
+    <Compile Include="Custom Prompts\AddCode.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AddCode.Designer.cs">
+    <Compile Include="Custom Prompts\AddCode.Designer.cs">
       <DependentUpon>AddCode.cs</DependentUpon>
     </Compile>
     <Compile Include="Custom Prompts\CurrentPassIncorrect.cs">
@@ -335,10 +335,10 @@
     <Compile Include="Custom Prompts\EnterPass.Designer.cs">
       <DependentUpon>EnterPass.cs</DependentUpon>
     </Compile>
-    <Compile Include="EnterPassBefore2FA.cs">
+    <Compile Include="Custom Prompts\EnterPassBefore2FA.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="EnterPassBefore2FA.Designer.cs">
+    <Compile Include="Custom Prompts\EnterPassBefore2FA.Designer.cs">
       <DependentUpon>EnterPassBefore2FA.cs</DependentUpon>
     </Compile>
     <Compile Include="ExportForm.cs">
@@ -452,10 +452,10 @@
     <Compile Include="Custom Prompts\UsernameEmpty.Designer.cs">
       <DependentUpon>UsernameEmpty.cs</DependentUpon>
     </Compile>
-    <Compile Include="TwoFADisabled.cs">
+    <Compile Include="Custom Prompts\TwoFADisabled.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="TwoFADisabled.Designer.cs">
+    <Compile Include="Custom Prompts\TwoFADisabled.Designer.cs">
       <DependentUpon>TwoFADisabled.cs</DependentUpon>
     </Compile>
     <Compile Include="Verify2FA.cs">
@@ -464,16 +464,16 @@
     <Compile Include="Verify2FA.Designer.cs">
       <DependentUpon>Verify2FA.cs</DependentUpon>
     </Compile>
-    <Compile Include="WrongCode.cs">
+    <Compile Include="Custom Prompts\WrongCode.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="WrongCode.Designer.cs">
+    <Compile Include="Custom Prompts\WrongCode.Designer.cs">
       <DependentUpon>WrongCode.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="AddAcc.resx">
       <DependentUpon>AddAcc.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="AddCode.resx">
+    <EmbeddedResource Include="Custom Prompts\AddCode.resx">
       <DependentUpon>AddCode.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Custom Prompts\CurrentPassIncorrect.resx">
@@ -536,7 +536,7 @@
     <EmbeddedResource Include="Custom Prompts\EnterPass.resx">
       <DependentUpon>EnterPass.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="EnterPassBefore2FA.resx">
+    <EmbeddedResource Include="Custom Prompts\EnterPassBefore2FA.resx">
       <DependentUpon>EnterPassBefore2FA.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ExportForm.resx">
@@ -603,13 +603,13 @@
     <EmbeddedResource Include="Custom Prompts\UsernameEmpty.resx">
       <DependentUpon>UsernameEmpty.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="TwoFADisabled.resx">
+    <EmbeddedResource Include="Custom Prompts\TwoFADisabled.resx">
       <DependentUpon>TwoFADisabled.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Verify2FA.resx">
       <DependentUpon>Verify2FA.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="WrongCode.resx">
+    <EmbeddedResource Include="Custom Prompts\WrongCode.resx">
       <DependentUpon>WrongCode.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Capstone_Montalan_TemporaryKey.pfx" />
