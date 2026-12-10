@@ -40,6 +40,8 @@
             this.cancelbtn = new ReaLTaiizor.Controls.FoxButton();
             this.savebtn = new ReaLTaiizor.Controls.FoxButton();
             this.container2fa = new ReaLTaiizor.Controls.MaterialCard();
+            this.materialCard1 = new ReaLTaiizor.Controls.MaterialCard();
+            this.manualcopytxt = new System.Windows.Forms.Label();
             this.foxBigLabel9 = new ReaLTaiizor.Controls.FoxBigLabel();
             this.foxBigLabel8 = new ReaLTaiizor.Controls.FoxBigLabel();
             this.copybtn = new ReaLTaiizor.Controls.FoxButton();
@@ -50,11 +52,9 @@
             this.qrcode = new System.Windows.Forms.PictureBox();
             this.enable2fa = new ReaLTaiizor.Controls.FoxButton();
             this.label2fa = new ReaLTaiizor.Controls.FoxBigLabel();
-            this.materialCard1 = new ReaLTaiizor.Controls.MaterialCard();
-            this.manualcopytxt = new System.Windows.Forms.Label();
             this.container2fa.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.qrcode)).BeginInit();
             this.materialCard1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.qrcode)).BeginInit();
             this.SuspendLayout();
             // 
             // usernametxt
@@ -262,6 +262,30 @@
             this.container2fa.Size = new System.Drawing.Size(395, 549);
             this.container2fa.TabIndex = 41;
             // 
+            // materialCard1
+            // 
+            this.materialCard1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.materialCard1.Controls.Add(this.manualcopytxt);
+            this.materialCard1.Depth = 0;
+            this.materialCard1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.materialCard1.Location = new System.Drawing.Point(19, 325);
+            this.materialCard1.Margin = new System.Windows.Forms.Padding(14);
+            this.materialCard1.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
+            this.materialCard1.Name = "materialCard1";
+            this.materialCard1.Padding = new System.Windows.Forms.Padding(14);
+            this.materialCard1.Size = new System.Drawing.Size(361, 38);
+            this.materialCard1.TabIndex = 49;
+            // 
+            // manualcopytxt
+            // 
+            this.manualcopytxt.Font = new System.Drawing.Font("Segoe UI Emoji", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.manualcopytxt.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.manualcopytxt.Location = new System.Drawing.Point(5, 7);
+            this.manualcopytxt.Name = "manualcopytxt";
+            this.manualcopytxt.Size = new System.Drawing.Size(352, 23);
+            this.manualcopytxt.TabIndex = 0;
+            this.manualcopytxt.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // foxBigLabel9
             // 
             this.foxBigLabel9.BackColor = System.Drawing.Color.Transparent;
@@ -433,30 +457,6 @@
             this.label2fa.TabIndex = 43;
             this.label2fa.Text = "2FA is disabled.";
             // 
-            // materialCard1
-            // 
-            this.materialCard1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.materialCard1.Controls.Add(this.manualcopytxt);
-            this.materialCard1.Depth = 0;
-            this.materialCard1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.materialCard1.Location = new System.Drawing.Point(19, 325);
-            this.materialCard1.Margin = new System.Windows.Forms.Padding(14);
-            this.materialCard1.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
-            this.materialCard1.Name = "materialCard1";
-            this.materialCard1.Padding = new System.Windows.Forms.Padding(14);
-            this.materialCard1.Size = new System.Drawing.Size(361, 38);
-            this.materialCard1.TabIndex = 49;
-            // 
-            // manualcopytxt
-            // 
-            this.manualcopytxt.Font = new System.Drawing.Font("Segoe UI Emoji", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.manualcopytxt.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.manualcopytxt.Location = new System.Drawing.Point(5, 7);
-            this.manualcopytxt.Name = "manualcopytxt";
-            this.manualcopytxt.Size = new System.Drawing.Size(352, 23);
-            this.manualcopytxt.TabIndex = 0;
-            this.manualcopytxt.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
             // ProfileDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -486,8 +486,8 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.ProfileDetails_Load);
             this.container2fa.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.qrcode)).EndInit();
             this.materialCard1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.qrcode)).EndInit();
             this.ResumeLayout(false);
 
         }

@@ -420,9 +420,49 @@ namespace Capstone_Montalan
                 );
             }
 
-            LogInfoForm logForm = new LogInfoForm(selectedItems, action);
-            logForm.ShowDialog();
-            RefreshAllGridsAfterFormClose();
+            LaunchOrAppendLogInfoForm(selectedItems, action);
+        }
+
+        private LogInfoForm _activeLogForm = null;
+
+        private void LaunchOrAppendLogInfoForm(DataTable selectedItems, string action)
+        {
+            if (_activeLogForm != null && !_activeLogForm.IsDisposed)
+            {
+                if (!string.Equals(_activeLogForm.CurrentAction, action, StringComparison.OrdinalIgnoreCase))
+                {
+                    MessageBox.Show(
+                        $"A {_activeLogForm.CurrentAction} window is already open. Please submit or cancel it before starting a {action} transaction.",
+                        "Active Transaction in Progress",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+
+                    if (_activeLogForm.WindowState == FormWindowState.Minimized)
+                        _activeLogForm.WindowState = FormWindowState.Normal;
+
+                    _activeLogForm.BringToFront();
+                    _activeLogForm.Activate();
+                    return;
+                }
+
+                _activeLogForm.AddItems(selectedItems);
+
+                if (_activeLogForm.WindowState == FormWindowState.Minimized)
+                    _activeLogForm.WindowState = FormWindowState.Normal;
+
+                _activeLogForm.BringToFront();
+                _activeLogForm.Activate();
+                return;
+            }
+
+            _activeLogForm = new LogInfoForm(selectedItems, action);
+            _activeLogForm.FormClosed += (s, args) =>
+            {
+                _activeLogForm = null;
+                RefreshAllGridsAfterFormClose();
+            };
+            _activeLogForm.Show(this);
         }
 
 
@@ -779,9 +819,7 @@ namespace Capstone_Montalan
                 );
             }
 
-            LogInfoForm logForm = new LogInfoForm(selectedItems, action);
-            logForm.ShowDialog();
-            RefreshAllGridsAfterFormClose();
+            LaunchOrAppendLogInfoForm(selectedItems, action);
         }
 
         //==========================
@@ -1048,9 +1086,7 @@ namespace Capstone_Montalan
                 );
             }
 
-            LogInfoForm logForm = new LogInfoForm(selectedItems, action);
-            logForm.ShowDialog();
-            RefreshAllGridsAfterFormClose();
+            LaunchOrAppendLogInfoForm(selectedItems, action);
         }
 
 
@@ -1189,9 +1225,7 @@ namespace Capstone_Montalan
                 );
             }
 
-            LogInfoForm logForm = new LogInfoForm(selectedItems, action);
-            logForm.ShowDialog();
-            RefreshAllGridsAfterFormClose();
+            LaunchOrAppendLogInfoForm(selectedItems, action);
         }
 
 

@@ -38,6 +38,7 @@
             this.logformgrid = new System.Windows.Forms.DataGridView();
             this.indicator = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.deleterow = new ReaLTaiizor.Controls.FoxButton();
             this.foxBigLabel2 = new ReaLTaiizor.Controls.FoxBigLabel();
             this.foxBigLabel1 = new ReaLTaiizor.Controls.FoxBigLabel();
             this.actiontype = new ReaLTaiizor.Controls.FoxLabel();
@@ -82,7 +83,6 @@
             this.LogInforForm.Text = "Log Information Form";
             this.LogInforForm.TransparencyKey = System.Drawing.Color.Fuchsia;
             this.LogInforForm.Transparent = false;
-            this.LogInforForm.Click += new System.EventHandler(this.LogInforForm_Click);
             // 
             // total
             // 
@@ -182,9 +182,9 @@
             this.logformgrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
             this.logformgrid.Size = new System.Drawing.Size(726, 195);
             this.logformgrid.TabIndex = 0;
-            this.logformgrid.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.logformgrid_CellContentClick);
             this.logformgrid.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.logformgrid_CellValueChanged);
             this.logformgrid.CurrentCellDirtyStateChanged += new System.EventHandler(this.logformgrid_CurrentCellDirtyStateChanged);
+            this.logformgrid.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.logformgrid_DataError);
             this.logformgrid.EditingControlShowing += new System.Windows.Forms.DataGridViewEditingControlShowingEventHandler(this.logformgrid_EditingControlShowing);
             // 
             // indicator
@@ -202,6 +202,7 @@
             this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.panel1.Controls.Add(this.deleterow);
             this.panel1.Controls.Add(this.foxBigLabel2);
             this.panel1.Controls.Add(this.foxBigLabel1);
             this.panel1.Controls.Add(this.actiontype);
@@ -217,6 +218,27 @@
             this.panel1.Size = new System.Drawing.Size(750, 318);
             this.panel1.TabIndex = 15;
             // 
+            // deleterow
+            // 
+            this.deleterow.BackColor = System.Drawing.Color.Transparent;
+            this.deleterow.BaseColor = System.Drawing.Color.White;
+            this.deleterow.BorderColor = System.Drawing.Color.Transparent;
+            this.deleterow.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.deleterow.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.deleterow.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.deleterow.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.deleterow.DownColor = System.Drawing.Color.Silver;
+            this.deleterow.EnabledCalc = true;
+            this.deleterow.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.deleterow.ForeColor = System.Drawing.Color.Firebrick;
+            this.deleterow.Location = new System.Drawing.Point(617, 275);
+            this.deleterow.Name = "deleterow";
+            this.deleterow.OverColor = System.Drawing.Color.White;
+            this.deleterow.Size = new System.Drawing.Size(121, 37);
+            this.deleterow.TabIndex = 16;
+            this.deleterow.Text = "Remove";
+            this.deleterow.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.deleterow_Click);
+            // 
             // foxBigLabel2
             // 
             this.foxBigLabel2.BackColor = System.Drawing.Color.Transparent;
@@ -230,7 +252,6 @@
             this.foxBigLabel2.Size = new System.Drawing.Size(367, 24);
             this.foxBigLabel2.TabIndex = 16;
             this.foxBigLabel2.Text = "Enter the quantity of the item in the \"Quantity\" field.";
-            this.foxBigLabel2.Click += new System.EventHandler(this.foxBigLabel2_Click);
             // 
             // foxBigLabel1
             // 
@@ -269,7 +290,6 @@
             this.actionlabel.Size = new System.Drawing.Size(122, 26);
             this.actionlabel.TabIndex = 1;
             this.actionlabel.Text = "Action Type:";
-            this.actionlabel.Click += new System.EventHandler(this.actionlabel_Click);
             // 
             // userlabel
             // 
@@ -294,7 +314,6 @@
             this.datetimelabel.Size = new System.Drawing.Size(122, 26);
             this.datetimelabel.TabIndex = 3;
             this.datetimelabel.Text = "Date & Time:";
-            this.datetimelabel.Click += new System.EventHandler(this.datetimelabel_Click);
             // 
             // description
             // 
@@ -336,7 +355,6 @@
             this.descriptionlabel.Size = new System.Drawing.Size(122, 26);
             this.descriptionlabel.TabIndex = 7;
             this.descriptionlabel.Text = "Description:";
-            this.descriptionlabel.Click += new System.EventHandler(this.descriptionlabel_Click);
             // 
             // userorname
             // 
@@ -391,5 +409,6 @@
         private System.Windows.Forms.Panel panel1;
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel1;
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel2;
+        private ReaLTaiizor.Controls.FoxButton deleterow;
     }
 }
