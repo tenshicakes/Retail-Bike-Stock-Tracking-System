@@ -253,7 +253,8 @@ namespace Capstone_Montalan
 
                     if (checkDt.Rows.Count > 0 && Convert.ToInt32(checkDt.Rows[0][0]) > 0)
                     {
-                        MessageBox.Show("That username is already taken. Please choose another one.", "Duplicate Username", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        AddAccSameName samename = new AddAccSameName();
+                        samename.ShowDialog();
                         usernametxt.Focus();
                         return;
                     }

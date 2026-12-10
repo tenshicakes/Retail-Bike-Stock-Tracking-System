@@ -420,6 +420,12 @@
     <Compile Include="Custom Prompts\PasswordNotMatch.Designer.cs">
       <DependentUpon>PasswordNotMatch.cs</DependentUpon>
     </Compile>
+    <Compile Include="ProductAdded.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProductAdded.Designer.cs">
+      <DependentUpon>ProductAdded.cs</DependentUpon>
+    </Compile>
     <Compile Include="ProfileDetails.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -577,6 +583,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Custom Prompts\PasswordNotMatch.resx">
       <DependentUpon>PasswordNotMatch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProductAdded.resx">
+      <DependentUpon>ProductAdded.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ProfileDetails.resx">
       <DependentUpon>ProfileDetails.cs</DependentUpon>

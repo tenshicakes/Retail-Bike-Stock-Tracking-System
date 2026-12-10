@@ -325,7 +325,8 @@ namespace Capstone_Montalan
 
                 if (success)
                 {
-                    MessageBox.Show("Product added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ProductAdded prodadd = new ProductAdded();
+                    prodadd.ShowDialog();
                     this.Close();
                 }
                 else
