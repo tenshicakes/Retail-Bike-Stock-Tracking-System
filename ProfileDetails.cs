@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Capstone_Montalan.Custom_Prompts;
 using OtpNet;
 using QRCoder;
 using ReaLTaiizor.Controls;
@@ -173,14 +174,16 @@ namespace Capstone_Montalan
 
             if (string.IsNullOrEmpty(newUsername))
             {
-                MessageBox.Show("Username cannot be empty.", "Missing Username", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                UsernameEmpty userempty = new UsernameEmpty();
+                userempty.ShowDialog();
                 usernametxt.Focus();
                 return;
             }
 
             if (string.IsNullOrEmpty(currentPassword))
             {
-                MessageBox.Show("Please enter your current password to save changes.", "Current Password Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                EnterPass enterpass = new EnterPass();
+                enterpass.ShowDialog();
                 currentpasstxt.Focus();
                 return;
             }
@@ -189,14 +192,16 @@ namespace Capstone_Montalan
             {
                 if (newPassword.Length < 8)
                 {
-                    MessageBox.Show("New password must be at least 8 characters long.", "Weak Password", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    PassTooShort tooshort = new PassTooShort();
+                    tooshort.ShowDialog();
                     changepasstxt.Focus();
                     return;
                 }
 
                 if (newPassword != confirmPassword)
                 {
-                    MessageBox.Show("New password and confirmation password do not match.", "Password Mismatch", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    PasswordNotMatch passnotmatch = new PasswordNotMatch();
+                    passnotmatch.ShowDialog();
                     confirmpasstxt.Focus();
                     return;
                 }
@@ -221,7 +226,8 @@ namespace Capstone_Montalan
 
                 if (!string.Equals(storedHash, enteredCurrentHash, StringComparison.OrdinalIgnoreCase))
                 {
-                    MessageBox.Show("Current password is incorrect.", "Authentication Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    CurrentPassIncorrect currentpass = new CurrentPassIncorrect();
+                    currentpass.ShowDialog();
                     currentpasstxt.Focus();
                     return;
                 }
@@ -289,8 +295,10 @@ namespace Capstone_Montalan
                     changepasstxt.Text = "";
                     confirmpasstxt.Text = "";
 
-                    MessageBox.Show("Profile details updated successfully.", "Profile Updated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ProfileUdpated profileupdated = new ProfileUdpated();
+                    profileupdated.ShowDialog();
                 }
+
                 else
                 {
                     MessageBox.Show("Failed to update profile details. The transaction was rolled back.", "Update Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -363,7 +371,8 @@ namespace Capstone_Montalan
                 string currentPassword = currentpasstxt.Text.Trim();
                 if (string.IsNullOrEmpty(currentPassword))
                 {
-                    MessageBox.Show("Please enter your current password in the Current Password box on the left before disabling 2FA.", "Current Password Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    EnterPassBefore2FA before2fa = new EnterPassBefore2FA();
+                    before2fa.ShowDialog();
                     currentpasstxt.Focus();
                     return;
                 }
@@ -389,7 +398,8 @@ namespace Capstone_Montalan
                     if (authDt.Rows.Count == 0 ||
                         !string.Equals(authDt.Rows[0]["Password"].ToString(), ComputeSha256Hash(currentPassword), StringComparison.OrdinalIgnoreCase))
                     {
-                        MessageBox.Show("Current password is incorrect.", "Authentication Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        CurrentPassIncorrect currentpass = new CurrentPassIncorrect();
+                        currentpass.ShowDialog();
                         currentpasstxt.Focus();
                         return;
                     }
@@ -414,8 +424,9 @@ namespace Capstone_Montalan
 
                         ResetTwoFactorSetupUI();
 
-                        MessageBox.Show("Two-Factor Authentication has been disabled.", "2FA Disabled", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        
+                        TwoFADisabled factordisabled = new TwoFADisabled();
+                        factordisabled.ShowDialog();
+
                         label2fa.Refresh(); 
                         enable2fa.Refresh();
                     }
@@ -464,7 +475,8 @@ namespace Capstone_Montalan
             string code = verifycodetxt.Text.Trim();
             if (code.Length != 6)
             {
-                MessageBox.Show("Please enter the 6-digit code from Microsoft Authenticator.", "Invalid Code Length", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                AddCode addcode = new AddCode();
+                addcode.ShowDialog();
                 verifycodetxt.Focus();
                 return;
             }
@@ -477,7 +489,8 @@ namespace Capstone_Montalan
                 bool isValid = totp.VerifyTotp(code, out long _, new VerificationWindow(previous: 1, future: 1));
                 if (!isValid)
                 {
-                    MessageBox.Show("The 6-digit code is incorrect or expired. Please check your Authenticator app and try again.", "Verification Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    WrongCode wrongcode = new WrongCode();
+                    wrongcode.ShowDialog();
                     verifycodetxt.Text = string.Empty;
                     verifycodetxt.Focus();
                     return;
@@ -502,7 +515,8 @@ namespace Capstone_Montalan
                     ResetTwoFactorSetupUI();
                     label2fa.Text = "2FA is enabled";
 
-                    MessageBox.Show("Two-Factor Authentication is now active!", "2FA Enabled", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    TwoFAEnabled faenabled = new TwoFAEnabled();
+                    faenabled.ShowDialog();
                     label2fa.Refresh();
                     enable2fa.Refresh();
                 }
