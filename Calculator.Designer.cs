@@ -610,7 +610,7 @@
             this.foxBigLabel2.Name = "foxBigLabel2";
             this.foxBigLabel2.Size = new System.Drawing.Size(492, 34);
             this.foxBigLabel2.TabIndex = 4;
-            this.foxBigLabel2.Text = "What is this...a calculator?";
+            this.foxBigLabel2.Text = "Integrated Calculator";
             // 
             // Calculator
             // 

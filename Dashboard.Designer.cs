@@ -136,6 +136,8 @@
             this.button1 = new System.Windows.Forms.Button();
             this.panel9 = new System.Windows.Forms.Panel();
             this.panel10 = new System.Windows.Forms.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.main_cont.SuspendLayout();
             this.accountscont.SuspendLayout();
             this.materialCard2.SuspendLayout();
@@ -183,15 +185,17 @@
             this.panel6.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.SuspendLayout();
             // 
             // main_cont
             // 
             this.main_cont.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.main_cont.Controls.Add(this.logscont);
             this.main_cont.Controls.Add(this.homecont);
             this.main_cont.Controls.Add(this.accountscont);
             this.main_cont.Controls.Add(this.searchcont);
-            this.main_cont.Controls.Add(this.logscont);
             this.main_cont.Controls.Add(this.lowcont);
             this.main_cont.Controls.Add(this.nocont);
             this.main_cont.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -731,6 +735,7 @@
             this.timecont.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.timecont.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.timecont.Controls.Add(this.pictureBox1);
             this.timecont.Controls.Add(this.timetext);
             this.timecont.Depth = 0;
             this.timecont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
@@ -745,14 +750,13 @@
             // 
             // timetext
             // 
-            this.timetext.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.timetext.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.timetext.BackColor = System.Drawing.Color.White;
             this.timetext.Font = new System.Drawing.Font("Segoe UI", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.timetext.ForeColor = System.Drawing.Color.Black;
             this.timetext.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.timetext.LineColor = System.Drawing.Color.Transparent;
-            this.timetext.Location = new System.Drawing.Point(42, 30);
+            this.timetext.Location = new System.Drawing.Point(94, 35);
             this.timetext.Margin = new System.Windows.Forms.Padding(10);
             this.timetext.Name = "timetext";
             this.timetext.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -765,6 +769,7 @@
             this.datecont.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.datecont.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.datecont.Controls.Add(this.pictureBox3);
             this.datecont.Controls.Add(this.datetext);
             this.datecont.Depth = 0;
             this.datecont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
@@ -779,18 +784,17 @@
             // 
             // datetext
             // 
-            this.datetext.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.datetext.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.datetext.BackColor = System.Drawing.Color.White;
-            this.datetext.Font = new System.Drawing.Font("Segoe UI", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.datetext.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.datetext.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.datetext.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.datetext.LineColor = System.Drawing.Color.Transparent;
-            this.datetext.Location = new System.Drawing.Point(42, 30);
+            this.datetext.Location = new System.Drawing.Point(95, 36);
             this.datetext.Name = "datetext";
             this.datetext.Padding = new System.Windows.Forms.Padding(10);
             this.datetext.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.datetext.Size = new System.Drawing.Size(257, 53);
+            this.datetext.Size = new System.Drawing.Size(227, 46);
             this.datetext.TabIndex = 1;
             this.datetext.Text = "MM/DD/YYYY";
             // 
@@ -1241,7 +1245,7 @@
             this.exportbtn.EnabledCalc = true;
             this.exportbtn.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
             this.exportbtn.ForeColor = System.Drawing.Color.White;
-            this.exportbtn.Location = new System.Drawing.Point(529, 620);
+            this.exportbtn.Location = new System.Drawing.Point(529, 600);
             this.exportbtn.Name = "exportbtn";
             this.exportbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.exportbtn.Size = new System.Drawing.Size(162, 56);
@@ -1265,7 +1269,7 @@
             this.clearbtn.EnabledCalc = true;
             this.clearbtn.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
             this.clearbtn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.clearbtn.Location = new System.Drawing.Point(359, 620);
+            this.clearbtn.Location = new System.Drawing.Point(361, 600);
             this.clearbtn.Name = "clearbtn";
             this.clearbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.clearbtn.Size = new System.Drawing.Size(162, 56);
@@ -1303,7 +1307,8 @@
             // 
             // logslist
             // 
-            this.logslist.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.logslist.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.logslist.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.logslist.Controls.Add(this.logsgrid);
@@ -1314,7 +1319,7 @@
             this.logslist.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.logslist.Name = "logslist";
             this.logslist.Padding = new System.Windows.Forms.Padding(14);
-            this.logslist.Size = new System.Drawing.Size(682, 298);
+            this.logslist.Size = new System.Drawing.Size(682, 339);
             this.logslist.TabIndex = 0;
             // 
             // logsgrid
@@ -1333,7 +1338,7 @@
             this.logsgrid.ReadOnly = true;
             this.logsgrid.RowHeadersVisible = false;
             this.logsgrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.logsgrid.Size = new System.Drawing.Size(654, 270);
+            this.logsgrid.Size = new System.Drawing.Size(654, 311);
             this.logsgrid.TabIndex = 0;
             this.logsgrid.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.logsgrid_CellContentClick);
             this.logsgrid.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.logsgrid_CellDoubleClick);
@@ -1912,6 +1917,26 @@
             this.panel10.Size = new System.Drawing.Size(200, 100);
             this.panel10.TabIndex = 12;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(10, 22);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(80, 77);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 2;
+            this.pictureBox1.TabStop = false;
+            // 
+            // pictureBox3
+            // 
+            this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
+            this.pictureBox3.Location = new System.Drawing.Point(9, 22);
+            this.pictureBox3.Name = "pictureBox3";
+            this.pictureBox3.Size = new System.Drawing.Size(80, 77);
+            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox3.TabIndex = 3;
+            this.pictureBox3.TabStop = false;
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1973,6 +1998,8 @@
             this.panel6.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -2085,5 +2112,7 @@
         private ReaLTaiizor.Controls.FoxButton changeacc;
         private ReaLTaiizor.Controls.FoxButton deactproduct;
         private ReaLTaiizor.Controls.FoxButton resetbtn;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox pictureBox3;
     }
 }
