@@ -35,6 +35,7 @@
             this.gradpanel2 = new System.Windows.Forms.Panel();
             this.gradpanel1 = new System.Windows.Forms.Panel();
             this.leftpanel = new ReaLTaiizor.Controls.LostPanel();
+            this.label1 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.rightpanel = new ReaLTaiizor.Controls.LostPanel();
             this.loginbtn = new ReaLTaiizor.Controls.FoxButton();
@@ -43,11 +44,15 @@
             this.username_txtbox = new ReaLTaiizor.Controls.DungeonTextBox();
             this.usernamelbl = new ReaLTaiizor.Controls.FoxLabel();
             this.lockout = new System.Windows.Forms.Timer(this.components);
-            this.label1 = new System.Windows.Forms.Label();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.foxLabel1 = new ReaLTaiizor.Controls.FoxLabel();
+            this.foxLabel2 = new ReaLTaiizor.Controls.FoxLabel();
+            this.foxLabel3 = new ReaLTaiizor.Controls.FoxLabel();
             this.loginform.SuspendLayout();
             this.leftpanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.rightpanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
             // 
             // loginform
@@ -107,6 +112,7 @@
             | System.Windows.Forms.AnchorStyles.Left)));
             this.leftpanel.BackColor = System.Drawing.Color.White;
             this.leftpanel.Controls.Add(this.label1);
+            this.leftpanel.Controls.Add(this.pictureBox2);
             this.leftpanel.Controls.Add(this.pictureBox1);
             this.leftpanel.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.leftpanel.ForeColor = System.Drawing.Color.White;
@@ -117,13 +123,25 @@
             this.leftpanel.Size = new System.Drawing.Size(325, 427);
             this.leftpanel.TabIndex = 1;
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.label1.Location = new System.Drawing.Point(36, 9);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(209, 17);
+            this.label1.TabIndex = 2;
+            this.label1.Text = "Retail Bike Stock Tracking System\r\n";
+            // 
             // pictureBox1
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(0, 53);
+            this.pictureBox1.Location = new System.Drawing.Point(0, 108);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(325, 200);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 1;
             this.pictureBox1.TabStop = false;
             this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
@@ -133,6 +151,9 @@
             this.rightpanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.rightpanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.rightpanel.Controls.Add(this.foxLabel3);
+            this.rightpanel.Controls.Add(this.foxLabel2);
+            this.rightpanel.Controls.Add(this.foxLabel1);
             this.rightpanel.Controls.Add(this.loginbtn);
             this.rightpanel.Controls.Add(this.password_txtbox);
             this.rightpanel.Controls.Add(this.password_lbl);
@@ -161,10 +182,10 @@
             this.loginbtn.EnabledCalc = true;
             this.loginbtn.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.loginbtn.ForeColor = System.Drawing.Color.White;
-            this.loginbtn.Location = new System.Drawing.Point(126, 302);
+            this.loginbtn.Location = new System.Drawing.Point(55, 307);
             this.loginbtn.Name = "loginbtn";
             this.loginbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(89)))), ((int)(((byte)(102)))), ((int)(((byte)(169)))));
-            this.loginbtn.Size = new System.Drawing.Size(163, 56);
+            this.loginbtn.Size = new System.Drawing.Size(302, 56);
             this.loginbtn.TabIndex = 6;
             this.loginbtn.Text = "Login";
             this.loginbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.loginbtn_Click);
@@ -174,9 +195,9 @@
             this.password_txtbox.BackColor = System.Drawing.Color.Transparent;
             this.password_txtbox.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
             this.password_txtbox.EdgeColor = System.Drawing.Color.White;
-            this.password_txtbox.Font = new System.Drawing.Font("Tahoma", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.password_txtbox.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold);
             this.password_txtbox.ForeColor = System.Drawing.Color.DimGray;
-            this.password_txtbox.Location = new System.Drawing.Point(55, 233);
+            this.password_txtbox.Location = new System.Drawing.Point(55, 236);
             this.password_txtbox.MaxLength = 32767;
             this.password_txtbox.Multiline = false;
             this.password_txtbox.Name = "password_txtbox";
@@ -191,11 +212,11 @@
             // password_lbl
             // 
             this.password_lbl.BackColor = System.Drawing.Color.Transparent;
-            this.password_lbl.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.password_lbl.Font = new System.Drawing.Font("Segoe UI Semibold", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.password_lbl.ForeColor = System.Drawing.Color.White;
-            this.password_lbl.Location = new System.Drawing.Point(55, 190);
+            this.password_lbl.Location = new System.Drawing.Point(55, 201);
             this.password_lbl.Name = "password_lbl";
-            this.password_lbl.Size = new System.Drawing.Size(127, 37);
+            this.password_lbl.Size = new System.Drawing.Size(127, 29);
             this.password_lbl.TabIndex = 4;
             this.password_lbl.Text = "Password";
             this.password_lbl.Click += new System.EventHandler(this.foxLabel1_Click);
@@ -207,7 +228,7 @@
             this.username_txtbox.EdgeColor = System.Drawing.Color.White;
             this.username_txtbox.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.username_txtbox.ForeColor = System.Drawing.Color.Black;
-            this.username_txtbox.Location = new System.Drawing.Point(55, 138);
+            this.username_txtbox.Location = new System.Drawing.Point(55, 146);
             this.username_txtbox.MaxLength = 32767;
             this.username_txtbox.Multiline = false;
             this.username_txtbox.Name = "username_txtbox";
@@ -221,11 +242,11 @@
             // usernamelbl
             // 
             this.usernamelbl.BackColor = System.Drawing.Color.Transparent;
-            this.usernamelbl.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.usernamelbl.Font = new System.Drawing.Font("Segoe UI Semibold", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.usernamelbl.ForeColor = System.Drawing.Color.White;
-            this.usernamelbl.Location = new System.Drawing.Point(55, 95);
+            this.usernamelbl.Location = new System.Drawing.Point(55, 111);
             this.usernamelbl.Name = "usernamelbl";
-            this.usernamelbl.Size = new System.Drawing.Size(127, 37);
+            this.usernamelbl.Size = new System.Drawing.Size(127, 29);
             this.usernamelbl.TabIndex = 2;
             this.usernamelbl.Text = "Username";
             this.usernamelbl.Click += new System.EventHandler(this.usernamelbl_Click);
@@ -235,16 +256,48 @@
             this.lockout.Interval = 1000;
             this.lockout.Tick += new System.EventHandler(this.timer1_Tick);
             // 
-            // label1
+            // pictureBox2
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI Black", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.label1.Location = new System.Drawing.Point(46, 212);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(238, 74);
-            this.label1.TabIndex = 2;
-            this.label1.Text = "Retail Bike Stock\r\nTracking System\r\n";
+            this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
+            this.pictureBox2.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(36, 36);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.TabIndex = 2;
+            this.pictureBox2.TabStop = false;
+            // 
+            // foxLabel1
+            // 
+            this.foxLabel1.BackColor = System.Drawing.Color.Transparent;
+            this.foxLabel1.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.foxLabel1.ForeColor = System.Drawing.Color.White;
+            this.foxLabel1.Location = new System.Drawing.Point(165, 9);
+            this.foxLabel1.Name = "foxLabel1";
+            this.foxLabel1.Size = new System.Drawing.Size(93, 50);
+            this.foxLabel1.TabIndex = 7;
+            this.foxLabel1.Text = "Login";
+            // 
+            // foxLabel2
+            // 
+            this.foxLabel2.BackColor = System.Drawing.Color.Transparent;
+            this.foxLabel2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.foxLabel2.ForeColor = System.Drawing.Color.White;
+            this.foxLabel2.Location = new System.Drawing.Point(77, 56);
+            this.foxLabel2.Name = "foxLabel2";
+            this.foxLabel2.Size = new System.Drawing.Size(255, 29);
+            this.foxLabel2.TabIndex = 8;
+            this.foxLabel2.Text = "Login below to access your account";
+            // 
+            // foxLabel3
+            // 
+            this.foxLabel3.BackColor = System.Drawing.Color.Transparent;
+            this.foxLabel3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.foxLabel3.ForeColor = System.Drawing.Color.White;
+            this.foxLabel3.Location = new System.Drawing.Point(55, 376);
+            this.foxLabel3.Name = "foxLabel3";
+            this.foxLabel3.Size = new System.Drawing.Size(302, 22);
+            this.foxLabel3.TabIndex = 9;
+            this.foxLabel3.Text = "Dont have an account? Contact the administrator. ";
             // 
             // login
             // 
@@ -264,6 +317,7 @@
             this.leftpanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.rightpanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -284,6 +338,10 @@
         private System.Windows.Forms.Panel gradpanel1;
         private System.Windows.Forms.Panel gradpanel3;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.PictureBox pictureBox2;
+        private ReaLTaiizor.Controls.FoxLabel foxLabel1;
+        private ReaLTaiizor.Controls.FoxLabel foxLabel3;
+        private ReaLTaiizor.Controls.FoxLabel foxLabel2;
     }
 }
 
