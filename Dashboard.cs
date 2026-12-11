@@ -176,11 +176,14 @@ namespace Capstone_Montalan
             }
             if (role == "owner")
             {
+                addproductsbtn.Visible = false;
                 accountsbtn.Visible = false;
                 accountscont.Visible = false;
             }
             else if (role == "staff")
             {
+
+                addproductsbtn.Visible = false;
                 accountsbtn.Visible = false;
                 accountscont.Visible = false;
 
@@ -196,6 +199,7 @@ namespace Capstone_Montalan
 
             else if (role == "mechanic")
             {
+                addproductsbtn.Visible = false;
                 accountsbtn.Visible = false;
                 accountscont.Visible = false;
 
