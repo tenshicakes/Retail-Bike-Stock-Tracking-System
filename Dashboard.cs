@@ -210,6 +210,10 @@ namespace Capstone_Montalan
 
                 editproductbtn.Visible = false;
                 deactproduct.Visible = false;
+
+                searchbtn.Visible = false;
+                searchcont.Visible = false;
+
             }
         }
 

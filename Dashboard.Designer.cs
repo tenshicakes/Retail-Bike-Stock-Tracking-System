@@ -192,8 +192,8 @@
             // main_cont
             // 
             this.main_cont.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.main_cont.Controls.Add(this.logscont);
             this.main_cont.Controls.Add(this.homecont);
+            this.main_cont.Controls.Add(this.logscont);
             this.main_cont.Controls.Add(this.accountscont);
             this.main_cont.Controls.Add(this.searchcont);
             this.main_cont.Controls.Add(this.lowcont);
