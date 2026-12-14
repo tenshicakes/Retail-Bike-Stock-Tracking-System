@@ -394,7 +394,6 @@ namespace Capstone_Montalan
             {
                 DeactivatedProductsPrompt deacprod = new DeactivatedProductsPrompt();
                 deacprod.ShowDialog();
-       
                 return;
             }
 
@@ -416,6 +415,7 @@ namespace Capstone_Montalan
             selectedItems.Columns.Add("ProductID");
             selectedItems.Columns.Add("ProductName");
             selectedItems.Columns.Add("Stocks");
+            selectedItems.Columns.Add("Capital");
             selectedItems.Columns.Add("Price");
 
             foreach (DataGridViewRow row in activeRows)
@@ -424,6 +424,7 @@ namespace Capstone_Montalan
                     row.Cells["ProductID"].Value,
                     row.Cells["ProductName"].Value,
                     row.Cells["Stocks"].Value,
+                    row.Cells["Capital"].Value,
                     row.Cells["Price"].Value
                 );
             }
@@ -480,12 +481,17 @@ namespace Capstone_Montalan
         private void LoadProductsToGrid()
         {
             bool isAdmin = string.Equals(currentUserRole, "Admin", StringComparison.OrdinalIgnoreCase) ||
-              string.Equals(currentUserRole, "Owner", StringComparison.OrdinalIgnoreCase);
-
-
+                           string.Equals(currentUserRole, "Owner", StringComparison.OrdinalIgnoreCase);
 
             string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
-            string query = "SELECT ProductID, ProductName, Category, SubCategory, Price, Stocks, CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status FROM Products";
+            string query = @"SELECT ProductID, ProductName, Category, SubCategory, Capital, Price, Stocks, 
+                     CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status 
+                     FROM Products";
+
+            if (!isAdmin)
+            {
+                query += " WHERE IsActive = 1";
+            }
 
             try
             {
@@ -501,18 +507,13 @@ namespace Capstone_Montalan
                     ProductsGrid.Columns["ProductName"].HeaderText = "Product Name";
                     ProductsGrid.Columns["Category"].HeaderText = "Category";
                     ProductsGrid.Columns["SubCategory"].HeaderText = "Sub-Category";
+                    ProductsGrid.Columns["Capital"].HeaderText = "Capital (PHP)";
+                    ProductsGrid.Columns["Capital"].DefaultCellStyle.Format = "N2";
                     ProductsGrid.Columns["Price"].HeaderText = "Price (PHP)";
                     ProductsGrid.Columns["Price"].DefaultCellStyle.Format = "N2";
                     ProductsGrid.Columns["Stocks"].HeaderText = "Stock Level";
                     ProductsGrid.Columns["Status"].HeaderText = "Status";
                     ProductsGrid.Columns["Status"].Visible = isAdmin;
-
-
-                    if (!isAdmin) 
-                    {
-                        query += " AND IsActive = 1";
-                        
-                    }
                 }
             }
             catch (Exception ex)
@@ -534,41 +535,151 @@ namespace Capstone_Montalan
         //========================
         private void UpdateDashboardStats()
         {
-          
             string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
 
             string query = @"
+        -- 1. Inventory Counts & Current Inventory Capital
         SELECT 
             COUNT(*) AS TotalItems,
-            SUM(CASE WHEN Stocks > 0 AND Stocks < 3 THEN 1 ELSE 0 END) AS LowStock,
-            SUM(CASE WHEN Stocks = 0 THEN 1 ELSE 0 END) AS NoStock
+            ISNULL(SUM(CASE WHEN Stocks > 0 AND Stocks < 3 THEN 1 ELSE 0 END), 0) AS LowStock,
+            ISNULL(SUM(CASE WHEN Stocks = 0 THEN 1 ELSE 0 END), 0) AS NoStock,
+            ISNULL(SUM(Capital * Stocks), 0.00) AS InventoryCapital
         FROM Products
-        WHERE IsActive = 1;";
+        WHERE IsActive = 1;
+
+        -- 2. All-Time POS Financial Totals
+        SELECT
+            ISNULL(SUM(CASE WHEN TransactionType IN ('Retail Checkout', 'Repair') THEN TotalPrice ELSE 0.00 END), 0.00)
+            - ISNULL(SUM(CASE WHEN TransactionType = 'Return' THEN TotalPrice ELSE 0.00 END), 0.00) AS GrossRevenue,
+
+            ISNULL(SUM(CASE WHEN TransactionType = 'Repair' THEN LaborFee ELSE 0.00 END), 0.00) AS LaborRevenue,
+
+            ISNULL(SUM(CASE WHEN TransactionType IN ('Retail Checkout', 'Repair') THEN Capital * Quantity ELSE 0.00 END), 0.00)
+            - ISNULL(SUM(CASE WHEN TransactionType = 'Return' THEN Capital * Quantity ELSE 0.00 END), 0.00) AS ProductCOGS,
+
+            ISNULL(SUM(CASE WHEN TransactionType = 'Damaged / Lost' THEN Capital * Quantity ELSE 0.00 END), 0.00) AS OperationalLosses
+        FROM Logs;
+
+        -- 3. Most Sold Item (Active Products with > 0 Net Units Sold)
+        SELECT TOP 1
+            p.ProductName,
+            ISNULL(SUM(CASE 
+                WHEN l.TransactionType IN ('Retail Checkout', 'Repair') THEN l.Quantity
+                WHEN l.TransactionType = 'Return' THEN -l.Quantity
+                ELSE 0 
+            END), 0) AS NetSold
+        FROM Products p
+        INNER JOIN Logs l ON p.ProductID = l.ProductID
+        WHERE p.IsActive = 1
+        GROUP BY p.ProductID, p.ProductName
+        HAVING ISNULL(SUM(CASE 
+                WHEN l.TransactionType IN ('Retail Checkout', 'Repair') THEN l.Quantity
+                WHEN l.TransactionType = 'Return' THEN -l.Quantity
+                ELSE 0 
+            END), 0) > 0
+        ORDER BY NetSold DESC, p.ProductName ASC;
+
+        -- 4. Least Sold Item (Active Products Ranked Lowest)
+        SELECT TOP 1
+            p.ProductName,
+            CASE WHEN ISNULL(SUM(CASE 
+                WHEN l.TransactionType IN ('Retail Checkout', 'Repair') THEN l.Quantity
+                WHEN l.TransactionType = 'Return' THEN -l.Quantity
+                ELSE 0 
+            END), 0) < 0 THEN 0
+            ELSE ISNULL(SUM(CASE 
+                WHEN l.TransactionType IN ('Retail Checkout', 'Repair') THEN l.Quantity
+                WHEN l.TransactionType = 'Return' THEN -l.Quantity
+                ELSE 0 
+            END), 0) END AS NetSold
+        FROM Products p
+        LEFT JOIN Logs l ON p.ProductID = l.ProductID
+        WHERE p.IsActive = 1
+        GROUP BY p.ProductID, p.ProductName
+        ORDER BY NetSold ASC, p.ProductName ASC;";
 
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
-                    SqlCommand cmd = new SqlCommand(query, conn);
                     conn.Open();
 
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
+                        decimal inventoryCapital = 0m;
+                        decimal grossRevenue = 0m;
+                        decimal laborRevenue = 0m;
+                        decimal productCOGS = 0m;
+                        decimal operationalLosses = 0m;
+
+                        // Result Set 1: Inventory Counts & Inventory Capital
                         if (reader.Read())
                         {
                             productlistnum.Text = reader["TotalItems"].ToString();
                             lowstocksnum.Text = reader["LowStock"].ToString();
                             nostocksnum.Text = reader["NoStock"].ToString();
-                           
+                            inventoryCapital = Convert.ToDecimal(reader["InventoryCapital"]);
                         }
+
+                        // Result Set 2: POS Financial Metrics
+                        if (reader.NextResult() && reader.Read())
+                        {
+                            grossRevenue = Convert.ToDecimal(reader["GrossRevenue"]);
+                            laborRevenue = Convert.ToDecimal(reader["LaborRevenue"]);
+                            productCOGS = Convert.ToDecimal(reader["ProductCOGS"]);
+                            operationalLosses = Convert.ToDecimal(reader["OperationalLosses"]);
+                        }
+
+                        decimal grossProfit = grossRevenue - productCOGS - operationalLosses;
+
+                        invcapitalnum.Text = "₱" + inventoryCapital.ToString("N2");
+                        grossrevnum.Text = "₱" + grossRevenue.ToString("N2");
+                        laborrevnum.Text = "₱" + laborRevenue.ToString("N2");
+                        oplossesnum.Text = "₱" + operationalLosses.ToString("N2");
+                        grossprofitnum.Text = (grossProfit < 0 ? "-₱" + Math.Abs(grossProfit).ToString("N2") : "₱" + grossProfit.ToString("N2"));
+
+                        // Result Set 3: Most Sold Item
+                        if (reader.NextResult() && reader.Read())
+                        {
+                            string topName = reader["ProductName"].ToString();
+                            int topQty = Convert.ToInt32(reader["NetSold"]);
+                            mostsoldlbl.Text = $"{topName} ({topQty} sold)";
+                        }
+                        else
+                        {
+                            mostsoldlbl.Text = "None yet";
+                        }
+
+                        // Result Set 4: Least Sold Item
+                        if (reader.NextResult() && reader.Read())
+                        {
+                            string leastName = reader["ProductName"].ToString();
+                            int leastQty = Convert.ToInt32(reader["NetSold"]);
+                            leastsoldlbl.Text = $"{leastName} ({leastQty} sold)";
+                        }
+                        else
+                        {
+                            leastsoldlbl.Text = "None yet";
+                        }
+
+                        // Force ReaLTaiizor label repaints
+                        productlistnum.Refresh();
+                        lowstocksnum.Refresh();
+                        nostocksnum.Refresh();
+                        invcapitalnum.Refresh();
+                        grossrevnum.Refresh();
+                        laborrevnum.Refresh();
+                        oplossesnum.Refresh();
+                        grossprofitnum.Refresh();
+                        mostsoldlbl.Refresh();
+                        leastsoldlbl.Refresh();
                     }
                 }
             }
             catch (Exception ex)
             {
-
-                MessageBox.Show("Stats Update Error: " + ex.Message +
-                                "\n\nConnection String: " + connectionString,
+                MessageBox.Show("Stats Update Error: " + ex.Message,
                                 "Debug Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -679,6 +790,7 @@ namespace Capstone_Montalan
                 ProductName,
                 Category,
                 SubCategory,
+                Capital, 
                 Price,
                 Stocks,
                 ImagePath,
@@ -722,6 +834,8 @@ namespace Capstone_Montalan
             searchresultgrid.Columns["ProductName"].HeaderText = "Product Name";
             searchresultgrid.Columns["Category"].HeaderText = "Category";
             searchresultgrid.Columns["SubCategory"].HeaderText = "Sub-Category";
+            searchresultgrid.Columns["Capital"].HeaderText = "Capital (PHP)";
+            searchresultgrid.Columns["Capital"].DefaultCellStyle.Format = "N2";
             searchresultgrid.Columns["Price"].HeaderText = "Price (PHP)";
             searchresultgrid.Columns["Price"].DefaultCellStyle.Format = "N2";
             searchresultgrid.Columns["Stocks"].HeaderText = "Stock Level";
@@ -815,6 +929,7 @@ namespace Capstone_Montalan
             selectedItems.Columns.Add("ProductID");
             selectedItems.Columns.Add("ProductName");
             selectedItems.Columns.Add("Stocks");
+            selectedItems.Columns.Add("Capital");
             selectedItems.Columns.Add("Price");
 
             foreach (DataGridViewRow row in activeRows)
@@ -823,6 +938,7 @@ namespace Capstone_Montalan
                     row.Cells["ProductID"].Value,
                     row.Cells["ProductName"].Value,
                     row.Cells["Stocks"].Value,
+                    row.Cells["Capital"].Value,
                     row.Cells["Price"].Value
                 );
             }
@@ -972,7 +1088,7 @@ namespace Capstone_Montalan
         private void LoadProductsToLowStockGrid()
         {
             string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
-            string query = "SELECT ProductID, ProductName, Category, SubCategory, Price, Stocks, CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status FROM Products WHERE 1 = 1 AND Stocks > 0 AND Stocks < 3";
+            string query = "SELECT ProductID, ProductName, Category, SubCategory, Capital, Price, Stocks, CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status FROM Products WHERE 1 = 1 AND Stocks > 0 AND Stocks < 3";
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
@@ -986,6 +1102,8 @@ namespace Capstone_Montalan
                     lowstockgrid.Columns["ProductName"].HeaderText = "Product Name";
                     lowstockgrid.Columns["Category"].HeaderText = "Category";
                     lowstockgrid.Columns["SubCategory"].HeaderText = "Sub-Category";
+                    lowstockgrid.Columns["Capital"].HeaderText = "Capital (PHP)";
+                    lowstockgrid.Columns["Capital"].DefaultCellStyle.Format = "N2";
                     lowstockgrid.Columns["Price"].HeaderText = "Price (PHP)";
                     lowstockgrid.Columns["Price"].DefaultCellStyle.Format = "N2";
                     lowstockgrid.Columns["Stocks"].HeaderText = "Stock Level";
@@ -1082,6 +1200,7 @@ namespace Capstone_Montalan
             selectedItems.Columns.Add("ProductID");
             selectedItems.Columns.Add("ProductName");
             selectedItems.Columns.Add("Stocks");
+            selectedItems.Columns.Add("Capital");
             selectedItems.Columns.Add("Price");
 
             foreach (DataGridViewRow row in activeRows)
@@ -1090,6 +1209,7 @@ namespace Capstone_Montalan
                     row.Cells["ProductID"].Value,
                     row.Cells["ProductName"].Value,
                     row.Cells["Stocks"].Value,
+                    row.Cells["Capital"].Value,
                     row.Cells["Price"].Value
                 );
             }
@@ -1126,7 +1246,7 @@ namespace Capstone_Montalan
         private void LoadProductsToNoStockGrid()
         {
             string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
-            string query = "SELECT ProductID, ProductName, Category, SubCategory, Price, Stocks, CASE WHEN IsActive = 1 THEN 'Activated' ELSE 'Deactivated' END AS Status FROM Products WHERE Stocks = 0";
+            string query = "SELECT ProductID, ProductName, Category, SubCategory, Capital, Price, Stocks, CASE WHEN IsActive = 1 THEN 'Activated' ELSE 'Deactivated' END AS Status FROM Products WHERE Stocks = 0";
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
@@ -1140,6 +1260,8 @@ namespace Capstone_Montalan
                     nostockgrid.Columns["ProductName"].HeaderText = "Product Name";
                     nostockgrid.Columns["Category"].HeaderText = "Category";
                     nostockgrid.Columns["SubCategory"].HeaderText = "Sub-Category";
+                    nostockgrid.Columns["Capital"].HeaderText = "Capital (PHP)";
+                    nostockgrid.Columns["Capital"].DefaultCellStyle.Format = "N2";
                     nostockgrid.Columns["Price"].HeaderText = "Price (PHP)";
                     nostockgrid.Columns["Price"].DefaultCellStyle.Format = "N2";
                     nostockgrid.Columns["Stocks"].HeaderText = "Stock Level";
@@ -1221,6 +1343,7 @@ namespace Capstone_Montalan
             selectedItems.Columns.Add("ProductID");
             selectedItems.Columns.Add("ProductName");
             selectedItems.Columns.Add("Stocks");
+            selectedItems.Columns.Add("Capital");
             selectedItems.Columns.Add("Price");
 
             foreach (DataGridViewRow row in activeRows)
@@ -1229,6 +1352,7 @@ namespace Capstone_Montalan
                     row.Cells["ProductID"].Value,
                     row.Cells["ProductName"].Value,
                     row.Cells["Stocks"].Value,
+                    row.Cells["Capital"].Value,
                     row.Cells["Price"].Value
                 );
             }
