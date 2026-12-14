@@ -259,12 +259,12 @@
             this.materialCard3.Controls.Add(this.invcapitalnum);
             this.materialCard3.Depth = 0;
             this.materialCard3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.materialCard3.Location = new System.Drawing.Point(13, 307);
+            this.materialCard3.Location = new System.Drawing.Point(13, 273);
             this.materialCard3.Margin = new System.Windows.Forms.Padding(14);
             this.materialCard3.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.materialCard3.Name = "materialCard3";
             this.materialCard3.Padding = new System.Windows.Forms.Padding(3);
-            this.materialCard3.Size = new System.Drawing.Size(672, 138);
+            this.materialCard3.Size = new System.Drawing.Size(672, 203);
             this.materialCard3.TabIndex = 13;
             // 
             // foxBigLabel14
@@ -275,7 +275,7 @@
             this.foxBigLabel14.ForeColor = System.Drawing.Color.Black;
             this.foxBigLabel14.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel14.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel14.Location = new System.Drawing.Point(424, 79);
+            this.foxBigLabel14.Location = new System.Drawing.Point(4, 153);
             this.foxBigLabel14.Margin = new System.Windows.Forms.Padding(10);
             this.foxBigLabel14.Name = "foxBigLabel14";
             this.foxBigLabel14.Size = new System.Drawing.Size(141, 22);
@@ -290,7 +290,7 @@
             this.foxBigLabel13.ForeColor = System.Drawing.Color.Black;
             this.foxBigLabel13.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel13.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel13.Location = new System.Drawing.Point(428, 15);
+            this.foxBigLabel13.Location = new System.Drawing.Point(4, 110);
             this.foxBigLabel13.Margin = new System.Windows.Forms.Padding(10);
             this.foxBigLabel13.Name = "foxBigLabel13";
             this.foxBigLabel13.Size = new System.Drawing.Size(141, 22);
@@ -305,7 +305,7 @@
             this.foxBigLabel12.ForeColor = System.Drawing.Color.Black;
             this.foxBigLabel12.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel12.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel12.Location = new System.Drawing.Point(301, 41);
+            this.foxBigLabel12.Location = new System.Drawing.Point(438, 28);
             this.foxBigLabel12.Margin = new System.Windows.Forms.Padding(10);
             this.foxBigLabel12.Name = "foxBigLabel12";
             this.foxBigLabel12.Size = new System.Drawing.Size(116, 22);
@@ -320,7 +320,7 @@
             this.foxBigLabel11.ForeColor = System.Drawing.Color.Black;
             this.foxBigLabel11.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel11.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel11.Location = new System.Drawing.Point(147, 110);
+            this.foxBigLabel11.Location = new System.Drawing.Point(224, 77);
             this.foxBigLabel11.Margin = new System.Windows.Forms.Padding(10);
             this.foxBigLabel11.Name = "foxBigLabel11";
             this.foxBigLabel11.Size = new System.Drawing.Size(130, 22);
@@ -335,7 +335,7 @@
             this.foxBigLabel10.ForeColor = System.Drawing.Color.Black;
             this.foxBigLabel10.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel10.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel10.Location = new System.Drawing.Point(147, 41);
+            this.foxBigLabel10.Location = new System.Drawing.Point(224, 28);
             this.foxBigLabel10.Margin = new System.Windows.Forms.Padding(10);
             this.foxBigLabel10.Name = "foxBigLabel10";
             this.foxBigLabel10.Size = new System.Drawing.Size(141, 22);
@@ -350,7 +350,7 @@
             this.foxBigLabel9.ForeColor = System.Drawing.Color.Black;
             this.foxBigLabel9.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel9.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel9.Location = new System.Drawing.Point(4, 110);
+            this.foxBigLabel9.Location = new System.Drawing.Point(4, 77);
             this.foxBigLabel9.Margin = new System.Windows.Forms.Padding(10);
             this.foxBigLabel9.Name = "foxBigLabel9";
             this.foxBigLabel9.Size = new System.Drawing.Size(130, 22);
@@ -365,7 +365,7 @@
             this.foxBigLabel8.ForeColor = System.Drawing.Color.Black;
             this.foxBigLabel8.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel8.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel8.Location = new System.Drawing.Point(4, 41);
+            this.foxBigLabel8.Location = new System.Drawing.Point(4, 28);
             this.foxBigLabel8.Margin = new System.Windows.Forms.Padding(10);
             this.foxBigLabel8.Name = "foxBigLabel8";
             this.foxBigLabel8.Size = new System.Drawing.Size(130, 22);
@@ -376,14 +376,14 @@
             // 
             this.leastsoldlbl.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.leastsoldlbl.BackColor = System.Drawing.Color.White;
-            this.leastsoldlbl.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
+            this.leastsoldlbl.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.leastsoldlbl.ForeColor = System.Drawing.Color.Black;
             this.leastsoldlbl.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.leastsoldlbl.LineColor = System.Drawing.Color.Transparent;
-            this.leastsoldlbl.Location = new System.Drawing.Point(428, 101);
+            this.leastsoldlbl.Location = new System.Drawing.Point(4, 173);
             this.leastsoldlbl.Margin = new System.Windows.Forms.Padding(1);
             this.leastsoldlbl.Name = "leastsoldlbl";
-            this.leastsoldlbl.Size = new System.Drawing.Size(236, 22);
+            this.leastsoldlbl.Size = new System.Drawing.Size(399, 22);
             this.leastsoldlbl.TabIndex = 11;
             this.leastsoldlbl.Text = "000";
             // 
@@ -391,14 +391,14 @@
             // 
             this.mostsoldlbl.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.mostsoldlbl.BackColor = System.Drawing.Color.White;
-            this.mostsoldlbl.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.mostsoldlbl.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.mostsoldlbl.ForeColor = System.Drawing.Color.Black;
             this.mostsoldlbl.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.mostsoldlbl.LineColor = System.Drawing.Color.Transparent;
-            this.mostsoldlbl.Location = new System.Drawing.Point(428, 39);
+            this.mostsoldlbl.Location = new System.Drawing.Point(4, 130);
             this.mostsoldlbl.Margin = new System.Windows.Forms.Padding(1);
             this.mostsoldlbl.Name = "mostsoldlbl";
-            this.mostsoldlbl.Size = new System.Drawing.Size(232, 22);
+            this.mostsoldlbl.Size = new System.Drawing.Size(399, 22);
             this.mostsoldlbl.TabIndex = 10;
             this.mostsoldlbl.Text = "000";
             // 
@@ -406,11 +406,11 @@
             // 
             this.grossprofitnum.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.grossprofitnum.BackColor = System.Drawing.Color.White;
-            this.grossprofitnum.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grossprofitnum.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grossprofitnum.ForeColor = System.Drawing.Color.Black;
             this.grossprofitnum.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.grossprofitnum.LineColor = System.Drawing.Color.Transparent;
-            this.grossprofitnum.Location = new System.Drawing.Point(122, 79);
+            this.grossprofitnum.Location = new System.Drawing.Point(224, 51);
             this.grossprofitnum.Margin = new System.Windows.Forms.Padding(1);
             this.grossprofitnum.Name = "grossprofitnum";
             this.grossprofitnum.Size = new System.Drawing.Size(203, 33);
@@ -421,11 +421,11 @@
             // 
             this.oplossesnum.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.oplossesnum.BackColor = System.Drawing.Color.White;
-            this.oplossesnum.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.oplossesnum.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.oplossesnum.ForeColor = System.Drawing.Color.Black;
             this.oplossesnum.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.oplossesnum.LineColor = System.Drawing.Color.Transparent;
-            this.oplossesnum.Location = new System.Drawing.Point(209, 66);
+            this.oplossesnum.Location = new System.Drawing.Point(224, 4);
             this.oplossesnum.Margin = new System.Windows.Forms.Padding(1);
             this.oplossesnum.Name = "oplossesnum";
             this.oplossesnum.Size = new System.Drawing.Size(203, 33);
@@ -436,11 +436,11 @@
             // 
             this.laborrevnum.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.laborrevnum.BackColor = System.Drawing.Color.White;
-            this.laborrevnum.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.laborrevnum.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.laborrevnum.ForeColor = System.Drawing.Color.Black;
             this.laborrevnum.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.laborrevnum.LineColor = System.Drawing.Color.Transparent;
-            this.laborrevnum.Location = new System.Drawing.Point(312, 4);
+            this.laborrevnum.Location = new System.Drawing.Point(438, 4);
             this.laborrevnum.Margin = new System.Windows.Forms.Padding(1);
             this.laborrevnum.Name = "laborrevnum";
             this.laborrevnum.Size = new System.Drawing.Size(203, 33);
@@ -451,11 +451,11 @@
             // 
             this.grossrevnum.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.grossrevnum.BackColor = System.Drawing.Color.White;
-            this.grossrevnum.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grossrevnum.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grossrevnum.ForeColor = System.Drawing.Color.Black;
             this.grossrevnum.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.grossrevnum.LineColor = System.Drawing.Color.Transparent;
-            this.grossrevnum.Location = new System.Drawing.Point(4, 74);
+            this.grossrevnum.Location = new System.Drawing.Point(4, 51);
             this.grossrevnum.Margin = new System.Windows.Forms.Padding(1);
             this.grossrevnum.Name = "grossrevnum";
             this.grossrevnum.Size = new System.Drawing.Size(203, 33);
@@ -466,7 +466,7 @@
             // 
             this.invcapitalnum.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.invcapitalnum.BackColor = System.Drawing.Color.White;
-            this.invcapitalnum.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.invcapitalnum.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.invcapitalnum.ForeColor = System.Drawing.Color.Black;
             this.invcapitalnum.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.invcapitalnum.LineColor = System.Drawing.Color.Transparent;
@@ -491,7 +491,7 @@
             this.addproductsbtn.EnabledCalc = true;
             this.addproductsbtn.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
             this.addproductsbtn.ForeColor = System.Drawing.Color.White;
-            this.addproductsbtn.Location = new System.Drawing.Point(272, 474);
+            this.addproductsbtn.Location = new System.Drawing.Point(272, 493);
             this.addproductsbtn.Name = "addproductsbtn";
             this.addproductsbtn.OverColor = System.Drawing.Color.DimGray;
             this.addproductsbtn.Size = new System.Drawing.Size(159, 53);
@@ -617,7 +617,7 @@
             this.homestockin.EnabledCalc = true;
             this.homestockin.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
             this.homestockin.ForeColor = System.Drawing.Color.White;
-            this.homestockin.Location = new System.Drawing.Point(437, 474);
+            this.homestockin.Location = new System.Drawing.Point(437, 493);
             this.homestockin.Name = "homestockin";
             this.homestockin.OverColor = System.Drawing.Color.Gray;
             this.homestockin.Size = new System.Drawing.Size(120, 53);
@@ -639,7 +639,7 @@
             this.homestockout.EnabledCalc = true;
             this.homestockout.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.homestockout.ForeColor = System.Drawing.Color.White;
-            this.homestockout.Location = new System.Drawing.Point(563, 474);
+            this.homestockout.Location = new System.Drawing.Point(564, 493);
             this.homestockout.Name = "homestockout";
             this.homestockout.OverColor = System.Drawing.Color.Gray;
             this.homestockout.Size = new System.Drawing.Size(120, 53);
@@ -654,10 +654,10 @@
             this.allproductslabel.ForeColor = System.Drawing.Color.White;
             this.allproductslabel.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.allproductslabel.LineColor = System.Drawing.Color.Transparent;
-            this.allproductslabel.Location = new System.Drawing.Point(17, 474);
+            this.allproductslabel.Location = new System.Drawing.Point(17, 503);
             this.allproductslabel.Margin = new System.Windows.Forms.Padding(10);
             this.allproductslabel.Name = "allproductslabel";
-            this.allproductslabel.Size = new System.Drawing.Size(227, 53);
+            this.allproductslabel.Size = new System.Drawing.Size(227, 42);
             this.allproductslabel.TabIndex = 2;
             this.allproductslabel.Text = "All Products";
             // 
@@ -670,12 +670,12 @@
             this.datagridcont.Controls.Add(this.ProductsGrid);
             this.datagridcont.Depth = 0;
             this.datagridcont.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.datagridcont.Location = new System.Drawing.Point(17, 534);
+            this.datagridcont.Location = new System.Drawing.Point(17, 551);
             this.datagridcont.Margin = new System.Windows.Forms.Padding(14);
             this.datagridcont.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.datagridcont.Name = "datagridcont";
-            this.datagridcont.Padding = new System.Windows.Forms.Padding(14);
-            this.datagridcont.Size = new System.Drawing.Size(666, 178);
+            this.datagridcont.Padding = new System.Windows.Forms.Padding(7);
+            this.datagridcont.Size = new System.Drawing.Size(666, 161);
             this.datagridcont.TabIndex = 9;
             // 
             // ProductsGrid
@@ -689,12 +689,12 @@
             this.ProductsGrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.ProductsGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.ProductsGrid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ProductsGrid.Location = new System.Drawing.Point(14, 14);
+            this.ProductsGrid.Location = new System.Drawing.Point(7, 7);
             this.ProductsGrid.Name = "ProductsGrid";
             this.ProductsGrid.ReadOnly = true;
             this.ProductsGrid.RowHeadersVisible = false;
             this.ProductsGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.ProductsGrid.Size = new System.Drawing.Size(638, 150);
+            this.ProductsGrid.Size = new System.Drawing.Size(652, 147);
             this.ProductsGrid.TabIndex = 0;
             // 
             // tablecont1
@@ -713,7 +713,7 @@
             this.tablecont2.Controls.Add(this.tablelayout2);
             this.tablecont2.Location = new System.Drawing.Point(3, 143);
             this.tablecont2.Name = "tablecont2";
-            this.tablecont2.Size = new System.Drawing.Size(691, 160);
+            this.tablecont2.Size = new System.Drawing.Size(691, 125);
             this.tablecont2.TabIndex = 6;
             // 
             // tablelayout2
@@ -731,7 +731,7 @@
             this.tablelayout2.Name = "tablelayout2";
             this.tablelayout2.RowCount = 1;
             this.tablelayout2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tablelayout2.Size = new System.Drawing.Size(691, 160);
+            this.tablelayout2.Size = new System.Drawing.Size(691, 125);
             this.tablelayout2.TabIndex = 5;
             // 
             // productslistcont
@@ -748,16 +748,16 @@
             this.productslistcont.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.productslistcont.Name = "productslistcont";
             this.productslistcont.Padding = new System.Windows.Forms.Padding(14);
-            this.productslistcont.Size = new System.Drawing.Size(210, 140);
+            this.productslistcont.Size = new System.Drawing.Size(210, 105);
             this.productslistcont.TabIndex = 3;
             // 
             // productlistpic
             // 
             this.productlistpic.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.productlistpic.Image = ((System.Drawing.Image)(resources.GetObject("productlistpic.Image")));
-            this.productlistpic.Location = new System.Drawing.Point(142, 75);
+            this.productlistpic.Location = new System.Drawing.Point(158, 57);
             this.productlistpic.Name = "productlistpic";
-            this.productlistpic.Size = new System.Drawing.Size(65, 62);
+            this.productlistpic.Size = new System.Drawing.Size(49, 45);
             this.productlistpic.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.productlistpic.TabIndex = 4;
             this.productlistpic.TabStop = false;
@@ -769,10 +769,10 @@
             this.productlistnum.ForeColor = System.Drawing.Color.Black;
             this.productlistnum.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.productlistnum.LineColor = System.Drawing.Color.Transparent;
-            this.productlistnum.Location = new System.Drawing.Point(10, 10);
+            this.productlistnum.Location = new System.Drawing.Point(10, 3);
             this.productlistnum.Margin = new System.Windows.Forms.Padding(10);
             this.productlistnum.Name = "productlistnum";
-            this.productlistnum.Size = new System.Drawing.Size(92, 48);
+            this.productlistnum.Size = new System.Drawing.Size(92, 41);
             this.productlistnum.TabIndex = 3;
             this.productlistnum.Text = "000";
             this.productlistnum.Click += new System.EventHandler(this.productlistnum_Click);
@@ -806,16 +806,16 @@
             this.nostockscont.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.nostockscont.Name = "nostockscont";
             this.nostockscont.Padding = new System.Windows.Forms.Padding(14);
-            this.nostockscont.Size = new System.Drawing.Size(211, 140);
+            this.nostockscont.Size = new System.Drawing.Size(211, 105);
             this.nostockscont.TabIndex = 4;
             // 
             // nostockspic
             // 
             this.nostockspic.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.nostockspic.Image = ((System.Drawing.Image)(resources.GetObject("nostockspic.Image")));
-            this.nostockspic.Location = new System.Drawing.Point(142, 75);
+            this.nostockspic.Location = new System.Drawing.Point(157, 57);
             this.nostockspic.Name = "nostockspic";
-            this.nostockspic.Size = new System.Drawing.Size(65, 62);
+            this.nostockspic.Size = new System.Drawing.Size(49, 45);
             this.nostockspic.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.nostockspic.TabIndex = 6;
             this.nostockspic.TabStop = false;
@@ -827,10 +827,10 @@
             this.nostocksnum.ForeColor = System.Drawing.Color.Black;
             this.nostocksnum.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.nostocksnum.LineColor = System.Drawing.Color.Transparent;
-            this.nostocksnum.Location = new System.Drawing.Point(10, 10);
+            this.nostocksnum.Location = new System.Drawing.Point(10, 3);
             this.nostocksnum.Margin = new System.Windows.Forms.Padding(10);
             this.nostocksnum.Name = "nostocksnum";
-            this.nostocksnum.Size = new System.Drawing.Size(92, 48);
+            this.nostocksnum.Size = new System.Drawing.Size(92, 41);
             this.nostocksnum.TabIndex = 5;
             this.nostocksnum.Text = "000";
             // 
@@ -862,16 +862,16 @@
             this.lowstockscont.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             this.lowstockscont.Name = "lowstockscont";
             this.lowstockscont.Padding = new System.Windows.Forms.Padding(14);
-            this.lowstockscont.Size = new System.Drawing.Size(210, 140);
+            this.lowstockscont.Size = new System.Drawing.Size(210, 105);
             this.lowstockscont.TabIndex = 4;
             // 
             // lowstockspic
             // 
             this.lowstockspic.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.lowstockspic.Image = ((System.Drawing.Image)(resources.GetObject("lowstockspic.Image")));
-            this.lowstockspic.Location = new System.Drawing.Point(142, 75);
+            this.lowstockspic.Location = new System.Drawing.Point(156, 57);
             this.lowstockspic.Name = "lowstockspic";
-            this.lowstockspic.Size = new System.Drawing.Size(65, 62);
+            this.lowstockspic.Size = new System.Drawing.Size(49, 45);
             this.lowstockspic.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.lowstockspic.TabIndex = 5;
             this.lowstockspic.TabStop = false;
@@ -883,10 +883,10 @@
             this.lowstocksnum.ForeColor = System.Drawing.Color.Black;
             this.lowstocksnum.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.lowstocksnum.LineColor = System.Drawing.Color.Transparent;
-            this.lowstocksnum.Location = new System.Drawing.Point(10, 10);
+            this.lowstocksnum.Location = new System.Drawing.Point(4, 3);
             this.lowstocksnum.Margin = new System.Windows.Forms.Padding(10);
             this.lowstocksnum.Name = "lowstocksnum";
-            this.lowstocksnum.Size = new System.Drawing.Size(92, 48);
+            this.lowstocksnum.Size = new System.Drawing.Size(92, 41);
             this.lowstocksnum.TabIndex = 4;
             this.lowstocksnum.Text = "000";
             // 
