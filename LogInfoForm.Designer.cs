@@ -38,6 +38,15 @@
             this.logformgrid = new System.Windows.Forms.DataGridView();
             this.indicator = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.foxLabel4 = new ReaLTaiizor.Controls.FoxLabel();
+            this.transactype = new ReaLTaiizor.Controls.DungeonComboBox();
+            this.paymentcard = new ReaLTaiizor.Controls.MaterialCard();
+            this.changeduelbl = new ReaLTaiizor.Controls.FoxLabel();
+            this.foxLabel3 = new ReaLTaiizor.Controls.FoxLabel();
+            this.laborfee_txtbox = new ReaLTaiizor.Controls.DungeonTextBox();
+            this.laborlbl = new ReaLTaiizor.Controls.FoxLabel();
+            this.amountpaid_txtbox = new ReaLTaiizor.Controls.DungeonTextBox();
+            this.amountlbl = new ReaLTaiizor.Controls.FoxLabel();
             this.deleterow = new ReaLTaiizor.Controls.FoxButton();
             this.foxBigLabel2 = new ReaLTaiizor.Controls.FoxBigLabel();
             this.foxBigLabel1 = new ReaLTaiizor.Controls.FoxBigLabel();
@@ -53,6 +62,7 @@
             this.loginfoformcont.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.logformgrid)).BeginInit();
             this.panel1.SuspendLayout();
+            this.paymentcard.SuspendLayout();
             this.SuspendLayout();
             // 
             // LogInforForm
@@ -83,6 +93,7 @@
             this.LogInforForm.Text = "Log Information Form";
             this.LogInforForm.TransparencyKey = System.Drawing.Color.Fuchsia;
             this.LogInforForm.Transparent = false;
+            this.LogInforForm.Click += new System.EventHandler(this.LogInforForm_Click);
             // 
             // total
             // 
@@ -92,7 +103,7 @@
             this.total.Location = new System.Drawing.Point(12, 595);
             this.total.Margin = new System.Windows.Forms.Padding(15, 15, 3, 15);
             this.total.Name = "total";
-            this.total.Size = new System.Drawing.Size(276, 26);
+            this.total.Size = new System.Drawing.Size(355, 26);
             this.total.TabIndex = 13;
             this.total.Text = "Total:";
             // 
@@ -202,6 +213,9 @@
             this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.panel1.Controls.Add(this.foxLabel4);
+            this.panel1.Controls.Add(this.transactype);
+            this.panel1.Controls.Add(this.paymentcard);
             this.panel1.Controls.Add(this.deleterow);
             this.panel1.Controls.Add(this.foxBigLabel2);
             this.panel1.Controls.Add(this.foxBigLabel1);
@@ -217,6 +231,153 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(750, 318);
             this.panel1.TabIndex = 15;
+            // 
+            // foxLabel4
+            // 
+            this.foxLabel4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.foxLabel4.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.foxLabel4.ForeColor = System.Drawing.Color.White;
+            this.foxLabel4.Location = new System.Drawing.Point(6, 19);
+            this.foxLabel4.Margin = new System.Windows.Forms.Padding(3, 12, 3, 12);
+            this.foxLabel4.Name = "foxLabel4";
+            this.foxLabel4.Size = new System.Drawing.Size(141, 26);
+            this.foxLabel4.TabIndex = 36;
+            this.foxLabel4.Text = "Transaction Type:";
+            // 
+            // transactype
+            // 
+            this.transactype.BackColor = System.Drawing.Color.White;
+            this.transactype.ColorA = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.transactype.ColorB = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.transactype.ColorC = System.Drawing.Color.White;
+            this.transactype.ColorD = System.Drawing.Color.White;
+            this.transactype.ColorE = System.Drawing.Color.White;
+            this.transactype.ColorF = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.transactype.ColorG = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.transactype.ColorH = System.Drawing.Color.White;
+            this.transactype.ColorI = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.transactype.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.transactype.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.transactype.DropDownHeight = 300;
+            this.transactype.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.transactype.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.transactype.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.transactype.FormattingEnabled = true;
+            this.transactype.HoverSelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.transactype.IntegralHeight = false;
+            this.transactype.ItemHeight = 25;
+            this.transactype.Items.AddRange(new object[] {
+            "All",
+            "Whole Bikes",
+            "Bike Parts",
+            "Accessories"});
+            this.transactype.Location = new System.Drawing.Point(153, 16);
+            this.transactype.MaxDropDownItems = 4;
+            this.transactype.Name = "transactype";
+            this.transactype.Size = new System.Drawing.Size(243, 31);
+            this.transactype.StartIndex = 0;
+            this.transactype.TabIndex = 35;
+            // 
+            // paymentcard
+            // 
+            this.paymentcard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.paymentcard.Controls.Add(this.changeduelbl);
+            this.paymentcard.Controls.Add(this.foxLabel3);
+            this.paymentcard.Controls.Add(this.laborfee_txtbox);
+            this.paymentcard.Controls.Add(this.laborlbl);
+            this.paymentcard.Controls.Add(this.amountpaid_txtbox);
+            this.paymentcard.Controls.Add(this.amountlbl);
+            this.paymentcard.Depth = 0;
+            this.paymentcard.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.paymentcard.Location = new System.Drawing.Point(6, 168);
+            this.paymentcard.Margin = new System.Windows.Forms.Padding(14);
+            this.paymentcard.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
+            this.paymentcard.Name = "paymentcard";
+            this.paymentcard.Padding = new System.Windows.Forms.Padding(4);
+            this.paymentcard.Size = new System.Drawing.Size(419, 118);
+            this.paymentcard.TabIndex = 17;
+            // 
+            // changeduelbl
+            // 
+            this.changeduelbl.BackColor = System.Drawing.Color.White;
+            this.changeduelbl.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.changeduelbl.ForeColor = System.Drawing.Color.Black;
+            this.changeduelbl.Location = new System.Drawing.Point(114, 85);
+            this.changeduelbl.Margin = new System.Windows.Forms.Padding(3, 12, 3, 12);
+            this.changeduelbl.Name = "changeduelbl";
+            this.changeduelbl.Size = new System.Drawing.Size(298, 26);
+            this.changeduelbl.TabIndex = 23;
+            this.changeduelbl.Text = "xxxx";
+            // 
+            // foxLabel3
+            // 
+            this.foxLabel3.BackColor = System.Drawing.Color.White;
+            this.foxLabel3.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.foxLabel3.ForeColor = System.Drawing.Color.Black;
+            this.foxLabel3.Location = new System.Drawing.Point(7, 85);
+            this.foxLabel3.Margin = new System.Windows.Forms.Padding(3, 12, 3, 12);
+            this.foxLabel3.Name = "foxLabel3";
+            this.foxLabel3.Size = new System.Drawing.Size(101, 26);
+            this.foxLabel3.TabIndex = 22;
+            this.foxLabel3.Text = "Change Due:";
+            // 
+            // laborfee_txtbox
+            // 
+            this.laborfee_txtbox.BackColor = System.Drawing.Color.Transparent;
+            this.laborfee_txtbox.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+            this.laborfee_txtbox.EdgeColor = System.Drawing.Color.White;
+            this.laborfee_txtbox.Font = new System.Drawing.Font("Tahoma", 11F);
+            this.laborfee_txtbox.ForeColor = System.Drawing.Color.DimGray;
+            this.laborfee_txtbox.Location = new System.Drawing.Point(128, 42);
+            this.laborfee_txtbox.MaxLength = 32767;
+            this.laborfee_txtbox.Multiline = false;
+            this.laborfee_txtbox.Name = "laborfee_txtbox";
+            this.laborfee_txtbox.ReadOnly = false;
+            this.laborfee_txtbox.Size = new System.Drawing.Size(284, 28);
+            this.laborfee_txtbox.TabIndex = 21;
+            this.laborfee_txtbox.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
+            this.laborfee_txtbox.UseSystemPasswordChar = false;
+            // 
+            // laborlbl
+            // 
+            this.laborlbl.BackColor = System.Drawing.Color.White;
+            this.laborlbl.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.laborlbl.ForeColor = System.Drawing.Color.Black;
+            this.laborlbl.Location = new System.Drawing.Point(6, 42);
+            this.laborlbl.Margin = new System.Windows.Forms.Padding(3, 12, 3, 12);
+            this.laborlbl.Name = "laborlbl";
+            this.laborlbl.Size = new System.Drawing.Size(116, 26);
+            this.laborlbl.TabIndex = 20;
+            this.laborlbl.Text = "Labor Fee:";
+            // 
+            // amountpaid_txtbox
+            // 
+            this.amountpaid_txtbox.BackColor = System.Drawing.Color.Transparent;
+            this.amountpaid_txtbox.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+            this.amountpaid_txtbox.EdgeColor = System.Drawing.Color.White;
+            this.amountpaid_txtbox.Font = new System.Drawing.Font("Tahoma", 11F);
+            this.amountpaid_txtbox.ForeColor = System.Drawing.Color.DimGray;
+            this.amountpaid_txtbox.Location = new System.Drawing.Point(128, 7);
+            this.amountpaid_txtbox.MaxLength = 32767;
+            this.amountpaid_txtbox.Multiline = false;
+            this.amountpaid_txtbox.Name = "amountpaid_txtbox";
+            this.amountpaid_txtbox.ReadOnly = false;
+            this.amountpaid_txtbox.Size = new System.Drawing.Size(284, 28);
+            this.amountpaid_txtbox.TabIndex = 19;
+            this.amountpaid_txtbox.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
+            this.amountpaid_txtbox.UseSystemPasswordChar = false;
+            // 
+            // amountlbl
+            // 
+            this.amountlbl.BackColor = System.Drawing.Color.White;
+            this.amountlbl.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.amountlbl.ForeColor = System.Drawing.Color.Black;
+            this.amountlbl.Location = new System.Drawing.Point(6, 9);
+            this.amountlbl.Margin = new System.Windows.Forms.Padding(3, 12, 3, 12);
+            this.amountlbl.Name = "amountlbl";
+            this.amountlbl.Size = new System.Drawing.Size(116, 26);
+            this.amountlbl.TabIndex = 18;
+            this.amountlbl.Text = "Amount Paid:";
             // 
             // deleterow
             // 
@@ -256,35 +417,35 @@
             // foxBigLabel1
             // 
             this.foxBigLabel1.BackColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel1.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.foxBigLabel1.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.foxBigLabel1.ForeColor = System.Drawing.Color.White;
             this.foxBigLabel1.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel1.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel1.Location = new System.Drawing.Point(6, 22);
+            this.foxBigLabel1.Location = new System.Drawing.Point(501, 11);
             this.foxBigLabel1.Margin = new System.Windows.Forms.Padding(0);
             this.foxBigLabel1.Name = "foxBigLabel1";
-            this.foxBigLabel1.Size = new System.Drawing.Size(481, 45);
+            this.foxBigLabel1.Size = new System.Drawing.Size(237, 29);
             this.foxBigLabel1.TabIndex = 15;
-            this.foxBigLabel1.Text = "Confirm selected products.";
+            this.foxBigLabel1.Text = "Log Information Form";
             // 
             // actiontype
             // 
             this.actiontype.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.actiontype.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.actiontype.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.actiontype.ForeColor = System.Drawing.Color.White;
-            this.actiontype.Location = new System.Drawing.Point(152, 88);
+            this.actiontype.Location = new System.Drawing.Point(111, 55);
             this.actiontype.Margin = new System.Windows.Forms.Padding(15, 15, 3, 12);
             this.actiontype.Name = "actiontype";
-            this.actiontype.Size = new System.Drawing.Size(195, 26);
+            this.actiontype.Size = new System.Drawing.Size(104, 26);
             this.actiontype.TabIndex = 14;
             this.actiontype.Text = "xxx";
             // 
             // actionlabel
             // 
             this.actionlabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.actionlabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.actionlabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.actionlabel.ForeColor = System.Drawing.Color.White;
-            this.actionlabel.Location = new System.Drawing.Point(12, 88);
+            this.actionlabel.Location = new System.Drawing.Point(6, 55);
             this.actionlabel.Margin = new System.Windows.Forms.Padding(3, 12, 3, 12);
             this.actionlabel.Name = "actionlabel";
             this.actionlabel.Size = new System.Drawing.Size(122, 26);
@@ -294,24 +455,24 @@
             // userlabel
             // 
             this.userlabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.userlabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.userlabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.userlabel.ForeColor = System.Drawing.Color.White;
-            this.userlabel.Location = new System.Drawing.Point(12, 138);
+            this.userlabel.Location = new System.Drawing.Point(6, 80);
             this.userlabel.Margin = new System.Windows.Forms.Padding(3, 12, 3, 12);
             this.userlabel.Name = "userlabel";
-            this.userlabel.Size = new System.Drawing.Size(122, 26);
+            this.userlabel.Size = new System.Drawing.Size(47, 26);
             this.userlabel.TabIndex = 2;
             this.userlabel.Text = "User:";
             // 
             // datetimelabel
             // 
             this.datetimelabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.datetimelabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.datetimelabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.datetimelabel.ForeColor = System.Drawing.Color.White;
-            this.datetimelabel.Location = new System.Drawing.Point(12, 188);
+            this.datetimelabel.Location = new System.Drawing.Point(6, 105);
             this.datetimelabel.Margin = new System.Windows.Forms.Padding(3, 12, 3, 12);
             this.datetimelabel.Name = "datetimelabel";
-            this.datetimelabel.Size = new System.Drawing.Size(122, 26);
+            this.datetimelabel.Size = new System.Drawing.Size(108, 26);
             this.datetimelabel.TabIndex = 3;
             this.datetimelabel.Text = "Date & Time:";
             // 
@@ -320,14 +481,14 @@
             this.description.BackColor = System.Drawing.Color.Transparent;
             this.description.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.description.EdgeColor = System.Drawing.Color.White;
-            this.description.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.description.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.description.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.description.Location = new System.Drawing.Point(152, 232);
+            this.description.Location = new System.Drawing.Point(110, 130);
             this.description.MaxLength = 32767;
             this.description.Multiline = false;
             this.description.Name = "description";
             this.description.ReadOnly = false;
-            this.description.Size = new System.Drawing.Size(315, 36);
+            this.description.Size = new System.Drawing.Size(315, 30);
             this.description.TabIndex = 8;
             this.description.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
             this.description.UseSystemPasswordChar = false;
@@ -335,36 +496,36 @@
             // dateandtime
             // 
             this.dateandtime.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.dateandtime.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dateandtime.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dateandtime.ForeColor = System.Drawing.Color.White;
-            this.dateandtime.Location = new System.Drawing.Point(152, 191);
+            this.dateandtime.Location = new System.Drawing.Point(120, 105);
             this.dateandtime.Margin = new System.Windows.Forms.Padding(3, 15, 3, 12);
             this.dateandtime.Name = "dateandtime";
-            this.dateandtime.Size = new System.Drawing.Size(220, 26);
+            this.dateandtime.Size = new System.Drawing.Size(199, 26);
             this.dateandtime.TabIndex = 6;
             this.dateandtime.Text = "xx-xx-xx xx:xxxx";
             // 
             // descriptionlabel
             // 
             this.descriptionlabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.descriptionlabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.descriptionlabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.descriptionlabel.ForeColor = System.Drawing.Color.White;
-            this.descriptionlabel.Location = new System.Drawing.Point(12, 238);
+            this.descriptionlabel.Location = new System.Drawing.Point(6, 130);
             this.descriptionlabel.Margin = new System.Windows.Forms.Padding(3, 12, 3, 12);
             this.descriptionlabel.Name = "descriptionlabel";
-            this.descriptionlabel.Size = new System.Drawing.Size(122, 26);
+            this.descriptionlabel.Size = new System.Drawing.Size(98, 26);
             this.descriptionlabel.TabIndex = 7;
             this.descriptionlabel.Text = "Description:";
             // 
             // userorname
             // 
             this.userorname.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.userorname.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.userorname.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.userorname.ForeColor = System.Drawing.Color.White;
-            this.userorname.Location = new System.Drawing.Point(152, 138);
+            this.userorname.Location = new System.Drawing.Point(55, 80);
             this.userorname.Margin = new System.Windows.Forms.Padding(15, 15, 3, 12);
             this.userorname.Name = "userorname";
-            this.userorname.Size = new System.Drawing.Size(195, 26);
+            this.userorname.Size = new System.Drawing.Size(233, 26);
             this.userorname.TabIndex = 5;
             this.userorname.Text = "xxx";
             // 
@@ -385,6 +546,7 @@
             this.loginfoformcont.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.logformgrid)).EndInit();
             this.panel1.ResumeLayout(false);
+            this.paymentcard.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -410,5 +572,14 @@
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel1;
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel2;
         private ReaLTaiizor.Controls.FoxButton deleterow;
+        private ReaLTaiizor.Controls.MaterialCard paymentcard;
+        private ReaLTaiizor.Controls.FoxLabel amountlbl;
+        private ReaLTaiizor.Controls.FoxLabel changeduelbl;
+        private ReaLTaiizor.Controls.FoxLabel foxLabel3;
+        private ReaLTaiizor.Controls.DungeonTextBox laborfee_txtbox;
+        private ReaLTaiizor.Controls.FoxLabel laborlbl;
+        private ReaLTaiizor.Controls.DungeonTextBox amountpaid_txtbox;
+        private ReaLTaiizor.Controls.FoxLabel foxLabel4;
+        private ReaLTaiizor.Controls.DungeonComboBox transactype;
     }
 }

@@ -41,6 +41,8 @@
             this.categorydrop = new ReaLTaiizor.Controls.DungeonComboBox();
             this.foxBigLabel4 = new ReaLTaiizor.Controls.FoxBigLabel();
             this.foxBigLabel6 = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.capital = new ReaLTaiizor.Controls.DungeonTextBox();
+            this.foxBigLabel7 = new ReaLTaiizor.Controls.FoxBigLabel();
             this.SuspendLayout();
             // 
             // foxBigLabel1
@@ -109,7 +111,7 @@
             this.productname.EdgeColor = System.Drawing.Color.White;
             this.productname.Font = new System.Drawing.Font("Segoe UI Emoji", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.productname.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.productname.Location = new System.Drawing.Point(16, 288);
+            this.productname.Location = new System.Drawing.Point(16, 237);
             this.productname.MaxLength = 32767;
             this.productname.Multiline = false;
             this.productname.Name = "productname";
@@ -126,7 +128,7 @@
             this.foxBigLabel5.ForeColor = System.Drawing.Color.White;
             this.foxBigLabel5.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel5.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel5.Location = new System.Drawing.Point(16, 247);
+            this.foxBigLabel5.Location = new System.Drawing.Point(16, 196);
             this.foxBigLabel5.Margin = new System.Windows.Forms.Padding(5);
             this.foxBigLabel5.Name = "foxBigLabel5";
             this.foxBigLabel5.Size = new System.Drawing.Size(186, 33);
@@ -140,7 +142,7 @@
             this.price.EdgeColor = System.Drawing.Color.White;
             this.price.Font = new System.Drawing.Font("Segoe UI Emoji", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.price.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.price.Location = new System.Drawing.Point(16, 394);
+            this.price.Location = new System.Drawing.Point(16, 411);
             this.price.MaxLength = 32767;
             this.price.Multiline = false;
             this.price.Name = "price";
@@ -157,7 +159,7 @@
             this.foxBigLabel2.ForeColor = System.Drawing.Color.White;
             this.foxBigLabel2.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel2.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel2.Location = new System.Drawing.Point(16, 353);
+            this.foxBigLabel2.Location = new System.Drawing.Point(16, 370);
             this.foxBigLabel2.Margin = new System.Windows.Forms.Padding(5);
             this.foxBigLabel2.Name = "foxBigLabel2";
             this.foxBigLabel2.Size = new System.Drawing.Size(186, 33);
@@ -171,7 +173,7 @@
             this.stocks.EdgeColor = System.Drawing.Color.White;
             this.stocks.Font = new System.Drawing.Font("Segoe UI Emoji", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.stocks.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
-            this.stocks.Location = new System.Drawing.Point(16, 504);
+            this.stocks.Location = new System.Drawing.Point(16, 498);
             this.stocks.MaxLength = 32767;
             this.stocks.Multiline = false;
             this.stocks.Name = "stocks";
@@ -188,7 +190,7 @@
             this.foxBigLabel3.ForeColor = System.Drawing.Color.White;
             this.foxBigLabel3.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.foxBigLabel3.LineColor = System.Drawing.Color.Transparent;
-            this.foxBigLabel3.Location = new System.Drawing.Point(16, 463);
+            this.foxBigLabel3.Location = new System.Drawing.Point(16, 457);
             this.foxBigLabel3.Margin = new System.Windows.Forms.Padding(5);
             this.foxBigLabel3.Name = "foxBigLabel3";
             this.foxBigLabel3.Size = new System.Drawing.Size(186, 33);
@@ -287,12 +289,45 @@
             this.foxBigLabel6.TabIndex = 37;
             this.foxBigLabel6.Text = "Sub-category";
             // 
+            // capital
+            // 
+            this.capital.BackColor = System.Drawing.Color.Transparent;
+            this.capital.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.capital.EdgeColor = System.Drawing.Color.White;
+            this.capital.Font = new System.Drawing.Font("Segoe UI Emoji", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.capital.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.capital.Location = new System.Drawing.Point(16, 324);
+            this.capital.MaxLength = 32767;
+            this.capital.Multiline = false;
+            this.capital.Name = "capital";
+            this.capital.ReadOnly = false;
+            this.capital.Size = new System.Drawing.Size(506, 38);
+            this.capital.TabIndex = 38;
+            this.capital.TextAlignment = System.Windows.Forms.HorizontalAlignment.Left;
+            this.capital.UseSystemPasswordChar = false;
+            // 
+            // foxBigLabel7
+            // 
+            this.foxBigLabel7.BackColor = System.Drawing.Color.Transparent;
+            this.foxBigLabel7.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.foxBigLabel7.ForeColor = System.Drawing.Color.White;
+            this.foxBigLabel7.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
+            this.foxBigLabel7.LineColor = System.Drawing.Color.Transparent;
+            this.foxBigLabel7.Location = new System.Drawing.Point(16, 283);
+            this.foxBigLabel7.Margin = new System.Windows.Forms.Padding(5);
+            this.foxBigLabel7.Name = "foxBigLabel7";
+            this.foxBigLabel7.Size = new System.Drawing.Size(186, 33);
+            this.foxBigLabel7.TabIndex = 39;
+            this.foxBigLabel7.Text = "Capital";
+            // 
             // AddProducts
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.ClientSize = new System.Drawing.Size(541, 647);
+            this.Controls.Add(this.foxBigLabel7);
+            this.Controls.Add(this.capital);
             this.Controls.Add(this.foxBigLabel6);
             this.Controls.Add(this.foxBigLabel4);
             this.Controls.Add(this.subcategorydrop);
@@ -332,5 +367,7 @@
         private ReaLTaiizor.Controls.DungeonComboBox categorydrop;
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel4;
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel6;
+        private ReaLTaiizor.Controls.DungeonTextBox capital;
+        private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel7;
     }
 }
