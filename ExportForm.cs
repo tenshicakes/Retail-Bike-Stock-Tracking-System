@@ -19,24 +19,40 @@ namespace Capstone_Montalan
     public partial class ExportForm : Form
     {
         private List<int> _logIdsToExport;
+
         public ExportForm(List<int> logIds)
         {
             InitializeComponent();
-            _logIdsToExport = logIds;
+            _logIdsToExport = logIds ?? new List<int>();
             LoadDataForPreview();
-            SetupExpoGridStyle();   
+            SetupExpoGridStyle();
         }
-
 
         private void LoadDataForPreview()
         {
+            if (_logIdsToExport.Count == 0)
+                return;
+
             string idList = string.Join(",", _logIdsToExport);
-            // Use the same JOIN query you used for your main grid
-            string query = $@"SELECT l.BatchID, l.LogID, p.ProductName, l.ActionType, l.Quantity, 
-                                 l.UnitPrice, l.TotalPrice, l.LogDate, l.LogDescription, CONVERT(VARCHAR(10), l.LogDate, 112) + '-' + LEFT(CAST(l.BatchID AS VARCHAR(50)), 4) AS BatchReference 
-                          FROM Logs l 
-                          INNER JOIN Products p ON l.ProductID = p.ProductID 
-                          WHERE l.LogID IN ({idList})";
+            string query = $@"SELECT 
+                                l.BatchID, 
+                                l.LogID, 
+                                p.ProductName, 
+                                l.ActionType, 
+                                l.TransactionType,
+                                l.Quantity, 
+                                l.Capital,
+                                l.UnitPrice, 
+                                l.TotalPrice, 
+                                l.LaborFee,
+                                l.GrandPrice,
+                                l.LogDate, 
+                                l.LogDescription, 
+                                CONVERT(VARCHAR(10), l.LogDate, 112) + '-' + LEFT(CAST(l.BatchID AS VARCHAR(50)), 5) AS BatchReference 
+                              FROM Logs l 
+                              INNER JOIN Products p ON l.ProductID = p.ProductID 
+                              WHERE l.LogID IN ({idList})
+                              ORDER BY l.LogDate DESC, l.BatchID, l.LogID ASC";
 
             DataTable dt = DB.GetTable(query);
             exportgrid.DataSource = dt;
@@ -47,22 +63,58 @@ namespace Capstone_Montalan
             UpdateRemovebtn();
         }
 
-        
         private void SetupExpoGridStyle()
         {
-            // Header Text Format
-            
-            exportgrid.Columns["ProductName"].HeaderText = "Product Name";
-            exportgrid.Columns["ActionType"].HeaderText = "Action";
-            exportgrid.Columns["Quantity"].HeaderText = "Quantity";
-            exportgrid.Columns["UnitPrice"].HeaderText = "Unit Price";
-            exportgrid.Columns["TotalPrice"].HeaderText = "Total Price";
-            exportgrid.Columns["LogDate"].HeaderText = "Date & Time";
-            exportgrid.Columns["LogDescription"].HeaderText = "Description";
+            if (exportgrid.Columns.Count == 0)
+                return;
+
+            // Header Text & Display Order
             exportgrid.Columns["BatchReference"].HeaderText = "Batch Ref";
-            exportgrid.Columns["BatchReference"].DisplayIndex = 2;
+            exportgrid.Columns["BatchReference"].DisplayIndex = 0;
 
+            exportgrid.Columns["ProductName"].HeaderText = "Product Name";
+            exportgrid.Columns["ProductName"].DisplayIndex = 1;
 
+            exportgrid.Columns["ActionType"].HeaderText = "Action";
+            exportgrid.Columns["ActionType"].DisplayIndex = 2;
+
+            exportgrid.Columns["TransactionType"].HeaderText = "Transaction";
+            exportgrid.Columns["TransactionType"].DisplayIndex = 3;
+
+            exportgrid.Columns["Quantity"].HeaderText = "Qty";
+            exportgrid.Columns["Quantity"].DisplayIndex = 4;
+            exportgrid.Columns["Quantity"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+
+            exportgrid.Columns["Capital"].HeaderText = "Capital";
+            exportgrid.Columns["Capital"].DisplayIndex = 5;
+            exportgrid.Columns["Capital"].DefaultCellStyle.Format = "N2";
+            exportgrid.Columns["Capital"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
+            exportgrid.Columns["UnitPrice"].HeaderText = "Unit Price";
+            exportgrid.Columns["UnitPrice"].DisplayIndex = 6;
+            exportgrid.Columns["UnitPrice"].DefaultCellStyle.Format = "N2";
+            exportgrid.Columns["UnitPrice"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
+            exportgrid.Columns["TotalPrice"].HeaderText = "Total Price";
+            exportgrid.Columns["TotalPrice"].DisplayIndex = 7;
+            exportgrid.Columns["TotalPrice"].DefaultCellStyle.Format = "N2";
+            exportgrid.Columns["TotalPrice"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
+            exportgrid.Columns["LaborFee"].HeaderText = "Labor Fee";
+            exportgrid.Columns["LaborFee"].DisplayIndex = 8;
+            exportgrid.Columns["LaborFee"].DefaultCellStyle.Format = "N2";
+            exportgrid.Columns["LaborFee"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
+            exportgrid.Columns["GrandPrice"].HeaderText = "Grand Price";
+            exportgrid.Columns["GrandPrice"].DisplayIndex = 9;
+            exportgrid.Columns["GrandPrice"].DefaultCellStyle.Format = "N2";
+            exportgrid.Columns["GrandPrice"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
+            exportgrid.Columns["LogDate"].HeaderText = "Date & Time";
+            exportgrid.Columns["LogDate"].DisplayIndex = 10;
+
+            exportgrid.Columns["LogDescription"].HeaderText = "Description";
+            exportgrid.Columns["LogDescription"].DisplayIndex = 11;
 
             // Background and base settings
             exportgrid.BackgroundColor = Color.White;
@@ -96,13 +148,6 @@ namespace Capstone_Montalan
             exportgrid.RowTemplate.Height = 40;
         }
 
-        
-
-
-
-
-
-
         private void ExportForm_Load(object sender, EventArgs e)
         {
 
@@ -112,7 +157,6 @@ namespace Capstone_Montalan
         {
             this.Close();
         }
-
 
         private void generatebtn_Click(object sender, EventArgs e)
         {
@@ -134,7 +178,7 @@ namespace Capstone_Montalan
                     using (Document document = new Document(pdf))
                     {
                         // Set page margins (top, right, bottom, left) in points
-                        document.SetMargins(36, 36, 36, 36);
+                        document.SetMargins(28, 28, 28, 28);
 
                         // Define fonts
                         PdfFont regularFont = PdfFontFactory.CreateFont(iText.IO.Font.Constants.StandardFonts.HELVETICA);
@@ -153,8 +197,9 @@ namespace Capstone_Montalan
                         headerTable.SetMarginBottom(10);
 
                         // Left side: Title and Metadata
+
                         Cell leftHeaderCell = new Cell().SetBorder(iText.Layout.Borders.Border.NO_BORDER);
-                        leftHeaderCell.Add(new Paragraph("INVENTORY EXPORT REPORT")
+                        leftHeaderCell.Add(new Paragraph("Alvin's Bike Repair Shop : Inventory Report")
                             .SetFont(boldFont)
                             .SetFontSize(16)
                             .SetFontColor(primaryColor)
@@ -168,7 +213,7 @@ namespace Capstone_Montalan
                         Cell rightHeaderCell = new Cell().SetBorder(iText.Layout.Borders.Border.NO_BORDER)
                             .SetTextAlignment(iText.Layout.Properties.TextAlignment.RIGHT);
 
-                        string logoPath = System.IO.Path.Combine(Application.StartupPath, "Resources", "your_logo.png"); // Change path as needed
+                        string logoPath = System.IO.Path.Combine(Application.StartupPath, "Resources", "your_logo.png");
                         if (System.IO.File.Exists(logoPath))
                         {
                             iText.Layout.Element.Image logo = new iText.Layout.Element.Image(iText.IO.Image.ImageDataFactory.Create(logoPath));
@@ -185,12 +230,18 @@ namespace Capstone_Montalan
                         document.Add(divider.SetMarginBottom(15));
 
                         // ==========================
-                        // DATA TABLE SETUP
+                        // DATA TABLE SETUP (Ordered by Visual DisplayIndex)
                         // ==========================
                         List<DataGridViewColumn> visibleColumns = exportgrid.Columns
                             .Cast<DataGridViewColumn>()
                             .Where(c => c.Visible)
+                            .OrderBy(c => c.DisplayIndex)
                             .ToList();
+
+                        HashSet<string> rightAlignedCols = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                        {
+                            "Capital", "UnitPrice", "TotalPrice", "LaborFee", "GrandPrice"
+                        };
 
                         Table table = new Table(visibleColumns.Count);
                         table.SetWidth(iText.Layout.Properties.UnitValue.CreatePercentValue(100));
@@ -199,15 +250,15 @@ namespace Capstone_Montalan
                         foreach (DataGridViewColumn col in visibleColumns)
                         {
                             Cell headerCell = new Cell()
-                                .Add(new Paragraph(col.HeaderText).SetFont(boldFont).SetFontColor(iText.Kernel.Colors.DeviceRgb.WHITE).SetFontSize(9))
+                                .Add(new Paragraph(col.HeaderText).SetFont(boldFont).SetFontColor(iText.Kernel.Colors.DeviceRgb.WHITE).SetFontSize(7.5f))
                                 .SetBackgroundColor(primaryColor)
                                 .SetTextAlignment(iText.Layout.Properties.TextAlignment.CENTER)
-                                .SetPadding(6);
+                                .SetPadding(4);
 
                             table.AddHeaderCell(headerCell);
                         }
 
-                        // Table Rows (With Zebra Striping)
+                        // Table Rows (With Zebra Striping & Formatted Values)
                         bool isAlternate = false;
                         foreach (DataGridViewRow row in exportgrid.Rows)
                         {
@@ -216,11 +267,18 @@ namespace Capstone_Montalan
 
                             foreach (DataGridViewColumn col in visibleColumns)
                             {
-                                string value = row.Cells[col.Index].Value?.ToString() ?? "";
+                                string value = row.Cells[col.Index].FormattedValue?.ToString() ?? "";
+
+                                iText.Layout.Properties.TextAlignment cellAlign = iText.Layout.Properties.TextAlignment.LEFT;
+                                if (rightAlignedCols.Contains(col.Name))
+                                    cellAlign = iText.Layout.Properties.TextAlignment.RIGHT;
+                                else if (string.Equals(col.Name, "Quantity", StringComparison.OrdinalIgnoreCase))
+                                    cellAlign = iText.Layout.Properties.TextAlignment.CENTER;
 
                                 Cell cell = new Cell()
-                                    .Add(new Paragraph(value).SetFont(regularFont).SetFontSize(9))
-                                    .SetPadding(6)
+                                    .Add(new Paragraph(value).SetFont(regularFont).SetFontSize(7.5f))
+                                    .SetTextAlignment(cellAlign)
+                                    .SetPadding(4)
                                     .SetBorder(new iText.Layout.Borders.SolidBorder(borderColor, 0.5f));
 
                                 if (isAlternate)
@@ -243,12 +301,12 @@ namespace Capstone_Montalan
                             .SetFontColor(primaryColor)
                             .SetTextAlignment(iText.Layout.Properties.TextAlignment.RIGHT)
                             .SetMarginTop(10)
-                            .SetMarginBottom(40); // Leaves breathing room before the signature block
+                            .SetMarginBottom(40);
 
                         document.Add(totalParagraph);
 
                         // ==========================
-                        // SIGNATURE / SIGN-OFF BLOCK (Fills empty space nicely)
+                        // SIGNATURE / SIGN-OFF BLOCK
                         // ==========================
                         Table sigTable = new Table(2);
                         sigTable.SetWidth(iText.Layout.Properties.UnitValue.CreatePercentValue(100));
@@ -261,7 +319,7 @@ namespace Capstone_Montalan
                         Cell sigCell2 = new Cell().SetBorder(iText.Layout.Borders.Border.NO_BORDER);
                         sigCell2.Add(new Paragraph("Approved By:").SetFont(regularFont).SetFontSize(9));
                         sigCell2.Add(new Paragraph("\n___________________________________").SetFont(boldFont).SetFontSize(9));
-                        sigCell2.Add(new Paragraph("Manager / Administrator").SetFont(regularFont).SetFontSize(9));
+                        sigCell2.Add(new Paragraph("Owner / Administrator").SetFont(regularFont).SetFontSize(9));
 
                         sigTable.AddCell(sigCell1);
                         sigTable.AddCell(sigCell2);
@@ -280,11 +338,6 @@ namespace Capstone_Montalan
             }
         }
 
-        
-
-
-
-
         private void foxButton2_Click(object sender, EventArgs e)
         {
             if (exportgrid.SelectedRows.Count > 0)
@@ -301,6 +354,8 @@ namespace Capstone_Montalan
 
             removebtn.Enabled = rowCount > 1;
         }
+    }
+}
 
 
         //==========================
@@ -555,8 +610,8 @@ namespace Capstone_Montalan
             }
         }
         */
-    }
-}
+    
+
 
 
 

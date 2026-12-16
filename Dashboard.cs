@@ -588,7 +588,7 @@ namespace Capstone_Montalan
 
         -- 2. All-Time POS Financial Totals
         SELECT
-            ISNULL(SUM(CASE WHEN TransactionType IN ('Retail Checkout', 'Repair') THEN TotalPrice ELSE 0.00 END), 0.00)
+            ISNULL(SUM(CASE WHEN TransactionType IN ('Retail Checkout', 'Repair') THEN TotalPrice + LaborFee ELSE 0.00 END), 0.00)
             - ISNULL(SUM(CASE WHEN TransactionType = 'Return' THEN TotalPrice ELSE 0.00 END), 0.00) AS GrossRevenue,
 
             ISNULL(SUM(CASE WHEN TransactionType = 'Repair' THEN LaborFee ELSE 0.00 END), 0.00) AS LaborRevenue,
@@ -739,7 +739,7 @@ namespace Capstone_Montalan
                             }
                         }
 
-                        // Force ReaLTaiizor label repaints
+                        
                         productlistnum.Refresh();
                         lowstocksnum.Refresh();
                         nostocksnum.Refresh();
@@ -1219,32 +1219,175 @@ namespace Capstone_Montalan
         //===============================
         // DISPLAY PRODUCTS TO LOW STOCK GRID
         //===============================
+
+        private bool _lowStockFiltersInitialized = false;
+        private bool _isUpdatingLowStockFilters = false;
+
+        private void PopulateProductSubCategories(ComboBox subCatCombo, string category)
+        {
+            subCatCombo.Items.Clear();
+            subCatCombo.Items.Add("All");
+
+            switch (category)
+            {
+                case "Whole Bikes":
+                    subCatCombo.Items.Add("Mountain Bikes");
+                    subCatCombo.Items.Add("Road Bikes");
+                    subCatCombo.Items.Add("Fixie Bikes");
+                    subCatCombo.Items.Add("Gravel Bikes");
+                    subCatCombo.Items.Add("Kids Bikes");
+                    subCatCombo.Items.Add("Folding Bikes");
+                    subCatCombo.Items.Add("BMX Bikes");
+                    subCatCombo.Items.Add("Electric Bikes");
+                    subCatCombo.Items.Add("Fat Bikes");
+                    break;
+
+                case "Bike Parts":
+                    subCatCombo.Items.Add("Framesets");
+                    subCatCombo.Items.Add("Cockpit");
+                    subCatCombo.Items.Add("Wheelsets");
+                    subCatCombo.Items.Add("Drivetrain");
+                    subCatCombo.Items.Add("Braking System");
+                    subCatCombo.Items.Add("Miscellaneous");
+                    break;
+
+                case "Accessories":
+                    subCatCombo.Items.Add("Safety Gear");
+                    subCatCombo.Items.Add("Bike Attachments");
+                    subCatCombo.Items.Add("Security");
+                    subCatCombo.Items.Add("Storage");
+                    subCatCombo.Items.Add("Maintenance");
+                    subCatCombo.Items.Add("Miscellaneous");
+                    break;
+
+                case "All":
+                    break;
+            }
+
+            subCatCombo.SelectedIndex = 0;
+        }
+        //========================
+        // LOW STOCK FILTER INITIALIZATION & HANDLERS
+        //========================
+        private void EnsureLowStockFiltersInitialized()
+        {
+            if (!_lowStockFiltersInitialized)
+            {
+                lowstockcat.SelectedIndexChanged -= lowstockcat_SelectedIndexChanged;
+                lowstockcat.SelectedIndexChanged += lowstockcat_SelectedIndexChanged;
+
+                lowstocksubcat.SelectedIndexChanged -= lowstocksubcat_SelectedIndexChanged;
+                lowstocksubcat.SelectedIndexChanged += lowstocksubcat_SelectedIndexChanged;
+
+                lowstocksearch.TextChanged -= lowstocksearch_TextChanged;
+                lowstocksearch.TextChanged += lowstocksearch_TextChanged;
+
+                _lowStockFiltersInitialized = true;
+            }
+
+            if (lowstockcat.Items.Count == 0)
+            {
+                _isUpdatingLowStockFilters = true;
+                lowstockcat.Items.AddRange(new object[] { "All", "Whole Bikes", "Bike Parts", "Accessories" });
+                lowstockcat.SelectedIndex = 0;
+                PopulateProductSubCategories(lowstocksubcat, "All");
+                _isUpdatingLowStockFilters = false;
+            }
+            else if (lowstockcat.SelectedIndex < 0)
+            {
+                _isUpdatingLowStockFilters = true;
+                lowstockcat.SelectedIndex = 0;
+                PopulateProductSubCategories(lowstocksubcat, lowstockcat.SelectedItem?.ToString() ?? "All");
+                _isUpdatingLowStockFilters = false;
+            }
+        }
+
+        private void lowstocksearch_TextChanged(object sender, EventArgs e)
+        {
+            if (_isUpdatingLowStockFilters) return;
+            LoadProductsToLowStockGrid();
+        }
+
+        private void lowstockcat_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isUpdatingLowStockFilters) return;
+
+            _isUpdatingLowStockFilters = true;
+            string selectedCategory = lowstockcat.SelectedItem?.ToString() ?? "All";
+            PopulateProductSubCategories(lowstocksubcat, selectedCategory);
+            _isUpdatingLowStockFilters = false;
+
+            LoadProductsToLowStockGrid();
+        }
+
+        private void lowstocksubcat_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isUpdatingLowStockFilters) return;
+            LoadProductsToLowStockGrid();
+        }
+
         private void LoadProductsToLowStockGrid()
         {
-            string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
-            string query = "SELECT ProductID, ProductName, Category, SubCategory, Capital, Price, Stocks, CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status FROM Products WHERE 1 = 1 AND Stocks > 0 AND Stocks < 3";
+            EnsureLowStockFiltersInitialized();
+
+            bool isAdmin = string.Equals(currentUserRole, "Admin", StringComparison.OrdinalIgnoreCase) ||
+                           string.Equals(currentUserRole, "Owner", StringComparison.OrdinalIgnoreCase);
+
+            string query = @"SELECT 
+        ProductID, 
+        ProductName, 
+        Category, 
+        SubCategory, 
+        Capital, 
+        Price, 
+        Stocks, 
+        CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status 
+     FROM Products 
+     WHERE Stocks > 0 AND Stocks < 3";
+
+            if (!isAdmin)
+            {
+                query += " AND IsActive = 1";
+            }
+
+            List<SqlParameter> parameters = new List<SqlParameter>();
+
+            string selectedCat = lowstockcat.SelectedItem?.ToString() ?? lowstockcat.Text;
+            if (!string.IsNullOrEmpty(selectedCat) && !string.Equals(selectedCat, "All", StringComparison.OrdinalIgnoreCase))
+            {
+                query += " AND Category = @Category";
+                parameters.Add(new SqlParameter("@Category", selectedCat));
+            }
+
+            string selectedSubCat = lowstocksubcat.SelectedItem?.ToString() ?? lowstocksubcat.Text;
+            if (!string.IsNullOrEmpty(selectedSubCat) && !string.Equals(selectedSubCat, "All", StringComparison.OrdinalIgnoreCase))
+            {
+                query += " AND SubCategory = @SubCategory";
+                parameters.Add(new SqlParameter("@SubCategory", selectedSubCat));
+            }
+
+            string searchKeyword = lowstocksearch.Text.Trim();
+            if (!string.IsNullOrEmpty(searchKeyword))
+            {
+                query += " AND (ProductName LIKE @Search OR CAST(ProductID AS VARCHAR(20)) LIKE @Search)";
+                parameters.Add(new SqlParameter("@Search", "%" + searchKeyword + "%"));
+            }
+
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
-                {
-                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
-                    DataTable dt = new DataTable();
-                    adapter.Fill(dt);
-                    lowstockgrid.DataSource = dt;
-                    ApplyProductGridRoleVisibility(lowstockgrid);
-                    lowstockgrid.Columns["ProductID"].HeaderText = "ID";
-                    lowstockgrid.Columns["ProductID"].Width = 40;
-                    lowstockgrid.Columns["ProductName"].HeaderText = "Product Name";
-                    lowstockgrid.Columns["Category"].HeaderText = "Category";
-                    lowstockgrid.Columns["SubCategory"].HeaderText = "Sub-Category";
-                    lowstockgrid.Columns["Capital"].HeaderText = "Capital (PHP)";
-                    lowstockgrid.Columns["Capital"].DefaultCellStyle.Format = "N2";
-                    lowstockgrid.Columns["Capital"].Visible = !IsRestrictedLogsRole();
-                    lowstockgrid.Columns["Price"].HeaderText = "Price (PHP)";
-                    lowstockgrid.Columns["Price"].DefaultCellStyle.Format = "N2";
-                    lowstockgrid.Columns["Stocks"].HeaderText = "Stock Level";
-                    lowstockgrid.Columns["Status"].HeaderText = "Status";
-                }
+                lowstockgrid.DataSource = DB.GetTable(query, parameters.ToArray());
+                ApplyProductGridRoleVisibility(lowstockgrid);
+
+                lowstockgrid.Columns["ProductID"].HeaderText = "ID";
+                lowstockgrid.Columns["ProductID"].Width = 40;
+                lowstockgrid.Columns["ProductName"].HeaderText = "Product Name";
+                lowstockgrid.Columns["Category"].HeaderText = "Category";
+                lowstockgrid.Columns["SubCategory"].HeaderText = "Sub-Category";
+                lowstockgrid.Columns["Price"].HeaderText = "Price (PHP)";
+                lowstockgrid.Columns["Price"].DefaultCellStyle.Format = "N2";
+                lowstockgrid.Columns["Stocks"].HeaderText = "Stock Level";
+
+                lowstockgrid.Refresh();
             }
             catch (Exception ex)
             {
@@ -1379,32 +1522,132 @@ namespace Capstone_Montalan
         //========================
         //DISPLAY PRODUCTS TO NO STOCK GRID
         //========================
+
+        private bool _noStockFiltersInitialized = false;
+        private bool _isUpdatingNoStockFilters = false;
+
+        //========================
+        // NO STOCK FILTER INITIALIZATION & HANDLERS
+        //========================
+        private void EnsureNoStockFiltersInitialized()
+        {
+            if (!_noStockFiltersInitialized)
+            {
+                nostockcat.SelectedIndexChanged -= nostockcat_SelectedIndexChanged;
+                nostockcat.SelectedIndexChanged += nostockcat_SelectedIndexChanged;
+
+                nostocksubcat.SelectedIndexChanged -= nostocksubcat_SelectedIndexChanged;
+                nostocksubcat.SelectedIndexChanged += nostocksubcat_SelectedIndexChanged;
+
+                nostocksearch.TextChanged -= nostocksearch_TextChanged;
+                nostocksearch.TextChanged += nostocksearch_TextChanged;
+
+                _noStockFiltersInitialized = true;
+            }
+
+            if (nostockcat.Items.Count == 0)
+            {
+                _isUpdatingNoStockFilters = true;
+                nostockcat.Items.AddRange(new object[] { "All", "Whole Bikes", "Bike Parts", "Accessories" });
+                nostockcat.SelectedIndex = 0;
+                PopulateProductSubCategories(nostocksubcat, "All");
+                _isUpdatingNoStockFilters = false;
+            }
+            else if (nostockcat.SelectedIndex < 0)
+            {
+                _isUpdatingNoStockFilters = true;
+                nostockcat.SelectedIndex = 0;
+                PopulateProductSubCategories(nostocksubcat, nostockcat.SelectedItem?.ToString() ?? "All");
+                _isUpdatingNoStockFilters = false;
+            }
+        }
+
+        private void nostocksearch_TextChanged(object sender, EventArgs e)
+        {
+            if (_isUpdatingNoStockFilters) return;
+            LoadProductsToNoStockGrid();
+        }
+
+        private void nostockcat_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isUpdatingNoStockFilters) return;
+
+            _isUpdatingNoStockFilters = true;
+            string selectedCategory = nostockcat.SelectedItem?.ToString() ?? "All";
+            PopulateProductSubCategories(nostocksubcat, selectedCategory);
+            _isUpdatingNoStockFilters = false;
+
+            LoadProductsToNoStockGrid();
+        }
+
+        private void nostocksubcat_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isUpdatingNoStockFilters) return;
+            LoadProductsToNoStockGrid();
+        }
+
         private void LoadProductsToNoStockGrid()
         {
-            string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
-            string query = "SELECT ProductID, ProductName, Category, SubCategory, Capital, Price, Stocks, CASE WHEN IsActive = 1 THEN 'Activated' ELSE 'Deactivated' END AS Status FROM Products WHERE Stocks = 0";
+            EnsureNoStockFiltersInitialized();
+
+            bool isAdmin = string.Equals(currentUserRole, "Admin", StringComparison.OrdinalIgnoreCase) ||
+                           string.Equals(currentUserRole, "Owner", StringComparison.OrdinalIgnoreCase);
+
+            string query = @"SELECT 
+        ProductID, 
+        ProductName, 
+        Category, 
+        SubCategory, 
+        Capital, 
+        Price, 
+        Stocks, 
+        CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status 
+     FROM Products 
+     WHERE Stocks = 0";
+
+            if (!isAdmin)
+            {
+                query += " AND IsActive = 1";
+            }
+
+            List<SqlParameter> parameters = new List<SqlParameter>();
+
+            string selectedCat = nostockcat.SelectedItem?.ToString() ?? nostockcat.Text;
+            if (!string.IsNullOrEmpty(selectedCat) && !string.Equals(selectedCat, "All", StringComparison.OrdinalIgnoreCase))
+            {
+                query += " AND Category = @Category";
+                parameters.Add(new SqlParameter("@Category", selectedCat));
+            }
+
+            string selectedSubCat = nostocksubcat.SelectedItem?.ToString() ?? nostocksubcat.Text;
+            if (!string.IsNullOrEmpty(selectedSubCat) && !string.Equals(selectedSubCat, "All", StringComparison.OrdinalIgnoreCase))
+            {
+                query += " AND SubCategory = @SubCategory";
+                parameters.Add(new SqlParameter("@SubCategory", selectedSubCat));
+            }
+
+            string searchKeyword = nostocksearch.Text.Trim();
+            if (!string.IsNullOrEmpty(searchKeyword))
+            {
+                query += " AND (ProductName LIKE @Search OR CAST(ProductID AS VARCHAR(20)) LIKE @Search)";
+                parameters.Add(new SqlParameter("@Search", "%" + searchKeyword + "%"));
+            }
+
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
-                {
-                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
-                    DataTable dt = new DataTable();
-                    adapter.Fill(dt);
-                    nostockgrid.DataSource = dt;
-                    ApplyProductGridRoleVisibility(nostockgrid);
-                    nostockgrid.Columns["ProductID"].HeaderText = "ID";
-                    nostockgrid.Columns["ProductID"].Width = 40;
-                    nostockgrid.Columns["ProductName"].HeaderText = "Product Name";
-                    nostockgrid.Columns["Category"].HeaderText = "Category";
-                    nostockgrid.Columns["SubCategory"].HeaderText = "Sub-Category";
-                    nostockgrid.Columns["Capital"].HeaderText = "Capital (PHP)";
-                    nostockgrid.Columns["Capital"].DefaultCellStyle.Format = "N2";
-                    nostockgrid.Columns["Capital"].Visible = !IsRestrictedLogsRole();
-                    nostockgrid.Columns["Price"].HeaderText = "Price (PHP)";
-                    nostockgrid.Columns["Price"].DefaultCellStyle.Format = "N2";
-                    nostockgrid.Columns["Stocks"].HeaderText = "Stock Level";
-                    nostockgrid.Columns["Status"].HeaderText = "Status";
-                }
+                nostockgrid.DataSource = DB.GetTable(query, parameters.ToArray());
+                ApplyProductGridRoleVisibility(nostockgrid);
+
+                nostockgrid.Columns["ProductID"].HeaderText = "ID";
+                nostockgrid.Columns["ProductID"].Width = 40;
+                nostockgrid.Columns["ProductName"].HeaderText = "Product Name";
+                nostockgrid.Columns["Category"].HeaderText = "Category";
+                nostockgrid.Columns["SubCategory"].HeaderText = "Sub-Category";
+                nostockgrid.Columns["Price"].HeaderText = "Price (PHP)";
+                nostockgrid.Columns["Price"].DefaultCellStyle.Format = "N2";
+                nostockgrid.Columns["Stocks"].HeaderText = "Stock Level";
+
+                nostockgrid.Refresh();
             }
             catch (Exception ex)
             {
@@ -1620,15 +1863,16 @@ namespace Capstone_Montalan
             _isUpdatingLogsFilters = true;
             transactype.Items.Clear();
 
-            bool isAdmin = string.Equals(currentUserRole, "Admin", StringComparison.OrdinalIgnoreCase);
-            bool isOwner = string.Equals(currentUserRole, "Owner", StringComparison.OrdinalIgnoreCase);
+            bool isAdminOrOwner = string.Equals(currentUserRole, "Admin", StringComparison.OrdinalIgnoreCase) ||
+                                  string.Equals(currentUserRole, "Owner", StringComparison.OrdinalIgnoreCase);
             bool isStaff = string.Equals(currentUserRole, "Staff", StringComparison.OrdinalIgnoreCase);
             bool isMechanic = string.Equals(currentUserRole, "Mechanic", StringComparison.OrdinalIgnoreCase);
 
-            if (isAdmin)
+            if (isAdminOrOwner)
             {
                 transactype.Items.Add("All");
                 transactype.Items.Add("Retail Checkout");
+                transactype.Items.Add("Repair");
                 transactype.Items.Add("Replenish Stocks");
                 transactype.Items.Add("Customer Returns");
                 transactype.Items.Add("Damaged / Lost");
@@ -1638,12 +1882,6 @@ namespace Capstone_Montalan
                 transactype.Items.Add("All");
                 transactype.Items.Add("Retail Checkout");
                 transactype.Items.Add("Customer Returns");
-            }
-            else if (isOwner)
-            {
-                transactype.Items.Add("All");
-                transactype.Items.Add("Replenish Stocks");
-                transactype.Items.Add("Damaged / Lost");
             }
             else if (isMechanic)
             {
@@ -1813,25 +2051,16 @@ namespace Capstone_Montalan
 
             // 3. Role-Enforced Transaction Type Filter
             string selectedTrans = transactype.SelectedItem?.ToString();
-            bool isAdmin = string.Equals(currentUserRole, "Admin", StringComparison.OrdinalIgnoreCase);
             bool isStaff = string.Equals(currentUserRole, "Staff", StringComparison.OrdinalIgnoreCase);
-            bool isOwner = string.Equals(currentUserRole, "Owner", StringComparison.OrdinalIgnoreCase);
             bool isMechanic = string.Equals(currentUserRole, "Mechanic", StringComparison.OrdinalIgnoreCase);
 
             if (string.IsNullOrEmpty(selectedTrans) || string.Equals(selectedTrans, "All", StringComparison.OrdinalIgnoreCase))
             {
-                // Even on "All", strictly enforce role boundaries so hidden types never leak into logsgrid
-                if (isAdmin)
-                {
-                    gridFilters.Add("TransactionType IN ('Retail Checkout', 'Replenish', 'Return', 'Damaged / Lost')");
-                }
-                else if (isStaff)
+                // Admin and Owner see all transaction types for full audit & report reconciliation;
+                // Staff and Mechanic remain strictly restricted to their assigned workflows.
+                if (isStaff)
                 {
                     gridFilters.Add("TransactionType IN ('Retail Checkout', 'Return')");
-                }
-                else if (isOwner)
-                {
-                    gridFilters.Add("TransactionType IN ('Replenish', 'Damaged / Lost')");
                 }
                 else if (isMechanic)
                 {
@@ -1902,7 +2131,7 @@ namespace Capstone_Montalan
                 }
                 else if (string.Equals(tType, "Repair", StringComparison.OrdinalIgnoreCase))
                 {
-                    grossRevenue += totalPrice;
+                    grossRevenue += (totalPrice + laborFee);
                     laborRevenue += laborFee;
                     productCapitalCogs += (capital * qty);
                 }
@@ -1942,27 +2171,28 @@ namespace Capstone_Montalan
 
             string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
             string query = @"SELECT 
-                        l.LogID, 
-                        p.Category, 
-                        p.SubCategory, 
-                        u.Username, 
-                        p.ProductID, 
-                        p.ProductName, 
-                        l.ActionType, 
-                        l.TransactionType,
-                        l.Quantity, 
-                        l.Capital,
-                        l.UnitPrice, 
-                        l.LaborFee,
-                        l.TotalPrice, 
-                        l.LogDate, 
-                        l.LogDescription, 
-                        l.BatchID, 
-                        CONVERT(VARCHAR(10), l.LogDate, 112) + '-' + LEFT(CAST(l.BatchID AS VARCHAR(50)), 5) AS BatchReference 
-                     FROM Logs l 
-                     INNER JOIN Products p ON l.ProductID = p.ProductID 
-                     INNER JOIN Users u ON l.UserID = u.UserID 
-                     ORDER BY l.LogDate DESC";
+                l.LogID, 
+                p.Category, 
+                p.SubCategory, 
+                u.Username, 
+                p.ProductID, 
+                p.ProductName, 
+                l.ActionType, 
+                l.TransactionType,
+                l.Quantity, 
+                l.Capital,
+                l.UnitPrice, 
+                l.TotalPrice,
+                l.LaborFee,
+                l.GrandPrice,
+                l.LogDate, 
+                l.LogDescription, 
+                l.BatchID, 
+                CONVERT(VARCHAR(10), l.LogDate, 112) + '-' + LEFT(CAST(l.BatchID AS VARCHAR(50)), 5) AS BatchReference 
+             FROM Logs l 
+             INNER JOIN Products p ON l.ProductID = p.ProductID 
+             INNER JOIN Users u ON l.UserID = u.UserID 
+             ORDER BY l.LogDate DESC, l.BatchID, l.LogID ASC";
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
@@ -1971,19 +2201,8 @@ namespace Capstone_Montalan
                     DataTable dt = new DataTable();
                     adapter.Fill(dt);
                     logsgrid.DataSource = dt;
+
                     bool canViewCostAndStatus = !IsRestrictedLogsRole();
-
-                    if (logsgrid.Columns.Contains("Capital"))
-                    {
-                        logsgrid.Columns["Capital"].HeaderText = "Capital";
-                        logsgrid.Columns["Capital"].DefaultCellStyle.Format = "N2";
-                        logsgrid.Columns["Capital"].Visible = canViewCostAndStatus;
-                    }
-
-                    if (logsgrid.Columns.Contains("Status"))
-                    {
-                        logsgrid.Columns["Status"].Visible = canViewCostAndStatus;
-                    }
 
                     string[] hiddenCols = { "LogDescription", "ProductID", "Username", "Category", "SubCategory", "LogID", "BatchID" };
                     foreach (string colName in hiddenCols)
@@ -2009,16 +2228,19 @@ namespace Capstone_Montalan
 
                     logsgrid.Columns["Capital"].HeaderText = "Capital";
                     logsgrid.Columns["Capital"].DefaultCellStyle.Format = "N2";
-                    logsgrid.Columns["Capital"].Visible = !IsRestrictedLogsRole();
+                    logsgrid.Columns["Capital"].Visible = canViewCostAndStatus;
 
                     logsgrid.Columns["UnitPrice"].HeaderText = "Unit Price";
                     logsgrid.Columns["UnitPrice"].DefaultCellStyle.Format = "N2";
 
+                    logsgrid.Columns["TotalPrice"].HeaderText = "Total Price";
+                    logsgrid.Columns["TotalPrice"].DefaultCellStyle.Format = "N2";
+
                     logsgrid.Columns["LaborFee"].HeaderText = "Labor Fee";
                     logsgrid.Columns["LaborFee"].DefaultCellStyle.Format = "N2";
 
-                    logsgrid.Columns["TotalPrice"].HeaderText = "Total Price";
-                    logsgrid.Columns["TotalPrice"].DefaultCellStyle.Format = "N2";
+                    logsgrid.Columns["GrandPrice"].HeaderText = "Grand Price";
+                    logsgrid.Columns["GrandPrice"].DefaultCellStyle.Format = "N2";
 
                     logsgrid.Columns["LogDate"].HeaderText = "Date & Time";
 
@@ -2321,7 +2543,7 @@ namespace Capstone_Montalan
                     typeUnitCount[tType] += qty;
                     typeCapitalSum[tType] += lineCapital;
                     typeLaborSum[tType] += laborFee;
-                    typeTotalSum[tType] += totalPrice;
+                    typeTotalSum[tType] += (totalPrice + laborFee);
                 }
 
                 if (string.Equals(tType, "Retail Checkout", StringComparison.OrdinalIgnoreCase))
@@ -2331,7 +2553,7 @@ namespace Capstone_Montalan
                 }
                 else if (string.Equals(tType, "Repair", StringComparison.OrdinalIgnoreCase))
                 {
-                    grossRevenue += totalPrice;
+                    grossRevenue += (totalPrice + laborFee);
                     laborRevenue += laborFee;
                     productCapitalCogs += lineCapital;
                 }
@@ -2491,11 +2713,11 @@ namespace Capstone_Montalan
                     .SetFontColor(navyColor)
                     .SetMarginBottom(6));
 
-                Table ledgerTable = new Table(UnitValue.CreatePercentArray(new float[] { 14f, 13f, 23f, 13f, 6f, 10f, 10f, 11f }))
+                Table ledgerTable = new Table(UnitValue.CreatePercentArray(new float[] { 13f, 12f, 21f, 12f, 5f, 9f, 9f, 9f, 10f }))
                     .UseAllAvailableWidth()
                     .SetMarginBottom(16);
 
-                string[] lHeaders = { "DATE & TIME", "BATCH REF", "PRODUCT", "TYPE", "QTY", "CAPITAL", "LABOR", "TOTAL" };
+                string[] lHeaders = { "DATE & TIME", "BATCH REF", "PRODUCT", "TYPE", "QTY", "CAPITAL", "LABOR", "TOTAL", "GRAND" };
                 TextAlignment[] lAlign =
                 {
             TextAlignment.LEFT,
@@ -2505,16 +2727,17 @@ namespace Capstone_Montalan
             TextAlignment.CENTER,
             TextAlignment.RIGHT,
             TextAlignment.RIGHT,
+            TextAlignment.RIGHT,
             TextAlignment.RIGHT
         };
 
                 for (int i = 0; i < lHeaders.Length; i++)
                 {
-                    ledgerTable.AddHeaderCell(CreatePdfHeaderCell(lHeaders[i], boldFont, navyColor, lAlign[i], 7.5f));
+                    ledgerTable.AddHeaderCell(CreatePdfHeaderCell(lHeaders[i], boldFont, navyColor, lAlign[i], 7f));
                 }
 
-                // Order chronological ascending inside the ledger for clean audit reading
-                DataRow[] orderedRows = filteredLogs.Select("", "LogDate ASC");
+                // Order chronologically while keeping multi-item batches grouped with Row 1 on top
+                DataRow[] orderedRows = filteredLogs.Select("", "LogDate ASC, BatchID ASC, LogID ASC");
                 for (int i = 0; i < orderedRows.Length; i++)
                 {
                     DataRow r = orderedRows[i];
@@ -2524,19 +2747,21 @@ namespace Capstone_Montalan
                     string batchRef = r["BatchReference"]?.ToString() ?? "";
                     string prodName = r["ProductName"]?.ToString() ?? "";
                     string tType = r["TransactionType"]?.ToString() ?? "";
-                    int qty = Convert.ToInt32(r["Quantity"]);
-                    decimal lineCap = Convert.ToDecimal(r["Capital"]) * qty;
-                    decimal labor = Convert.ToDecimal(r["LaborFee"]);
-                    decimal total = Convert.ToDecimal(r["TotalPrice"]);
+                    int qty = r["Quantity"] != DBNull.Value ? Convert.ToInt32(r["Quantity"]) : 0;
+                    decimal lineCap = (r["Capital"] != DBNull.Value ? Convert.ToDecimal(r["Capital"]) : 0m) * qty;
+                    decimal labor = r["LaborFee"] != DBNull.Value ? Convert.ToDecimal(r["LaborFee"]) : 0m;
+                    decimal total = r["TotalPrice"] != DBNull.Value ? Convert.ToDecimal(r["TotalPrice"]) : 0m;
+                    decimal grand = r["GrandPrice"] != DBNull.Value ? Convert.ToDecimal(r["GrandPrice"]) : 0m;
 
-                    ledgerTable.AddCell(CreatePdfBodyCell(dtVal.ToString("MM/dd/yy hh:mm tt"), regularFont, rowBg, borderGray, TextAlignment.LEFT, 7.5f));
-                    ledgerTable.AddCell(CreatePdfBodyCell(batchRef, regularFont, rowBg, borderGray, TextAlignment.LEFT, 7.5f));
-                    ledgerTable.AddCell(CreatePdfBodyCell(prodName, boldFont, rowBg, borderGray, TextAlignment.LEFT, 7.5f));
-                    ledgerTable.AddCell(CreatePdfBodyCell(tType, regularFont, rowBg, borderGray, TextAlignment.LEFT, 7.5f));
-                    ledgerTable.AddCell(CreatePdfBodyCell(qty.ToString(), regularFont, rowBg, borderGray, TextAlignment.CENTER, 7.5f));
-                    ledgerTable.AddCell(CreatePdfBodyCell($"{lineCap:N2}", regularFont, rowBg, borderGray, TextAlignment.RIGHT, 7.5f));
-                    ledgerTable.AddCell(CreatePdfBodyCell($"{labor:N2}", regularFont, rowBg, borderGray, TextAlignment.RIGHT, 7.5f));
-                    ledgerTable.AddCell(CreatePdfBodyCell($"{total:N2}", boldFont, rowBg, borderGray, TextAlignment.RIGHT, 7.5f));
+                    ledgerTable.AddCell(CreatePdfBodyCell(dtVal.ToString("MM/dd/yy hh:mm tt"), regularFont, rowBg, borderGray, TextAlignment.LEFT, 7f));
+                    ledgerTable.AddCell(CreatePdfBodyCell(batchRef, regularFont, rowBg, borderGray, TextAlignment.LEFT, 7f));
+                    ledgerTable.AddCell(CreatePdfBodyCell(prodName, boldFont, rowBg, borderGray, TextAlignment.LEFT, 7f));
+                    ledgerTable.AddCell(CreatePdfBodyCell(tType, regularFont, rowBg, borderGray, TextAlignment.LEFT, 7f));
+                    ledgerTable.AddCell(CreatePdfBodyCell(qty.ToString(), regularFont, rowBg, borderGray, TextAlignment.CENTER, 7f));
+                    ledgerTable.AddCell(CreatePdfBodyCell($"{lineCap:N2}", regularFont, rowBg, borderGray, TextAlignment.RIGHT, 7f));
+                    ledgerTable.AddCell(CreatePdfBodyCell($"{labor:N2}", regularFont, rowBg, borderGray, TextAlignment.RIGHT, 7f));
+                    ledgerTable.AddCell(CreatePdfBodyCell($"{total:N2}", regularFont, rowBg, borderGray, TextAlignment.RIGHT, 7f));
+                    ledgerTable.AddCell(CreatePdfBodyCell($"{grand:N2}", boldFont, rowBg, borderGray, TextAlignment.RIGHT, 7f));
                 }
 
                 document.Add(ledgerTable);

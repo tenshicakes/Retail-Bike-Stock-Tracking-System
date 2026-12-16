@@ -813,18 +813,14 @@ namespace Capstone_Montalan
                     decimal capital = Convert.ToDecimal(row["Capital"]);
                     decimal price = Convert.ToDecimal(row["Price"]);
 
-                    // Save LaborFee only on the first row of the batch to avoid double-counting
-                    decimal rowLaborFee = (dbTransactionType == "Repair" && i == 0) ? laborFee : 0.00m;
+                    bool isRevenueOrRefund = dbTransactionType == "Retail Checkout" ||
+                                             dbTransactionType == "Repair" ||
+                                             dbTransactionType == "Return";
 
-                    decimal rowTotalPrice;
-                    if (dbTransactionType == "Retail Checkout" || dbTransactionType == "Repair" || dbTransactionType == "Return")
-                    {
-                        rowTotalPrice = (price * qty) + rowLaborFee;
-                    }
-                    else
-                    {
-                        rowTotalPrice = 0.00m;
-                    }
+                    // LaborFee and GrandPrice are stored ONLY on the first row (i == 0) of the batch
+                    decimal rowLaborFee = (dbTransactionType == "Repair" && i == 0) ? laborFee : 0.00m;
+                    decimal rowTotalPrice = isRevenueOrRefund ? (price * qty) : 0.00m;
+                    decimal rowGrandPrice = (isRevenueOrRefund && i == 0) ? grandTotal : 0.00m;
 
                     string updateQuery = (_action == "Stock-in")
                         ? "UPDATE Products SET Stocks = Stocks + @qty WHERE ProductID = @id"
@@ -838,9 +834,9 @@ namespace Capstone_Montalan
                     });
 
                     string logQuery = @"INSERT INTO Logs 
-                                        (UserID, ProductID, ActionType, TransactionType, Quantity, Capital, UnitPrice, LaborFee, TotalPrice, LogDate, LogDescription, BatchID) 
+                                        (UserID, ProductID, ActionType, TransactionType, Quantity, Capital, UnitPrice, LaborFee, TotalPrice, GrandPrice, LogDate, LogDescription, BatchID) 
                                         VALUES 
-                                        (@uid, @pid, @action, @transtype, @qty, @capital, @uprice, @laborfee, @totalprice, @date, @desc, @batchid)";
+                                        (@uid, @pid, @action, @transtype, @qty, @capital, @uprice, @laborfee, @totalprice, @grandprice, @date, @desc, @batchid)";
 
                     queries.Add(logQuery);
                     parameterList.Add(new SqlParameter[]
@@ -854,6 +850,7 @@ namespace Capstone_Montalan
                         new SqlParameter("@uprice", price),
                         new SqlParameter("@laborfee", rowLaborFee),
                         new SqlParameter("@totalprice", rowTotalPrice),
+                        new SqlParameter("@grandprice", rowGrandPrice),
                         new SqlParameter("@date", logTimestamp),
                         new SqlParameter("@desc", notesText),
                         new SqlParameter("@batchid", _currentBatchID)
