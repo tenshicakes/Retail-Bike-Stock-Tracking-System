@@ -950,8 +950,8 @@ namespace Capstone_Montalan
             try
             {
                 string receiptsFolder = GetReceiptsFolderPath();
-                string shortBatch = _currentBatchID.ToString("N").Substring(0, 8).ToUpperInvariant();
-                string fileName = $"Receipt_{timestamp:yyyyMMdd_HHmmss}_{shortBatch}.pdf";
+                string batchRef = $"{timestamp:yyyyMMdd}-{_currentBatchID.ToString().Substring(0, 5).ToUpperInvariant()}";
+                string fileName = $"Receipt_{batchRef}_{timestamp:HHmmss}.pdf";
                 string pdfPath = IOPath.Combine(receiptsFolder, fileName);
 
                 DeviceRgb navyColor = new DeviceRgb(12, 17, 44);
@@ -999,7 +999,7 @@ namespace Capstone_Montalan
                         .SetFontSize(12)
                         .SetFontColor(ColorConstants.WHITE)
                         .SetMarginBottom(3));
-                    badgeCell.Add(new Paragraph($"Receipt #: {shortBatch}")
+                    badgeCell.Add(new Paragraph($"Receipt #: {batchRef}")
                         .SetFont(regularFont)
                         .SetFontSize(9.5f)
                         .SetFontColor(new DeviceRgb(210, 218, 232))
@@ -1018,7 +1018,7 @@ namespace Capstone_Montalan
                         .SetBackgroundColor(softFill)
                         .SetBorder(new SolidBorder(borderGray, 0.75f))
                         .SetPadding(12);
-                    leftMeta.Add(CreateMetaLine("Batch Reference:", _currentBatchID.ToString().ToUpperInvariant(), boldFont, regularFont));
+                    leftMeta.Add(CreateMetaLine("Batch Reference:", batchRef, boldFont, regularFont));
                     leftMeta.Add(CreateMetaLine("Date & Time:", timestamp.ToString("MMMM dd, yyyy  hh:mm:ss tt"), boldFont, regularFont));
                     leftMeta.Add(CreateMetaLine("Transaction Type:", transactionType.ToUpperInvariant(), boldFont, regularFont));
 

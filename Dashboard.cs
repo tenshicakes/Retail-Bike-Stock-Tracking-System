@@ -2049,15 +2049,13 @@ namespace Capstone_Montalan
                 gridFilters.Add($"SubCategory = '{subCategory.Replace("'", "''")}'");
             }
 
-            // 3. Role-Enforced Transaction Type Filter
+            // 3. Role-Enforced Transaction Type & User Accountability Filter
             string selectedTrans = transactype.SelectedItem?.ToString();
             bool isStaff = string.Equals(currentUserRole, "Staff", StringComparison.OrdinalIgnoreCase);
             bool isMechanic = string.Equals(currentUserRole, "Mechanic", StringComparison.OrdinalIgnoreCase);
 
             if (string.IsNullOrEmpty(selectedTrans) || string.Equals(selectedTrans, "All", StringComparison.OrdinalIgnoreCase))
             {
-                // Admin and Owner see all transaction types for full audit & report reconciliation;
-                // Staff and Mechanic remain strictly restricted to their assigned workflows.
                 if (isStaff)
                 {
                     gridFilters.Add("TransactionType IN ('Retail Checkout', 'Return')");
@@ -2065,12 +2063,20 @@ namespace Capstone_Montalan
                 else if (isMechanic)
                 {
                     gridFilters.Add("TransactionType = 'Repair'");
+                    gridFilters.Add("TransactionType = 'Repair'");
                 }
             }
             else
             {
                 string dbTrans = MapUiTransactionFilterToDb(selectedTrans);
                 gridFilters.Add($"TransactionType = '{dbTrans.Replace("'", "''")}'");
+            }
+
+            // Lock Staff and Mechanic strictly to transactions they personally processed;
+            // Admin and Owner retain full shop-wide audit visibility across all users.
+            if (isStaff || isMechanic)
+            {
+                gridFilters.Add($"UserID = {GlobalVariables.storeduserid}");
             }
 
             // 4. Date Range Filter (From & To DateTimePickers)
@@ -2172,6 +2178,7 @@ namespace Capstone_Montalan
             string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
             string query = @"SELECT 
                 l.LogID, 
+                l.UserID,
                 p.Category, 
                 p.SubCategory, 
                 u.Username, 
@@ -2204,7 +2211,7 @@ namespace Capstone_Montalan
 
                     bool canViewCostAndStatus = !IsRestrictedLogsRole();
 
-                    string[] hiddenCols = { "LogDescription", "ProductID", "Username", "Category", "SubCategory", "LogID", "BatchID" };
+                    string[] hiddenCols = { "LogDescription", "ProductID", "UserID", "Username", "Category", "SubCategory", "LogID", "BatchID" };
                     foreach (string colName in hiddenCols)
                     {
                         if (logsgrid.Columns[colName] != null)
@@ -2322,9 +2329,11 @@ namespace Capstone_Montalan
         //========================
         private void exportbtn_Click(object sender, EventArgs e)
         {
-            if (logsgrid.SelectedRows.Count == 0)
+            int displayedRowCount = logsgrid.Rows.Cast<DataGridViewRow>().Count(r => !r.IsNewRow);
+
+            if (displayedRowCount == 0)
             {
-                ExportNoSelect exportnoselect = new ExportNoSelect("Please select at least one log to export.");
+                ExportNoSelect exportnoselect = new ExportNoSelect("There are no displayed logs to export.");
                 exportnoselect.ShowDialog();
                 return;
             }
@@ -2332,10 +2341,16 @@ namespace Capstone_Montalan
             List<int> selectedLogIds = new List<int>();
             foreach (DataGridViewRow row in logsgrid.SelectedRows)
             {
-                selectedLogIds.Add(Convert.ToInt32(row.Cells["LogID"].Value));
+                if (!row.IsNewRow && row.Cells["LogID"].Value != null && row.Cells["LogID"].Value != DBNull.Value)
+                {
+                    selectedLogIds.Add(Convert.ToInt32(row.Cells["LogID"].Value));
+                }
             }
 
-            ExportPrompt prompt = new ExportPrompt("How would you like to export the selected logs?");
+            ExportPrompt prompt = new ExportPrompt(
+                "How would you like to export the logs?",
+                hasSelection: selectedLogIds.Count > 0
+            );
             prompt.ShowDialog();
 
             List<int> finalIdsToExport = new List<int>();
@@ -2348,10 +2363,23 @@ namespace Capstone_Montalan
             {
                 finalIdsToExport = GetFullBatchLogIds(selectedLogIds);
             }
+            else if (prompt.UserChoice == "All")
+            {
+                foreach (DataGridViewRow row in logsgrid.Rows)
+                {
+                    if (!row.IsNewRow && row.Cells["LogID"].Value != null && row.Cells["LogID"].Value != DBNull.Value)
+                    {
+                        finalIdsToExport.Add(Convert.ToInt32(row.Cells["LogID"].Value));
+                    }
+                }
+            }
             else
             {
                 return;
             }
+
+            if (finalIdsToExport.Count == 0)
+                return;
 
             ExportForm exportForm = new ExportForm(finalIdsToExport);
             exportForm.ShowDialog();

@@ -31,6 +31,7 @@
             this.selectedbtn = new ReaLTaiizor.Controls.FoxButton();
             this.batchbtn = new ReaLTaiizor.Controls.FoxButton();
             this.messagelbl = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.exportallbtn = new ReaLTaiizor.Controls.FoxButton();
             this.SuspendLayout();
             // 
             // selectedbtn
@@ -68,7 +69,7 @@
             this.batchbtn.EnabledCalc = true;
             this.batchbtn.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.batchbtn.ForeColor = System.Drawing.Color.White;
-            this.batchbtn.Location = new System.Drawing.Point(209, 41);
+            this.batchbtn.Location = new System.Drawing.Point(179, 41);
             this.batchbtn.Margin = new System.Windows.Forms.Padding(3, 3, 25, 3);
             this.batchbtn.Name = "batchbtn";
             this.batchbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
@@ -84,22 +85,43 @@
             this.messagelbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
             this.messagelbl.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
             this.messagelbl.LineColor = System.Drawing.Color.Transparent;
-            this.messagelbl.Location = new System.Drawing.Point(24, 6);
+            this.messagelbl.Location = new System.Drawing.Point(76, 6);
             this.messagelbl.Name = "messagelbl";
             this.messagelbl.Size = new System.Drawing.Size(324, 29);
             this.messagelbl.TabIndex = 2;
             this.messagelbl.Text = "How would you like to export the selected logs?";
             // 
+            // exportallbtn
+            // 
+            this.exportallbtn.BackColor = System.Drawing.Color.Transparent;
+            this.exportallbtn.BaseColor = System.Drawing.Color.Black;
+            this.exportallbtn.BorderColor = System.Drawing.Color.Transparent;
+            this.exportallbtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.exportallbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.exportallbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.exportallbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.exportallbtn.DownColor = System.Drawing.Color.Gray;
+            this.exportallbtn.EnabledCalc = true;
+            this.exportallbtn.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.exportallbtn.ForeColor = System.Drawing.Color.White;
+            this.exportallbtn.Location = new System.Drawing.Point(327, 41);
+            this.exportallbtn.Margin = new System.Windows.Forms.Padding(3, 3, 25, 3);
+            this.exportallbtn.Name = "exportallbtn";
+            this.exportallbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.exportallbtn.Size = new System.Drawing.Size(129, 36);
+            this.exportallbtn.TabIndex = 3;
+            this.exportallbtn.Text = "Export All";
+            // 
             // ExportPrompt
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(372, 89);
+            this.ClientSize = new System.Drawing.Size(483, 89);
+            this.Controls.Add(this.exportallbtn);
             this.Controls.Add(this.messagelbl);
             this.Controls.Add(this.batchbtn);
             this.Controls.Add(this.selectedbtn);
             this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(388, 128);
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(388, 128);
             this.Name = "ExportPrompt";
@@ -116,5 +138,6 @@
         private ReaLTaiizor.Controls.FoxButton selectedbtn;
         private ReaLTaiizor.Controls.FoxButton batchbtn;
         private ReaLTaiizor.Controls.FoxBigLabel messagelbl;
+        private ReaLTaiizor.Controls.FoxButton exportallbtn;
     }
 }
