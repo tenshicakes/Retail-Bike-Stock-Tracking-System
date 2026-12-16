@@ -116,14 +116,15 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(483, 89);
+            this.ClientSize = new System.Drawing.Size(489, 89);
             this.Controls.Add(this.exportallbtn);
             this.Controls.Add(this.messagelbl);
             this.Controls.Add(this.batchbtn);
             this.Controls.Add(this.selectedbtn);
             this.MaximizeBox = false;
+            this.MaximumSize = new System.Drawing.Size(505, 128);
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(388, 128);
+            this.MinimumSize = new System.Drawing.Size(505, 128);
             this.Name = "ExportPrompt";
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
