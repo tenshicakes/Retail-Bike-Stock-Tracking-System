@@ -34,8 +34,10 @@ namespace Capstone_Montalan
         private string _action;
         private string _currentUserRole;
         private Guid _currentBatchID;
+        private bool _isPureLaborRepair = false;
 
         public string CurrentAction => _action;
+        public bool IsPureLaborRepair => _isPureLaborRepair;
 
         private class ReceiptLineItem
         {
@@ -46,13 +48,14 @@ namespace Capstone_Montalan
             public decimal LineTotal => Quantity * UnitPrice;
         }
 
-        public LogInfoForm(DataTable data, string action)
+        public LogInfoForm(DataTable data, string action, bool isPureLaborRepair = false)
         {
             InitializeComponent();
             SetupGridStyle();
 
             _currentBatchID = Guid.NewGuid();
             _action = action;
+            _isPureLaborRepair = isPureLaborRepair;
             _currentUserRole = FetchCurrentUserRole();
 
             InitializeDataTableSchema();
@@ -204,7 +207,13 @@ namespace Capstone_Montalan
             userorname.Text = GlobalVariables.storedusername;
             dateandtime.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
 
+            if (_isPureLaborRepair)
+            {
+                this.Text = "Repair Service (No Parts)";
+            }
+
             PopulateTransactionTypes();
+            transactype.Enabled = !_isPureLaborRepair;
 
             if (logformgrid.Columns.Count == 0)
             {
@@ -212,7 +221,7 @@ namespace Capstone_Montalan
             }
 
             logformgrid.DataSource = _dataToProcess;
-            logformgrid.ReadOnly = false;
+            logformgrid.ReadOnly = _isPureLaborRepair;
 
             ConfigureGridColumns();
             UpdateDeleteButtonState();
@@ -347,11 +356,12 @@ namespace Capstone_Montalan
             if (stocksCol != null)
             {
                 stocksCol.HeaderText = "Stocks";
+                stocksCol.Visible = !_isPureLaborRepair;
             }
 
             bool canViewCostAndStatus =
-            !string.Equals(_currentUserRole, "Staff", StringComparison.OrdinalIgnoreCase) &&
-            !string.Equals(_currentUserRole, "Mechanic", StringComparison.OrdinalIgnoreCase);
+                !string.Equals(_currentUserRole, "Staff", StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(_currentUserRole, "Mechanic", StringComparison.OrdinalIgnoreCase);
 
             DataGridViewColumn capitalCol = FindColumn("Capital");
             if (capitalCol != null)
@@ -378,11 +388,19 @@ namespace Capstone_Montalan
             if (qtyCol != null)
             {
                 qtyCol.HeaderText = "Quantity";
-                qtyCol.ReadOnly = false;
-                qtyCol.DefaultCellStyle.BackColor = Color.White;
-                qtyCol.DefaultCellStyle.ForeColor = Color.Black;
-                qtyCol.DefaultCellStyle.SelectionBackColor = Color.White;
-                qtyCol.DefaultCellStyle.SelectionForeColor = Color.Black;
+
+                if (_isPureLaborRepair)
+                {
+                    qtyCol.ReadOnly = true;
+                }
+                else
+                {
+                    qtyCol.ReadOnly = false;
+                    qtyCol.DefaultCellStyle.BackColor = Color.White;
+                    qtyCol.DefaultCellStyle.ForeColor = Color.Black;
+                    qtyCol.DefaultCellStyle.SelectionBackColor = Color.White;
+                    qtyCol.DefaultCellStyle.SelectionForeColor = Color.Black;
+                }
             }
         }
 
@@ -403,6 +421,10 @@ namespace Capstone_Montalan
         public void AddItems(DataTable incomingItems)
         {
             if (incomingItems == null || incomingItems.Rows.Count == 0)
+                return;
+
+            // Lock pure-labor mode strictly to the single system service item
+            if (_isPureLaborRepair && _dataToProcess.Rows.Count >= 1)
                 return;
 
             List<string> stockLimitReached = new List<string>();
@@ -439,6 +461,9 @@ namespace Capstone_Montalan
                 {
                     _dataToProcess.Rows.Add(productId, productName, stocks, capital, price, 1);
                 }
+
+                if (_isPureLaborRepair)
+                    break;
             }
 
             logformgrid.Refresh();
@@ -492,6 +517,12 @@ namespace Capstone_Montalan
 
         private void UpdateDeleteButtonState()
         {
+            if (_isPureLaborRepair)
+            {
+                deleterow.Enabled = false;
+                return;
+            }
+
             int totalRows = _dataToProcess != null ? _dataToProcess.Rows.Count : 0;
             int selectedCount = logformgrid.SelectedRows.Count;
 
@@ -535,6 +566,9 @@ namespace Capstone_Montalan
 
         private void deleterow_Click(object sender, EventArgs e)
         {
+            if (_isPureLaborRepair)
+                return;
+
             int totalRows = _dataToProcess.Rows.Count;
             int selectedCount = logformgrid.SelectedRows.Count;
 
@@ -669,8 +703,9 @@ namespace Capstone_Montalan
             if (paymentcard.Visible)
             {
                 bool isValidPaid = decimal.TryParse(amountpaid_txtbox.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out decimal amountPaid);
+                bool meetsPureLaborRule = !_isPureLaborRepair || laborFee > 0m;
 
-                if (isValidPaid && amountPaid >= grandTotal)
+                if (isValidPaid && amountPaid >= grandTotal && meetsPureLaborRule)
                 {
                     decimal change = amountPaid - grandTotal;
                     changeduelbl.Text = "PHP " + change.ToString("N2");
@@ -741,7 +776,7 @@ namespace Capstone_Montalan
                     return;
                 }
 
-                if (_action == "Stock-out" && qtyToProcess > currentStock)
+                if (!_isPureLaborRepair && _action == "Stock-out" && qtyToProcess > currentStock)
                 {
                     MessageBox.Show(
                         $"Cannot deduct {qtyToProcess} from {row["ProductName"]}. Only {currentStock} in stock.",
@@ -767,7 +802,16 @@ namespace Capstone_Montalan
             }
 
             decimal laborFee = 0m;
-            if (dbTransactionType == "Repair" && laborfee_txtbox.Visible && !string.IsNullOrWhiteSpace(laborfee_txtbox.Text))
+            if (_isPureLaborRepair)
+            {
+                if (!decimal.TryParse(laborfee_txtbox.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out laborFee) || laborFee <= 0m)
+                {
+                    MessageBox.Show("Please enter a valid Labor Fee greater than 0.00 for a labor-only repair.", "Labor Fee Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    laborfee_txtbox.Focus();
+                    return;
+                }
+            }
+            else if (dbTransactionType == "Repair" && laborfee_txtbox.Visible && !string.IsNullOrWhiteSpace(laborfee_txtbox.Text))
             {
                 if (!decimal.TryParse(laborfee_txtbox.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out laborFee) || laborFee < 0)
                 {
@@ -822,16 +866,20 @@ namespace Capstone_Montalan
                     decimal rowTotalPrice = isRevenueOrRefund ? (price * qty) : 0.00m;
                     decimal rowGrandPrice = (isRevenueOrRefund && i == 0) ? grandTotal : 0.00m;
 
-                    string updateQuery = (_action == "Stock-in")
-                        ? "UPDATE Products SET Stocks = Stocks + @qty WHERE ProductID = @id"
-                        : "UPDATE Products SET Stocks = Stocks - @qty WHERE ProductID = @id";
-
-                    queries.Add(updateQuery);
-                    parameterList.Add(new SqlParameter[]
+                    // Skip stock deduction for pure-labor repairs so the hidden system item stays at 0 stocks
+                    if (!_isPureLaborRepair)
                     {
-                        new SqlParameter("@qty", qty),
-                        new SqlParameter("@id", productId)
-                    });
+                        string updateQuery = (_action == "Stock-in")
+                            ? "UPDATE Products SET Stocks = Stocks + @qty WHERE ProductID = @id"
+                            : "UPDATE Products SET Stocks = Stocks - @qty WHERE ProductID = @id";
+
+                        queries.Add(updateQuery);
+                        parameterList.Add(new SqlParameter[]
+                        {
+                            new SqlParameter("@qty", qty),
+                            new SqlParameter("@id", productId)
+                        });
+                    }
 
                     string logQuery = @"INSERT INTO Logs 
                                         (UserID, ProductID, ActionType, TransactionType, Quantity, Capital, UnitPrice, LaborFee, TotalPrice, GrandPrice, LogDate, LogDescription, BatchID) 
@@ -1233,6 +1281,9 @@ namespace Capstone_Montalan
         //===============================================
         private void logformgrid_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
         {
+            if (_isPureLaborRepair)
+                return;
+
             DataGridViewColumn qtyCol = FindColumn("Quantity");
             if (logformgrid.CurrentCell != null && qtyCol != null && logformgrid.CurrentCell.ColumnIndex == qtyCol.Index)
             {

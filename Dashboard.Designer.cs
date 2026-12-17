@@ -140,7 +140,6 @@
             this.logssubcategdrop = new ReaLTaiizor.Controls.DungeonComboBox();
             this.logscategdrop = new ReaLTaiizor.Controls.DungeonComboBox();
             this.exportbtn = new ReaLTaiizor.Controls.FoxButton();
-            this.logsdesc = new ReaLTaiizor.Controls.FoxBigLabel();
             this.title = new ReaLTaiizor.Controls.FoxBigLabel();
             this.logslist = new ReaLTaiizor.Controls.MaterialCard();
             this.logsgrid = new System.Windows.Forms.DataGridView();
@@ -183,6 +182,7 @@
             this.panel9 = new System.Windows.Forms.Panel();
             this.panel10 = new System.Windows.Forms.Panel();
             this.foxBigLabel25 = new ReaLTaiizor.Controls.FoxBigLabel();
+            this.repairbtn = new ReaLTaiizor.Controls.FoxButton();
             this.main_cont.SuspendLayout();
             this.nocont.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
@@ -1643,6 +1643,7 @@
             // 
             // logscont
             // 
+            this.logscont.Controls.Add(this.repairbtn);
             this.logscont.Controls.Add(this.financialtitle);
             this.logscont.Controls.Add(this.financialgenerate);
             this.logscont.Controls.Add(this.analyticssubtitle);
@@ -1660,7 +1661,6 @@
             this.logscont.Controls.Add(this.logssubcategdrop);
             this.logscont.Controls.Add(this.logscategdrop);
             this.logscont.Controls.Add(this.exportbtn);
-            this.logscont.Controls.Add(this.logsdesc);
             this.logscont.Controls.Add(this.title);
             this.logscont.Controls.Add(this.logslist);
             this.logscont.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -2128,19 +2128,6 @@
             this.exportbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.exportbtn_Click);
             this.exportbtn.MouseDown += new System.Windows.Forms.MouseEventHandler(this.exportbtn_MouseDown);
             this.exportbtn.MouseUp += new System.Windows.Forms.MouseEventHandler(this.exportbtn_MouseUp);
-            // 
-            // logsdesc
-            // 
-            this.logsdesc.BackColor = System.Drawing.Color.Transparent;
-            this.logsdesc.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.logsdesc.ForeColor = System.Drawing.Color.White;
-            this.logsdesc.Line = ReaLTaiizor.Controls.FoxBigLabel.Direction.Bottom;
-            this.logsdesc.LineColor = System.Drawing.Color.Transparent;
-            this.logsdesc.Location = new System.Drawing.Point(9, 60);
-            this.logsdesc.Name = "logsdesc";
-            this.logsdesc.Size = new System.Drawing.Size(321, 26);
-            this.logsdesc.TabIndex = 2;
-            this.logsdesc.Text = "Double click a row to see full information. ";
             // 
             // title
             // 
@@ -2739,6 +2726,28 @@
             this.foxBigLabel25.TabIndex = 14;
             this.foxBigLabel25.Text = "All-Time Analytics";
             // 
+            // repairbtn
+            // 
+            this.repairbtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.repairbtn.BackColor = System.Drawing.Color.Transparent;
+            this.repairbtn.BaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.repairbtn.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.repairbtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.repairbtn.DisabledBaseColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(249)))), ((int)(((byte)(249)))));
+            this.repairbtn.DisabledBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(209)))), ((int)(((byte)(209)))));
+            this.repairbtn.DisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(178)))), ((int)(((byte)(190)))));
+            this.repairbtn.DownColor = System.Drawing.Color.White;
+            this.repairbtn.EnabledCalc = true;
+            this.repairbtn.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
+            this.repairbtn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.repairbtn.Location = new System.Drawing.Point(483, 89);
+            this.repairbtn.Name = "repairbtn";
+            this.repairbtn.OverColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(17)))), ((int)(((byte)(44)))));
+            this.repairbtn.Size = new System.Drawing.Size(208, 36);
+            this.repairbtn.TabIndex = 45;
+            this.repairbtn.Text = "Repair (No Parts)";
+            this.repairbtn.Click += new ReaLTaiizor.Util.FoxBase.ButtonFoxBase.ClickEventHandler(this.repairbtn_Click);
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -2852,7 +2861,6 @@
         private ReaLTaiizor.Controls.MaterialCard nostocklist;
         private ReaLTaiizor.Controls.FoxBigLabel nostocklabel;
         private ReaLTaiizor.Controls.MaterialCard logslist;
-        private ReaLTaiizor.Controls.FoxBigLabel logsdesc;
         private ReaLTaiizor.Controls.FoxBigLabel title;
         private ReaLTaiizor.Controls.FoxButton exportbtn;
         private System.Windows.Forms.DataGridView logsgrid;
@@ -2965,5 +2973,6 @@
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel24;
         private ReaLTaiizor.Controls.DungeonComboBox nostockcat;
         private ReaLTaiizor.Controls.FoxBigLabel foxBigLabel25;
+        private ReaLTaiizor.Controls.FoxButton repairbtn;
     }
 }

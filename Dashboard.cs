@@ -506,12 +506,13 @@ namespace Capstone_Montalan
 
             string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\InventoryDB.mdf;Integrated Security=True";
             string query = @"SELECT ProductID, ProductName, Category, SubCategory, Capital, Price, Stocks, 
-                     CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status 
-                     FROM Products";
+             CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status 
+             FROM Products
+             WHERE ProductName <> 'Repair Service (No Parts)'";
 
             if (!isAdmin)
             {
-                query += " WHERE IsActive = 1";
+                query += " AND IsActive = 1";
             }
 
             try
@@ -934,11 +935,12 @@ namespace Capstone_Montalan
             ELSE 'Deactivated'
         END AS Status
      FROM Products
-     WHERE 1 = 1";
+     WHERE 1 = 1 AND ProductName <> 'Repair Service (No Parts)'";
 
             if (!isAdmin)
             {
                 query += " AND IsActive = 1";
+                
             }
 
             List<SqlParameter> parameters = new List<SqlParameter>();
@@ -1343,11 +1345,12 @@ namespace Capstone_Montalan
         Stocks, 
         CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status 
      FROM Products 
-     WHERE Stocks > 0 AND Stocks < 3";
+    WHERE Stocks > 0 AND Stocks < 3 AND ProductName <> 'Repair Service (No Parts)'";
 
             if (!isAdmin)
             {
                 query += " AND IsActive = 1";
+                
             }
 
             List<SqlParameter> parameters = new List<SqlParameter>();
@@ -1603,11 +1606,12 @@ namespace Capstone_Montalan
         Stocks, 
         CASE WHEN IsActive = 1 THEN 'Active' ELSE 'Deactivated' END AS Status 
      FROM Products 
-     WHERE Stocks = 0";
+     WHERE Stocks = 0 AND ProductName <> 'Repair Service (No Parts)'";
 
             if (!isAdmin)
             {
                 query += " AND IsActive = 1";
+                
             }
 
             List<SqlParameter> parameters = new List<SqlParameter>();
@@ -2319,8 +2323,68 @@ namespace Capstone_Montalan
         }
 
 
+        //========================
+        //LOGS REPAIR BUTTON FUNCTION
+        //========================
+        private void repairbtn_Click(object sender, EventArgs e)
+        {
+            if (!string.Equals(currentUserRole, "Mechanic", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show(
+                    "Only Mechanics are authorized to initiate a Repair Service (No Parts) transaction.",
+                    "Access Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
 
+            // Block pure-labor mode if a floating Stock-in / Stock-out cart is already active
+            if (_activeLogForm != null && !_activeLogForm.IsDisposed)
+            {
+                MessageBox.Show(
+                    $"A {_activeLogForm.CurrentAction} window is already open. Please submit or cancel it before starting a Repair Service (No Parts) transaction.",
+                    "Active Transaction in Progress",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
 
+                if (_activeLogForm.WindowState == FormWindowState.Minimized)
+                    _activeLogForm.WindowState = FormWindowState.Normal;
+
+                _activeLogForm.BringToFront();
+                _activeLogForm.Activate();
+                return;
+            }
+
+            string query = @"SELECT TOP 1 ProductID, ProductName, Stocks, Capital, Price 
+                     FROM Products 
+                     WHERE ProductName = @ProductName";
+
+            DataTable serviceItem = DB.GetTable(query, new SqlParameter[]
+            {
+        new SqlParameter("@ProductName", "Repair Service (No Parts)")
+            });
+
+            if (serviceItem.Rows.Count == 0)
+            {
+                MessageBox.Show(
+                    "The system item 'Repair Service (No Parts)' was not found in the Products table. Please run the database setup script first.",
+                    "System Item Missing",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+                return;
+            }
+
+            // Modal ShowDialog(this) physically locks Dashboard.cs until submitted or canceled
+            using (LogInfoForm pureRepairForm = new LogInfoForm(serviceItem, "Stock-out", isPureLaborRepair: true))
+            {
+                pureRepairForm.ShowDialog(this);
+            }
+
+            RefreshAllGridsAfterFormClose();
+        }
 
 
 
@@ -3226,6 +3290,8 @@ namespace Capstone_Montalan
         private void ApplyProductGridRoleVisibility(DataGridView grid)
         {
             bool canViewCostAndStatus = !IsRestrictedLogsRole();
+            bool isMechanic = string.Equals(currentUserRole, "Mechanic", StringComparison.OrdinalIgnoreCase);
+            repairbtn.Visible = isMechanic;
 
             if (grid.Columns.Contains("Capital"))
             {
@@ -3324,5 +3390,7 @@ namespace Capstone_Montalan
         {
 
         }
+
+        
     }
 }
