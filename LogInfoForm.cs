@@ -106,6 +106,34 @@ namespace Capstone_Montalan
 
             ConfigureDecimalDungeonInput(amountpaid_txtbox, OnPaymentInputChanged);
             ConfigureDecimalDungeonInput(laborfee_txtbox, OnPaymentInputChanged);
+
+            if (description != null)
+            {
+                description.TextChanged -= OnDescriptionChanged;
+                description.TextChanged += OnDescriptionChanged;
+
+                TextBox innerDescTb = description.Controls.OfType<TextBox>().FirstOrDefault();
+                if (innerDescTb != null)
+                {
+                    innerDescTb.TextChanged -= OnDescriptionChanged;
+                    innerDescTb.TextChanged += OnDescriptionChanged;
+                }
+            }
+        }
+
+        private string GetDescriptionText()
+        {
+            if (description == null)
+                return string.Empty;
+
+            TextBox innerDescTb = description.Controls.OfType<TextBox>().FirstOrDefault();
+            string raw = innerDescTb != null ? innerDescTb.Text : description.Text;
+            return (raw ?? string.Empty).Trim();
+        }
+
+        private void OnDescriptionChanged(object sender, EventArgs e)
+        {
+            CalculateTotal();
         }
 
         private void ConfigureDecimalDungeonInput(DungeonTextBox dungeonBox, EventHandler onChanged)
@@ -700,6 +728,8 @@ namespace Capstone_Montalan
 
             total.Refresh();
 
+            bool hasDescription = !string.IsNullOrWhiteSpace(GetDescriptionText());
+
             if (paymentcard.Visible)
             {
                 bool isValidPaid = decimal.TryParse(amountpaid_txtbox.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out decimal amountPaid);
@@ -709,7 +739,7 @@ namespace Capstone_Montalan
                 {
                     decimal change = amountPaid - grandTotal;
                     changeduelbl.Text = "PHP " + change.ToString("N2");
-                    submitbtn.Enabled = _dataToProcess.Rows.Count > 0;
+                    submitbtn.Enabled = _dataToProcess.Rows.Count > 0 && hasDescription;
                 }
                 else
                 {
@@ -722,7 +752,7 @@ namespace Capstone_Montalan
             else
             {
                 changeduelbl.Text = "PHP 0.00";
-                submitbtn.Enabled = _dataToProcess.Rows.Count > 0;
+                submitbtn.Enabled = _dataToProcess.Rows.Count > 0 && hasDescription;
             }
         }
 
@@ -762,6 +792,8 @@ namespace Capstone_Montalan
             string dbTransactionType = MapToDatabaseTransactionType(selectedUiType);
 
             decimal productRetailTotal = 0m;
+            decimal productCapitalTotal = 0m;
+            int totalQty = 0;
             List<ReceiptLineItem> receiptItems = new List<ReceiptLineItem>();
 
             foreach (DataRow row in _dataToProcess.Rows)
@@ -789,8 +821,11 @@ namespace Capstone_Montalan
 
                 int prodId = Convert.ToInt32(row["ProductID"]);
                 string prodName = row["ProductName"].ToString();
+                decimal rowCapital = Convert.ToDecimal(row["Capital"]);
                 decimal rowPrice = Convert.ToDecimal(row["Price"]);
 
+                totalQty += qtyToProcess;
+                productCapitalTotal += (rowCapital * qtyToProcess);
                 productRetailTotal += (rowPrice * qtyToProcess);
                 receiptItems.Add(new ReceiptLineItem
                 {
@@ -837,6 +872,68 @@ namespace Capstone_Montalan
                 changeDue = amountPaid - grandTotal;
             }
 
+            string notesText = GetDescriptionText();
+            if (string.IsNullOrWhiteSpace(notesText))
+            {
+                MessageBox.Show(
+                    "Please enter a description or remarks before submitting this transaction.",
+                    "Description Required",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                description.Focus();
+                return;
+            }
+
+            string summaryAmountLine;
+            if (string.Equals(selectedUiType, "Customer Returns", StringComparison.OrdinalIgnoreCase))
+            {
+                summaryAmountLine = $"Refund Amount: PHP {productRetailTotal:N2}";
+            }
+            else if (string.Equals(selectedUiType, "Damaged / Lost", StringComparison.OrdinalIgnoreCase))
+            {
+                summaryAmountLine = $"Loss (Capital): PHP {productCapitalTotal:N2}";
+            }
+            else if (string.Equals(selectedUiType, "Replenish Stocks", StringComparison.OrdinalIgnoreCase))
+            {
+                summaryAmountLine = $"Additional Capital: PHP {productCapitalTotal:N2}";
+            }
+            else if (string.Equals(selectedUiType, "Repair", StringComparison.OrdinalIgnoreCase))
+            {
+                summaryAmountLine =
+                    $"Items Subtotal: PHP {productRetailTotal:N2}\n" +
+                    $"Labor Fee: PHP {laborFee:N2}\n" +
+                    $"Grand Total: PHP {grandTotal:N2}";
+            }
+            else
+            {
+                summaryAmountLine = $"Total Amount: PHP {grandTotal:N2}";
+            }
+
+            string paymentSummary = paymentcard.Visible
+                ? $"\nAmount Paid: PHP {amountPaid:N2}\nChange Due: PHP {changeDue:N2}"
+                : string.Empty;
+
+            string confirmMessage =
+                "Please double-check all items, quantities, amounts, and remarks before proceeding. Posted transactions cannot be edited or deleted directly.\n\n" +
+                $"Action: {actiontype.Text}\n" +
+                $"Transaction Type: {selectedUiType}\n" +
+                $"Items: {_dataToProcess.Rows.Count} (Total Qty: {totalQty})\n" +
+                $"{summaryAmountLine}{paymentSummary}\n" +
+                $"Description: {notesText}\n\n" +
+                "Proceed with this transaction?";
+
+            DialogResult confirmResult = MessageBox.Show(
+                confirmMessage,
+                "Confirm Transaction",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2
+            );
+
+            if (confirmResult != DialogResult.Yes)
+                return;
+
             submitbtn.Enabled = false;
             cancelbtn.Enabled = false;
             Cursor = Cursors.WaitCursor;
@@ -847,7 +944,6 @@ namespace Capstone_Montalan
                 List<SqlParameter[]> parameterList = new List<SqlParameter[]>();
                 DateTime logTimestamp = DateTime.Parse(dateandtime.Text);
                 string processedBy = userorname.Text;
-                string notesText = description.Text.Trim();
 
                 for (int i = 0; i < _dataToProcess.Rows.Count; i++)
                 {
@@ -948,8 +1044,8 @@ namespace Capstone_Montalan
                 if (!this.IsDisposed)
                 {
                     Cursor = Cursors.Default;
-                    submitbtn.Enabled = true;
                     cancelbtn.Enabled = true;
+                    CalculateTotal();
                 }
             }
         }
