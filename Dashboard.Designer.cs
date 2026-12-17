@@ -2372,7 +2372,6 @@
             this.sidebar.Controls.Add(this.panel3);
             this.sidebar.Controls.Add(this.panel4);
             this.sidebar.Controls.Add(this.panel6);
-            this.sidebar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.sidebar.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.sidebar.ForeColor = System.Drawing.Color.White;
             this.sidebar.Location = new System.Drawing.Point(3, 3);
@@ -2460,9 +2459,9 @@
             // logo
             // 
             this.logo.Image = ((System.Drawing.Image)(resources.GetObject("logo.Image")));
-            this.logo.Location = new System.Drawing.Point(70, 0);
+            this.logo.Location = new System.Drawing.Point(59, 0);
             this.logo.Name = "logo";
-            this.logo.Size = new System.Drawing.Size(183, 86);
+            this.logo.Size = new System.Drawing.Size(237, 86);
             this.logo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.logo.TabIndex = 1;
             this.logo.TabStop = false;
@@ -2674,6 +2673,7 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 733F));
             this.tableLayoutPanel1.Size = new System.Drawing.Size(1008, 733);
             this.tableLayoutPanel1.TabIndex = 6;
+            this.tableLayoutPanel1.Paint += new System.Windows.Forms.PaintEventHandler(this.tableLayoutPanel1_Paint);
             // 
             // dataGridView1
             // 

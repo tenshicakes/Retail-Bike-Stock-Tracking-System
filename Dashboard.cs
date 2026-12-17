@@ -3319,5 +3319,10 @@ namespace Capstone_Montalan
         {
 
         }
+
+        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
