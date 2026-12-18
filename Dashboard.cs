@@ -2270,25 +2270,7 @@ namespace Capstone_Montalan
         //========================
         private void logsgrid_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
-            {
-                DataGridViewRow row = logsgrid.Rows[e.RowIndex];
 
-                string batchRef = row.Cells["BatchReference"].Value.ToString();
-                string productname = row.Cells["ProductName"].Value.ToString();
-                string logId = row.Cells["LogID"].Value.ToString();
-                string username = row.Cells["Username"].Value.ToString();
-                string prod = row.Cells["ProductID"].Value.ToString();
-                string action = row.Cells["ActionType"].Value.ToString();
-                string qty = row.Cells["Quantity"].Value.ToString();
-                string price = row.Cells["UnitPrice"].Value.ToString();
-                string total = row.Cells["TotalPrice"].Value.ToString();
-                string date = row.Cells["LogDate"].Value.ToString();
-                string desc = row.Cells["LogDescription"].Value.ToString();
-
-                LogsFullDetails details = new LogsFullDetails(batchRef, productname, logId, username, prod, action, qty, price, total, date, desc);
-                details.ShowDialog();
-            }
         }
 
 
